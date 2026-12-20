@@ -1,0 +1,19 @@
+[package]
+name = "verbaflow"
+version = "0.0.1"
+edition = "2021"
+description = "A AI-powered translation crate for Rust that turns text into a fluid, real-time multilingual experience."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/vexa-cx/verbaflow"
+readme = "README.md"
+keywords = ["rust", "ai-translator", "realtime", "nlp", "language-processing"]
+categories = ["artificial-intelligence", "text-processing" ]
+authors = ["p1mo <101986259+p1mo@users.noreply.github.com>"]
+
+[dependencies]
+anyhow = "1.0.105"
+
+rig = { version = "0.47.2", default-features = false, features = ["agent", "candle"] }
+reqwest = { version = "0.13.5", default-features = false, features = ["stream"] }
+
+sawe = { version = "0.1.16", features = [ "all", "db-sqlite" ] }
