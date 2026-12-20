@@ -7,7 +7,7 @@ license = "MIT OR Apache-2.0"
 repository = "https://github.com/vexa-cx/verbaflow"
 readme = "README.md"
 keywords = ["rust", "ai-translator", "realtime", "nlp", "language-processing"]
-categories = ["ai", "language-processing", "translation", "artificial-intelligence", "text-processing" ]
+categories = ["artificial-intelligence", "text-processing" ]
 authors = ["p1mo <101986259+p1mo@users.noreply.github.com>"]
 
 [dependencies]
