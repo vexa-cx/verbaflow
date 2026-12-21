@@ -1,5 +1,8 @@
 use sawe::tokio;
 
+
+
+
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
 
@@ -12,11 +15,11 @@ async fn main() -> anyhow::Result<()> {
 
     let model_path = std::env::current_dir()?.join("temp").join("models");
 
-    let engine = verbaflow::VerbaFlow::new(model_path, &verbaflow::Qwen306b::default()).await?;
+    let engine = verbaflow::VerbaFlow::new(model_path, &verbaflow::Murasaki4b::default()).await?;
 
     println!(
         "All Languages Supported: {:?}",
-        engine.list_all().await?
+        engine.list_all_as_string().await?
     );
 
     println!(
