@@ -27,14 +27,14 @@ impl VerbaFlow {
         })
     }
 
-    pub async fn list_all(&self) -> Result<Vec<String>, Error> {
+    pub async fn list_all(&self) -> Result<String, Error> {
         let response = self
             .engine
             .agent
             .prompt(&engine::Prompter::list_all())
             .await?;
 
-        Ok(serde_json::from_str(&response.output().trim().to_owned())?)
+        Ok(response.output().trim().to_owned())
     }
 
     pub async fn translate(
@@ -91,9 +91,6 @@ pub enum Error {
     
     #[error(transparent)]
     PromptError(#[from] rig::run::PromptError),
-    
-    #[error(transparent)]
-    CandleError(#[from] rig::candle::CandleError),
     
     #[error(transparent)]
     JoinError(#[from] sawe::tokio::task::JoinError),

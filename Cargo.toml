@@ -40,10 +40,10 @@ serde = { version = "1.0.230", features = ["derive"] }
 url = "2.5"
 
 sawe = { version = "0.1.16" }
-reqwest = { version = "0.13.5", default-features = false, features = ["json", "stream", "socks", "rustls"] }
+reqwest = { version = "0.13.5", default-features = false, features = ["json", "stream", "rustls"] }
 
 rig-llama-cpp = { version = "0.6.0", default-features = false }
-rig = { version = "0.44.0", default-features = false, features = ["agent", "candle"] }
+rig = { version = "=0.44.0", default-features = false, features = ["agent"] }
 
 anyhow = { version = "1.0.105", optional = true }
 clap = { version = "4.6.10", optional = true }

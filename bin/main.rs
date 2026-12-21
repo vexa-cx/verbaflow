@@ -12,7 +12,7 @@ async fn main() -> anyhow::Result<()> {
 
     let model_path = std::env::current_dir()?.join("temp").join("models");
 
-    let engine = verbaflow::VerbaFlow::new(model_path, &verbaflow::SmolLM2::default()).await?;
+    let engine = verbaflow::VerbaFlow::new(model_path, &verbaflow::Qwen306b::default()).await?;
 
     println!(
         "All Languages Supported: {:?}",
