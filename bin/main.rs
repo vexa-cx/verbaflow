@@ -1,10 +1,40 @@
+use sawe::tokio;
+
+#[tokio::main]
+async fn main() -> anyhow::Result<()> {
+
+    tracing_subscriber::fmt()
+        .with_target(false)
+        .with_timer(tracing_subscriber::fmt::time::uptime())
+        .with_level(true)
+        .with_max_level(tracing::Level::INFO)
+        .init();
+
+    let model_path = std::env::current_dir()?.join("temp").join("models");
+
+    let engine = verbaflow::VerbaFlow::new(model_path, &verbaflow::SmolLM2::default()).await?;
+
+    println!(
+        "All Languages Supported: {:?}",
+        engine.list_all().await?
+    );
+
+    println!(
+        "Translation: {}",
+        engine.translate("Hello my Friend.", "English", "German").await?
+    );
+
+    println!(
+        "Translation: {}",
+        engine.translate("Hello my Friend.", "English", "Arabic").await?
+    );
+
+    println!(
+        "Translation: {}",
+        engine.translate("Hello my Friend.", "English", "Spanish").await?
+    );
 
 
-
-fn main() {
-
-    let engine = verbaflow::VerbaFlow::new(None);
-
-
+    Ok(())
 
 }

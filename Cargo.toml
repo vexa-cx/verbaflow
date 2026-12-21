@@ -21,8 +21,13 @@ required-features = ["cli"]
 [features]
 default = []
 
-cli = [ "dep:anyhow", "dep:sawe", "dep:clap" ]
+cli = [ "dep:tracing-subscriber", "dep:anyhow", "dep:clap" ]
 
+gpu-vulkan = ["rig-llama-cpp/vulkan"]
+gpu-cuda = ["rig-llama-cpp/cuda"]
+gpu-metal = ["rig-llama-cpp/metal"]
+gpu-rocm = ["rig-llama-cpp/rocm"]
+openmp = ["rig-llama-cpp/openmp"]
 
 [dependencies]
 tracing = "0.1.45"
@@ -34,9 +39,12 @@ serde = { version = "1.0.230", features = ["derive"] }
 
 url = "2.5"
 
-reqwest = { version = "0.13.5", default-features = false, features = ["stream"] }
-rig = { version = "0.47.2", default-features = false, features = ["agent", "candle"] }
+sawe = { version = "0.1.16" }
+reqwest = { version = "0.13.5", default-features = false, features = ["json", "stream", "socks", "rustls"] }
+
+rig-llama-cpp = { version = "0.6.0", default-features = false }
+rig = { version = "0.44.0", default-features = false, features = ["agent", "candle"] }
 
 anyhow = { version = "1.0.105", optional = true }
-sawe = { version = "0.1.16", optional = true }
 clap = { version = "4.6.10", optional = true }
+tracing-subscriber = { version = "0.3.24", optional = true, features = ["env-filter", "fmt"] }

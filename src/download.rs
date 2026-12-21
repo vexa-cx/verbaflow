@@ -1,7 +1,6 @@
 use std::{io::Write, path::Path};
 
 use reqwest::Client;
-use url::Url;
 
 use crate::Error;
 
@@ -21,43 +20,29 @@ pub fn file_is_present(path: &Path) -> bool {
 
 
 
-pub async fn downloader(url: impl AsRef<Url>, destination: impl AsRef<Path>) -> Result<(), Error> {
+pub async fn downloader(url: &str, destination: impl AsRef<Path>) -> Result<(), Error> {
 
-    if !destination.as_ref().exists() {
-        std::fs::create_dir_all(&destination)?;
+    if !destination.as_ref().parent().unwrap().exists() {
+        std::fs::create_dir_all(destination.as_ref().parent().unwrap())?;
     }
 
-    let uri = url.as_ref();
+    tracing::debug!("{}", url);
 
-    let url_path = uri
-        .to_file_path()
-        .unwrap();
-
-    let filename = url_path
-        .file_name()
-        .unwrap()
-        .to_str()
-        .unwrap();
-
-    match file_is_present(&destination.as_ref().join(filename)) {
+    match file_is_present(&destination.as_ref()) {
         true => Ok(()),
         false => {
-            let mut response = client()
-                .await?
-                .get(uri.as_str())
-                .send()
-                .await?;
+            let mut response = client().await?.get(url).send().await?;
             
             let mut current = 0_u64;
             let expected_size = response.content_length();
 
-            let mut temp_file = std::fs::File::create(destination.as_ref().join(filename))?;
+            let mut temp_file = std::fs::File::create(&destination)?;
 
             while let Some(chunk) = response.chunk().await? {
                 temp_file.write_all(&chunk)?;
                 current += chunk.len() as u64;
                 if let Some(size) = expected_size {
-                    tracing::info!("downloading '{}' {:.2}%", filename, current / size * 100);
+                    tracing::info!("downloading '{}' {:.2}%", destination.as_ref().to_str().unwrap(), current / size * 100);
                 }
             }
 
