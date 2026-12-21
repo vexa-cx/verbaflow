@@ -1,5 +1,4 @@
 mod cache;
-mod download;
 mod engine;
 mod models;
 
@@ -27,13 +26,13 @@ impl VerbaFlow {
         })
     }
 
-    pub async fn list_all(&self) -> Result<String, Error> {
-        let response = self
-            .engine
-            .agent
-            .prompt(&engine::Prompter::list_all())
-            .await?;
+    pub async fn list_all(&self) -> Result<Vec<String>, Error> {
+        let response = self.engine.agent.prompt(&engine::Prompter::list_all()).await?;
+        Ok(serde_json::from_str(response.output().trim())?)
+    }
 
+    pub async fn list_all_as_string(&self) -> Result<String, Error> {
+        let response = self.engine.agent.prompt(&engine::Prompter::list_all()).await?;
         Ok(response.output().trim().to_owned())
     }
 
@@ -79,6 +78,9 @@ pub enum Error {
     
     #[error(transparent)]
     UrlError(#[from] url::ParseError),
+    
+    #[error(transparent)]
+    ResumoError(#[from] resumo::Error),
     
     #[error(transparent)]
     ReqwestError(#[from] reqwest::Error),

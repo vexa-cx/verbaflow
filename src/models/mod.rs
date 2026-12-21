@@ -2,7 +2,7 @@ pub mod providers;
 
 use std::path::PathBuf;
 
-use crate::{ Error, download };
+use crate::Error;
 
 
 
@@ -59,7 +59,7 @@ impl ModelFiles {
 
         let weights = base_dir.join(provider.name());
         if !weights.exists() {
-            download::downloader(provider.weights_url(), weights.clone()).await?;
+            resumo::download(provider.weights_url(), weights.clone(), resumo::DownloadOptions::tracing()).await?;
         }
 
         Ok(weights)
