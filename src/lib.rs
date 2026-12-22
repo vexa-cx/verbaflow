@@ -2,7 +2,7 @@ mod cache;
 mod engine;
 mod models;
 
-pub use engine::Engine;
+pub use engine::{Engine, Prompter};
 
 
 use std::path::Path;
@@ -54,10 +54,8 @@ impl VerbaFlow {
             return Err(Error::TranslateError("target language is empty.".into()))
         }
 
-        let response = self
-            .engine
-            .agent
-            .prompt(&engine::Prompter::translate_template(source_language, target_language, text))
+        let response = self.engine.agent
+            .prompt(&Prompter::translate_template(source_language, target_language, text))
             .await?;
 
         Ok(response.output().trim().to_owned())

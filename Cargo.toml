@@ -1,6 +1,6 @@
 [package]
 name = "verbaflow"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "A AI-powered translation crate for Rust that turns text into a fluid, real-time multilingual experience."
 license = "MIT OR Apache-2.0"
