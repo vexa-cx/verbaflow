@@ -8,7 +8,6 @@ A lightweight Rust library for translating text with local GGUF language models 
 with automatic model downloads, an async API, and optional GPU acceleration.
 
 [![Rust](https://img.shields.io/badge/Rust-2021-orange?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/)
-[![GitHub stars](https://img.shields.io/github/stars/vexa-cx/verbaflow?style=for-the-badge&logo=github)](https://github.com/vexa-cx/verbaflow/stargazers)
 [![License](https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-blue?style=for-the-badge)](https://github.com/vexa-cx/verbaflow)
 [![Built with llama.cpp](https://img.shields.io/badge/inference-llama.cpp-8A2BE2?style=for-the-badge)](https://github.com/ggml-org/llama.cpp)
 
