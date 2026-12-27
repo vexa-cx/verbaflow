@@ -131,26 +131,7 @@ These methods prompt the loaded model to report the languages it understands. Th
 
 VerbaFlow includes providers for the following GGUF model variants. Each provider supplies the model filename, local directory name, and download URL.
 
-| Provider | Model family |
-| --- | --- |
-| `Plamo308b` | PLaMo-3-Translate 0.8B |
-| `HyMT318B` | HY-MT3 1.8B |
-| `Plamo32b` | PLaMo-3-Translate 2B |
-| `MiniTranslator2b` | MiniTranslator 2B |
-| `EuroLlm17b` | EuroLLM 1.7B |
-| `Milmmt461b` | MiLMMT-46 1B |
-| `TowerPlus2b` | Tower-Plus 2B |
-| `Nllb600m` | NLLB-200 distilled 600M |
-| `LlaMaestra1b` | LlaMaestra 1B |
-| `CatTranslate14b` | CAT-Translate 1.4B |
-| `SmolMaestra17b` | SmolMaestra 1.7B |
-| `HyMT218B` | HY-MT2 1.8B |
-| `HyMT1518B` | HY-MT1.5 1.8B |
-| `IndexTranslate2b` | Index-Translate 2B |
-| `Madlad4003b` | MADLAD-400 3B |
-| `TranslateGemma4B` | TranslateGemma 4B |
-| `Murasaki4b` | Murasaki 4B v0.3 |
-| `RivaTranslate4b` | Riva-Translate 4B Instruct v1.1 |
+[View all supported models](SUPPORTED_MODELS.md)
 
 Use a provider by passing its default value to `VerbaFlow::new`:
 
