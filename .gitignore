@@ -1,3 +1,4 @@
+.cargo/
 debug
 target
 Cargo.lock
@@ -14,3 +15,5 @@ CONCEPT.md
 scripts/
 
 temp/
+
+build.ps1

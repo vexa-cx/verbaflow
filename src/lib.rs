@@ -1,13 +1,35 @@
 mod cache;
+mod downloader;
 mod engine;
-mod models;
+
+
+
+
+mod language;
+pub use language::*;
+
+#[macro_use]
+mod macros;
+#[allow(unused)]
+pub use macros::*;
+
+mod providers;
+pub use providers::Provider;
+
+mod render;
+pub use render::*;
+
+mod template;
+use rig::message::Message as RigMessage;
+pub use template::*;
+
+
+
 
 pub use engine::Engine;
 
 
 use std::path::Path;
-
-pub use engine::*;
 
 
 
@@ -20,20 +42,14 @@ pub struct VerbaFlow {
 
 impl VerbaFlow {
     
-    pub async fn new(path: impl AsRef<Path>, models: &dyn Models) -> Result<Self, Error> {
+    pub async fn new(path: impl AsRef<Path>, provider: Provider) -> Result<Self, Error> {
         Ok(Self {
-            engine: Engine::new(path, models).await?,
+            engine: Engine::new(path, provider).await?,
         })
     }
 
-    pub async fn list_all(&self) -> Result<Vec<String>, Error> {
-        let response = self.engine.agent.prompt(&engine::Prompter::list_all()).await?;
-        Ok(serde_json::from_str(response.output().trim())?)
-    }
-
-    pub async fn list_all_as_string(&self) -> Result<String, Error> {
-        let response = self.engine.agent.prompt(&engine::Prompter::list_all()).await?;
-        Ok(response.output().trim().to_owned())
+    pub fn list(&self) -> &'static [Language] {
+        languages!(self.engine.provider.template().languages)
     }
 
     pub async fn translate(
@@ -54,16 +70,60 @@ impl VerbaFlow {
             return Err(Error::TranslateError("target language is empty.".into()))
         }
 
-        let response = self
-            .engine
-            .agent
-            .prompt(&engine::Prompter::translate_template(source_language, target_language, text))
-            .await?;
+        let prompt = self.engine.provider.render(
+            Variant::Default,
+            Request{ source_language, target_language, input_text: text }
+        )?;
+
+        let response = match prompt {
+            Prompt::Chat(messages) => {
+
+                let mut history: Vec<RigMessage> = vec![];
+
+                for message in messages {
+
+                    let ChatContent::Text(content) = message.content else {
+                        return Err(Error::TranslateError("structured content: use transformers (see EXAMPLES.md)".into()));
+                    };
+
+                    match message.role {
+                        Role::System => history.push(RigMessage::system(content)),
+                        Role::User => history.push(RigMessage::user(content)),
+                    }
+
+                }
+
+                let message = history.pop().unwrap();
+
+                self.engine.agent
+                    .chat(message, &mut history)
+                    .await?
+
+            }
+            
+            Prompt::Raw(prompt) => {
+                self.engine.agent
+                    .prompt(prompt)
+                    .await?
+            }
+
+            Prompt::Seq2Seq(_) => return Err(Error::TranslateError("seq2seq model: use transformers (see EXAMPLES.md)".into())),
+
+        };
 
         Ok(response.output().trim().to_owned())
     }
 
 }
+
+
+
+
+
+
+
+
+
 
 
 
@@ -96,6 +156,13 @@ pub enum Error {
     
     #[error(transparent)]
     JoinError(#[from] sawe::tokio::task::JoinError),
+
+    
+    
+    #[error(transparent)]
+    RenderError(#[from] RenderError),
+
+
     
     #[error("{0}")]
     TranslateError(String),
