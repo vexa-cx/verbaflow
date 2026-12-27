@@ -44,7 +44,7 @@ Add `verbaflow` from GitHub to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-verbaflow = { git = "https://github.com/vexa-cx/verbaflow" }
+verbaflow = { version = "0.1" }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
@@ -114,16 +114,10 @@ println!("{result}");
 ### List supported languages
 
 ```rust
-let languages: Vec<String> = translator.list_all().await?;
+let languages: Vec<String> = translator.list();
 println!("{languages:#?}");
 ```
 
-For the model's raw response:
-
-```rust
-let languages = translator.list_all_as_string().await?;
-println!("{languages}");
-```
 
 These methods prompt the loaded model to report the languages it understands. Their result can vary by model and should be treated as an estimate rather than a fixed, independently validated list.
 
@@ -143,44 +137,6 @@ let translator = VerbaFlow::new("./models", &HyMT318B::default()).await?;
 
 Model sizes, language coverage, quality, memory requirements, and licenses differ. Check the original model card and license before choosing a model for your application or redistributing it.
 
-## Bring your own model
-
-You can add a provider by implementing the public `Models` trait. The model must be compatible with the llama.cpp GGUF loader used by `rig-llama-cpp`.
-
-```rust
-use verbaflow::{Models, VerbaFlow};
-
-#[derive(Default)]
-struct MyTranslationModel;
-
-impl Models for MyTranslationModel {
-    fn name(&self) -> &'static str {
-        "model.gguf"
-    }
-
-    fn model_path(&self) -> &'static str {
-        "my-translation-model"
-    }
-
-    fn weights_url(&self) -> &'static str {
-        "https://example.com/path/to/model.gguf"
-    }
-}
-
-#[tokio::main]
-async fn main() -> Result<(), verbaflow::Error> {
-    let translator = VerbaFlow::new("./models", &MyTranslationModel).await?;
-
-    let result = translator
-        .translate("Hello!", "English", "German")
-        .await?;
-
-    println!("{result}");
-    Ok(())
-}
-```
-
-The provider's `model_path()` is appended to the base directory, `name()` is used as the model filename, and `weights_url()` is used when the file is missing.
 
 ## Feature flags
 
