@@ -1,8 +1,15 @@
 use std::path::Path;
 
 use crate::Error;
-pub use crate::models::{ModelFiles, Models};
-pub use crate::models::providers::*;
+use crate::Params;
+use crate::downloader::ModelFiles;
+
+use crate::providers::Provider;
+
+
+
+
+
 
 use rig::{
     agent::Agent,
@@ -12,68 +19,63 @@ use rig::{
 use rig_llama_cpp::{Client, FitParams};
 
 
-pub struct Prompter;
 
-impl Prompter {
-    
-    pub fn translate_system() -> String {
-        include_str!("../prompts/system/default.md").to_string()
-    }
-    
-    pub fn detect_system() -> String {
-        include_str!("../prompts/detection/text-detection.md").to_string()
-    }
-    
-    pub fn list_all() -> String {
-        include_str!("../prompts/detection/list-languages.md").to_string()
-    }
-    
-    pub fn detect_template(text: &str) -> String {
-        include_str!("../prompts/template/detect.tpl")
-            .replace("[TEXT]", text)
-    }
-    
-    pub fn translate_template(source_lang: &str, target_lang: &str, text: &str) -> String {
-        include_str!("../prompts/template/translate.tpl")
-            .replace("[SOURCE_LANG]", source_lang)
-            .replace("[TARGET_LANG]", target_lang)
-            .replace("[TEXT]", text)
-    }
 
-}
+
+
+
 
 pub struct Engine {
     _client: Client,
     pub agent: Agent,
+    pub provider: Provider,
 }
 
 impl Engine {
 
-    pub async fn new(base_dir: impl AsRef<Path>, models: &dyn Models) -> Result<Self, Error> {
+    pub async fn new(base_dir: impl AsRef<Path>, provider: Provider) -> Result<Self, Error> {
+
         let files = ModelFiles::new();
 
-        let weights = files.ensure_files(base_dir.as_ref().to_path_buf(), models).await?;
+        let template = provider.template();
 
-        let ctx_size = files.get_context_size();
-        let max_output = files.get_max_output_tokens();
+        let weights = files.ensure_files(base_dir.as_ref().to_path_buf(), template).await?;
+
+        let params = template.params.unwrap_or(
+            Params {
+                temperature: files.temperature,
+                top_p: Some(files.top_p),
+                top_k: files.top_k,
+                repetition_penalty: files.repetition_penalty,
+                context_size: files.context_size,
+                max_output_tokens: files.max_output_tokens
+            }
+        );
 
         let client = sawe::tokio::task::spawn_blocking(move || -> Result<Client, Error> {
             Ok(Client::builder(weights.display().to_string())
-                .n_ctx(ctx_size)
-                .fit(FitParams::default().with_n_ctx_min(ctx_size))
+                .n_ctx(params.context_size)
+                .fit(FitParams::default().with_n_ctx_min(params.context_size))
                 .build()?)
         }).await??;
 
         let agent = AgentBuilder::new(client.completion_model("local"))
-            .preamble(Prompter::translate_system())
-            .temperature(0.0)
-            .max_tokens(max_output)
+            //.preamble(Prompter::translate_system())
+            .name("default-translator")
+            .temperature(params.temperature as f64)
+            .max_tokens(params.max_output_tokens)
+            .top_p(params.top_p.unwrap_or(files.top_p) as f64)
             .build();
 
         Ok(Self {
             agent,
+            provider,
             _client: client,
         })
+    }
+
+    pub fn translate(&self) -> String {
+        "".to_string()
     }
 
 }
