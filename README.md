@@ -19,191 +19,406 @@ with automatic model downloads, an async API, and optional GPU acceleration.
 
 ---
 
-## Overview
+## Quick start
 
-`verbaflow` brings local, model-powered translation to Rust applications. It loads a GGUF language model through `rig-llama-cpp`, builds a translation agent with `rig`, and exposes a small asynchronous API for translating text and querying the selected model's language capabilities.
+Translate text locally with [VerbaFlow 0.1.1](https://crates.io/crates/verbaflow/0.1.1). This example downloads the [LFM2.5 350M GGUF](https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF) on first use (about 229 MB), then reuses the loaded model for two translations.
 
-Model weights are downloaded automatically on first use and stored in a directory you choose. Once the model is available locally, translation runs through the local inference engine instead of a hosted translation API.
+### 1. Create a project
 
-## Features
+```bash
+cargo new local-translator
+cd local-translator
+```
 
-- **Local inference** — run translations with GGUF models through llama.cpp.
-- **Simple async API** — load a model once, then translate as often as needed.
-- **Automatic model setup** — download missing model weights and reuse them on later runs.
-- **Built-in model providers** — choose from a collection of translation-focused models.
-- **Language discovery** — ask the selected model which languages it can understand.
-- **Translation-focused prompts** — preserve meaning, tone, names, formatting, URLs, code, and other structured content while returning only the translation.
-- **Hardware options** — build with optional Vulkan, CUDA, Metal, ROCm, or OpenMP support.
-- **Custom providers** — implement the `Models` trait to load a different compatible GGUF model.
-
-> Language coverage and translation quality depend on the model you select. `list_all()` is model-generated guidance, not a verified compatibility database.
-
-## Installation
-
-Add `verbaflow` from GitHub to your `Cargo.toml`:
+Add these entries under the existing `[dependencies]` heading in `Cargo.toml`. The exact version pin keeps the examples on 0.1.1.
 
 ```toml
-[dependencies]
-verbaflow = { version = "0.1" }
+verbaflow = "0.1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
-The repository currently declares version `0.1.0` in `Cargo.toml`. The Git dependency keeps the example tied directly to this repository.
+The default build uses local CPU inference. Have a C/C++ toolchain and CMake available for the native llama.cpp build. See [hardware options](#hardware-options) for GPU builds.
 
-## Quick start
-
-The following example uses the built-in `Murasaki4b` provider. On the first run, VerbaFlow downloads the model into the `models` directory. Later runs reuse the downloaded file.
+### 2. Replace `src/main.rs`
 
 ```rust
-use verbaflow::{Murasaki4b, VerbaFlow};
+use verbaflow::{Language, Provider, VerbaFlow};
 
 #[tokio::main]
 async fn main() -> Result<(), verbaflow::Error> {
-    // The model is downloaded automatically if it is not already present.
-    let translator = VerbaFlow::new("./models", &Murasaki4b::default()).await?;
+    let translator = VerbaFlow::new("./models", Provider::Lfm25350m).await?;
+    let languages: &'static [Language] = translator.list();
 
-    let translated = translator
-        .translate("Hello, my friend!", "English", "German")
-        .await?;
-
-    println!("{translated}");
-
+    for target in [Language::German, Language::French] {
+        if languages.contains(&target) {
+            let text = translator
+                .translate("The library opens at nine.", "English", target.name())
+                .await?;
+            println!("{target}: {text}");
+        }
+    }
     Ok(())
 }
 ```
 
-The model is stored below the directory passed to `VerbaFlow::new`, using the provider's configured model directory and filename. For `Murasaki4b`, the resulting layout is:
+### 3. Run it
 
-```text
-models/
-└── Murasaki-4B-v0.3-GGUF/
-    └── model.gguf
+```bash
+cargo run --release
 ```
 
-The model file can be large. Make sure the machine has enough disk space and an internet connection for the initial download.
+The first run needs internet access and enough disk space for the weights. Later runs reuse the cached file. Keep the same `VerbaFlow` instance alive to avoid reloading the model between requests.
 
-## API
+> **Upgrading from 0.1.0?** Pass a provider by value, such as `Provider::Gemma31bIt`. The constructor no longer takes a borrowed model object. Use `translator.list()` for template metadata. It returns `&'static [Language]` without generating a response.
 
-### Create a translator
+## Choose a model
+
+[Browse the model directory](SUPPORTED_MODELS.md) for download sizes, language coverage, memory estimates and CPU samples. The [0.1.1 registry](https://docs.rs/crate/verbaflow/0.1.1/source/src/providers.rs) contains 77 templates. A template can describe a model even when the high-level translator cannot run it.
+
+| Task | Provider | Source and target arguments |
+| --- | --- | --- |
+| Small multilingual CPU model | `Provider::Lfm25350m` | `"English"`, `"German"` |
+| Multilingual instruction model | `Provider::Gemma31bIt` | `"English"`, `"Spanish"` |
+| English ↔ Japanese | `Provider::Lfm2350mEnJpMt` | `"Japanese"`, `"English"` |
+| Japanese → Chinese only | `Provider::Murasaki4b` | `"Japanese"`, `"Chinese"` |
+| PLaMo raw prompt | `Provider::Plamo308b` | `"ja"`, `"en"` |
+
+### Inspect providers before downloading
+
+This standalone program needs no model files. It looks up a provider by its exact Rust name, prints the download URL and lists configured languages.
 
 ```rust
-let translator = VerbaFlow::new("./models", &Murasaki4b::default()).await?;
-```
+use verbaflow::{Language, Provider};
 
-`VerbaFlow::new` takes:
+fn main() -> Result<(), verbaflow::ParseLanguageError> {
+    let requested = std::env::args().nth(1).unwrap_or_else(|| "Lfm25350m".into());
+    let Some(provider) = Provider::ALL.iter().copied().find(|p| p.name() == requested) else {
+        eprintln!("Unknown provider: {requested}");
+        return Ok(());
+    };
 
-| Argument | Description |
-| --- | --- |
-| `path` | Base directory used to store downloaded model files. |
-| `models` | A provider implementing the `Models` trait. |
-
-The current implementation uses a 4,096-token context and a maximum output length of 1,024 tokens.
-
-### Translate text
-
-```rust
-let result = translator
-    .translate("Good morning!", "English", "German")
-    .await?;
-
-println!("{result}");
-```
-
-`translate` accepts the input text, source language, and target language. It returns the generated translation as a `String`. Empty text or empty language names are rejected with a `TranslateError`.
-
-### List supported languages
-
-```rust
-let languages: Vec<String> = translator.list();
-println!("{languages:#?}");
-```
-
-
-These methods prompt the loaded model to report the languages it understands. Their result can vary by model and should be treated as an estimate rather than a fixed, independently validated list.
-
-## Built-in model providers
-
-VerbaFlow includes providers for the following GGUF model variants. Each provider supplies the model filename, local directory name, and download URL.
-
-[View all supported models](SUPPORTED_MODELS.md)
-
-Use a provider by passing its default value to `VerbaFlow::new`:
-
-```rust
-use verbaflow::{HyMT318B, VerbaFlow};
-
-let translator = VerbaFlow::new("./models", &HyMT318B::default()).await?;
-```
-
-Model sizes, language coverage, quality, memory requirements, and licenses differ. Check the original model card and license before choosing a model for your application or redistributing it.
-
-
-## Feature flags
-
-The default feature set is empty. Optional features configure the underlying llama.cpp build or enable the demonstration binary.
-
-| Feature | Description |
-| --- | --- |
-| `cli` | Enables the `verbaflow` binary and its `anyhow`, `clap`, and `tracing-subscriber` dependencies. |
-| `gpu-vulkan` | Enables Vulkan support in `rig-llama-cpp`. |
-| `gpu-cuda` | Enables CUDA support in `rig-llama-cpp`. |
-| `gpu-metal` | Enables Metal support in `rig-llama-cpp`. |
-| `gpu-rocm` | Enables ROCm support in `rig-llama-cpp`. |
-| `openmp` | Enables OpenMP support in `rig-llama-cpp`. |
-
-Enable a backend when building your application:
-
-```toml
-[dependencies]
-verbaflow = {
-    git = "https://github.com/vexa-cx/verbaflow",
-    features = ["gpu-cuda"],
+    let t = provider.template();
+    println!("{} ({})", t.model, provider.name());
+    println!("Source: {}", t.source);
+    println!("Weights: {}", provider.download().unwrap_or("No GGUF listed"));
+    println!("Prompt format: {}", t.format);
+    println!("Arguments: {:?}", t.placeholders);
+    println!("Restrictions: {:?} / {:?}", t.languages_note, t.license_note);
+    for lang in Language::try_from_codes(t.languages)? {
+        println!("{} ({})", lang.name(), lang.code());
+    }
+    Ok(())
 }
 ```
 
-Choose the backend supported by your target machine and follow the llama.cpp build requirements for that backend. GPU features also require the corresponding native toolchain and compatible runtime hardware.
+Run it with `cargo run --release -- Gemma31bIt`. To print every ID, use `for p in Provider::ALL { println!("{}", p.name()); }` inside `main`.
 
-## Demo binary
+**Before loading a model**, check its prompt type as well as its download URL.
 
-The repository includes a small example binary. Run it with the `cli` feature:
+| Provider or prompt | Behavior in 0.1.1 |
+| --- | --- |
+| Plain-text chat or raw prompt | `VerbaFlow::translate` sends the default prompt to the local agent. The backend must support the model architecture. |
+| TranslateGemma | Rendering produces structured chat parts. Use a compatible external backend. The high-level translator rejects these parts. |
+| MADLAD-400 and NLLB | Rendering produces sequence-to-sequence input. Use a compatible encoder–decoder backend. |
+| `Provider::Nllb600m` | No download URL. Calling `new` can panic because the downloader unwraps the missing URL. Inspect or render this provider without loading it. |
 
-```bash
-cargo run --features cli --bin verbaflow
-```
+## Translation and languages
 
-The current binary is a demonstration runner: it loads `Murasaki4b`, prints the model's reported language list, and demonstrates English translations into German, Arabic, and Spanish. It stores the model under `./temp/models` relative to the working directory.
+### Translate with typed language values
 
-## Logging and downloads
-
-When a model file is missing, VerbaFlow downloads it using [`resumo`](https://github.com/p1mo/resumo) with tracing-based progress reporting. Configure a tracing subscriber in your application to see those events:
-
-```toml
-[dependencies]
-tracing = "0.1"
-tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
-```
+Use this helper with the quick-start translator. It checks the configured language list and passes English names to the prompt.
 
 ```rust
-tracing_subscriber::fmt()
-    .with_target(false)
-    .with_level(true)
-    .with_max_level(tracing::Level::INFO)
-    .init();
+use verbaflow::{Error, Language, VerbaFlow};
+
+async fn translate_named(
+    translator: &VerbaFlow,
+    text: &str,
+    from: Language,
+    to: Language,
+) -> Result<String, Error> {
+    let listed = translator.list();
+    if !listed.contains(&from) || !listed.contains(&to) {
+        return Err(Error::TranslateError(format!("Unlisted language: {from} → {to}")));
+    }
+    translator.translate(text, from.name(), to.name()).await
+}
 ```
 
-The model is not downloaded again while the expected model file remains in its configured location.
+Call it inside the async `main` with `translate_named(&translator, "Good morning!", Language::English, Language::German).await?`.
 
-## Runtime notes
+The list can be partial or empty. Two listed languages do not guarantee both directions. The engine inserts source and target strings exactly as supplied. Check `provider.template().placeholders` before choosing names, codes or localized labels.
 
-- The first initialization may take a while because it downloads the model and initializes the local inference engine.
-- Subsequent initializations reuse the local weights, but model loading still requires memory and startup time.
-- Translation performance depends heavily on model size, quantization, CPU/GPU, and available memory.
-- The current public translation method returns a completed `String`; it does not expose token-by-token streaming.
-- Model weights are provided by their respective upstream authors. Their licenses and usage terms are separate from VerbaFlow's crate license.
+### Parse codes, names and language pairs
+
+```rust
+use verbaflow::{Language, Provider};
+
+fn main() -> Result<(), verbaflow::ParseLanguageError> {
+    let german: Language = "deu_Latn".parse()?;
+    assert_eq!(Language::parse_from("German"), Some(german));
+    assert_eq!(Language::try_from("DE")?, german);
+    assert_eq!(german.code(), "de");
+    assert_eq!(german.as_str(), "de");
+    assert_eq!(german.name(), "German");
+    assert_eq!(german.to_string(), "German");
+    assert_eq!(german.flores_code(), Some("deu_Latn"));
+
+    let brazil = Language::try_from("pt_BR")?;
+    assert_eq!(brazil.base(), Language::Portuguese);
+    assert_eq!(brazil.iso_639_1(), Some("pt"));
+    let codes = Provider::RivaTranslate4b.template().languages;
+    assert_eq!(brazil.provider_value(codes), Some("pt-br"));
+
+    let pair = Language::parse_pair("ja -> zh");
+    assert_eq!(pair, Some((Language::Japanese, Language::Chinese)));
+    assert!(Language::ChineseTraditional.is_chinese());
+    assert_eq!(Language::parse_from("und"), None);
+    println!("{} registered language variants", Language::ALL.len());
+    Ok(())
+}
+```
+
+### Convert static lists
+
+`languages!` needs `Language` in scope. Use the default form for a provider selected at runtime and the explicit `const` form for a fixed list.
+
+```rust
+use verbaflow::{languages, Language, Provider};
+
+const CODES: &[&str] = &["en", "de"];
+const FIXED: &[Language] = languages!(const CODES);
+
+fn main() -> Result<(), verbaflow::ParseLanguageError> {
+    let provider = Provider::Lfm25350m;
+    let selected: &'static [Language] = languages!(provider.template().languages);
+    assert!(selected.contains(&Language::German));
+    assert_eq!(languages!(runtime CODES), FIXED);
+    assert_eq!(Language::from_codes(CODES), FIXED);
+    assert_eq!(Language::parse_array::<2>(CODES).as_slice(), FIXED);
+    assert!(Language::try_from_codes(&["unknown"]).is_err());
+    Ok(())
+}
+```
+
+Runtime conversion caches each distinct static list for the process lifetime. The runtime macro and `from_codes` panic on unknown entries. Prefer `try_from_codes` for fallible lookup or `parse_from` for individual user inputs. The constant form requires one valid language per entry.
+
+## Render prompts without inference
+
+`Provider::render` builds a prompt without loading weights. Use it to inspect a template, choose an alternate variant or forward a request to another backend.
+
+### Chat, raw text and sequence-to-sequence input
+
+```rust
+use verbaflow::{ChatContent, Prompt, Provider, RenderError, Request, Variant};
+
+fn main() -> Result<(), RenderError> {
+    for (provider, source, target) in [
+        (Provider::Lfm25350m, "English", "German"),
+        (Provider::Plamo308b, "en", "de"),
+        (Provider::TranslateGemma4B, "en", "de"),
+        (Provider::Madlad4003b, "en", "de"),
+        (Provider::Nllb600m, "eng_Latn", "deu_Latn"),
+    ] {
+        let request = Request {
+            source_language: source,
+            target_language: target,
+            input_text: "Good morning!",
+        };
+        println!("{}", provider.name());
+        match provider.render(Variant::Default, request)? {
+            Prompt::Chat(messages) => {
+                for msg in messages {
+                    match msg.content {
+                        ChatContent::Text(text) => println!("{:?}: {text}", msg.role),
+                        ChatContent::Parts(parts) => {
+                            for part in parts {
+                                println!("{} → {}: {}", part.source_lang_code,
+                                         part.target_lang_code, part.text);
+                            }
+                        }
+                    }
+                }
+            }
+            Prompt::Raw(text) => println!("Completion: {text}"),
+            Prompt::Seq2Seq(input) => println!("Encoder input: {input}"),
+        }
+    }
+    Ok(())
+}
+```
+
+The default renderer prefers chat messages, then raw text, then encoder input. For NLLB, configure the language IDs separately in your tokenizer and decoder.
+
+
+
+## Advanced usage
+
+### Inspect generation settings
+
+```rust
+use verbaflow::{Params, Provider};
+
+fn main() {
+    let provider = Provider::Gemma31bIt;
+    let params = provider.params().unwrap_or(Params::DEFAULT);
+    println!("Context: {}, output: {}", params.context_size, params.max_output_tokens);
+
+    let local = params
+        .with_context_size(4096)
+        .with_max_output_tokens(512)
+        .with_temperature(0.2)
+        .with_top_p(Some(0.9))
+        .with_top_k(Some(40))
+        .with_repetition_penalty(Some(1.05));
+    println!("Settings for my own backend: {local:?}");
+}
+```
+
+The builder methods return a modified copy. Neither constructor accepts parameter overrides. The engine uses the provider's context size, output limit, temperature and top-p. When the entire parameter block is absent, its defaults include 4,096 context tokens and 1,024 output tokens. The engine does not forward top-k or repetition penalty in this release.
+
+### Define a template
+
+```rust
+use verbaflow::{system, template, user, Params, Template};
+
+const MY_TEMPLATE: Template = template! {
+    provider: "MyTranslator",
+    model: "My local model",
+    languages: &["en", "de"],
+    messages: &[
+        system("Return only the translated text."),
+        user("Translate into [TARGET_LANGUAGE]:\n[INPUT_TEXT]"),
+    ],
+    params: Some(Params::DEFAULT.with_context_size(2048).with_max_output_tokens(256)),
+};
+
+fn main() {
+    assert_eq!(MY_TEMPLATE.messages.len(), 2);
+    assert!(MY_TEMPLATE.download.is_none());
+}
+```
+
+`template!` fills omitted fields from `Template::BLANK`. It creates data for your own code. Version 0.1.1 requires a built-in `Provider` for loading and rendering. Adding a new provider to that enum requires a source change.
+
+### Access the underlying agent
+
+```rust
+use verbaflow::{Engine, Provider};
+
+#[tokio::main]
+async fn main() -> Result<(), verbaflow::Error> {
+    let engine = Engine::new("./models", Provider::Lfm25350m).await?;
+    println!("Loaded {}", engine.provider.name());
+    let _agent = &engine.agent;
+    Ok(())
+}
+```
+
+Use `Engine` when integrating with Rig directly. Its zero-argument `translate()` is a placeholder that returns an empty string in 0.1.1. Use `VerbaFlow::translate` for translation.
+
+## Downloads and logging
+
+The cache path is `<base directory>/<32 hexadecimal characters>.gguf`. The filename depends on the provider ID, download URL and source URL. Changing any of them selects a different cache entry.
+
+To inspect the expected path without downloading, add `blake3 = "1"` to your dependencies. The exported `format_hash!` macro resolves this crate in the calling project.
+
+```rust
+use verbaflow::{format_hash, Provider};
+
+fn main() {
+    let t = Provider::Lfm25350m.template();
+    if let Some(url) = t.download {
+        let key = format_hash!("{}-{}-{}", t.provider, url, t.source);
+        println!("./models/{key}.gguf");
+    }
+}
+```
+
+The downloader checks whether the path exists. If a partial file prevents loading, remove that file and initialize the translator again.
+
+For download progress, add these dependencies to your application.
+
+```toml
+tracing = "0.1"
+tracing-subscriber = "0.3"
+```
+
+Initialize logging once before the first call to `VerbaFlow::new`.
+
+```rust
+fn init_logging() {
+    tracing_subscriber::fmt()
+        .with_target(false)
+        .with_max_level(tracing::Level::INFO)
+        .init();
+}
+```
+
+## Error handling
+
+Empty or whitespace-only text, source and target values produce `Error::TranslateError`. Reserved model tokens can produce `Error::RenderError`. Handle initialization errors separately from request errors.
+
+```rust
+use verbaflow::{Error, Provider, RenderError, VerbaFlow};
+
+#[tokio::main]
+async fn main() -> Result<(), Error> {
+    let translator = VerbaFlow::new("./models", Provider::Lfm25350m).await?;
+    match translator.translate("Hello!", "English", "German").await {
+        Ok(text) => println!("{text}"),
+        Err(Error::TranslateError(reason)) => eprintln!("{reason}"),
+        Err(Error::RenderError(RenderError::ControlMarker(token))) => {
+            eprintln!("Reserved token in input: {token}");
+        }
+        Err(other) => return Err(other),
+    }
+    Ok(())
+}
+```
+
+For example, `translator.translate("   ", "English", "German").await` fails before inference. Requesting an unavailable prompt, such as `Variant::Baseline` on `Provider::Lfm25350m`, yields `RenderError::MissingVariant` from `render`.
+
+## Hardware options
+
+The default feature set is empty. Choose the backend that matches your hardware and install its [native build prerequisites](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md).
+
+| Feature | Use | Example in an application with VerbaFlow as a dependency |
+| --- | --- | --- |
+| Default | CPU | `cargo build --release` |
+| `openmp` | OpenMP CPU parallelism | `cargo build --release --features verbaflow/openmp` |
+| `gpu-cuda` | NVIDIA CUDA | `cargo build --release --features verbaflow/gpu-cuda` |
+| `gpu-metal` | Apple Metal | `cargo build --release --features verbaflow/gpu-metal` |
+| `gpu-vulkan` | Vulkan | `cargo build --release --features verbaflow/gpu-vulkan` |
+| `gpu-rocm` | AMD ROCm | `cargo build --release --features verbaflow/gpu-rocm` |
+| `cli` | Bundled demonstration binary | `cargo install verbaflow --version '=0.1.1' --features cli --locked` |
+
+For persistent CUDA support, replace the VerbaFlow dependency line in `Cargo.toml` with this entry.
+
+```toml
+verbaflow = { version = "=0.1.1", features = ["gpu-cuda"] }
+```
+
+## Run the demo
+
+Install the published binary and run it from a writable directory.
+
+```bash
+cargo install verbaflow --version '=0.1.1' --features cli --locked
+verbaflow
+```
+
+From a checkout of the 0.1.1 source, you can run the same demo directly.
+
+```bash
+cargo run --release --features cli --bin verbaflow
+```
+
+The demo loads `Provider::Gemma31bIt` under `./temp/models`, prints its configured languages and translates a fixed English greeting into German, Arabic, Spanish, Hindi, Polish, Russian and Turkish. It takes no translation arguments.
 
 ## License
 
-VerbaFlow declares `MIT OR Apache-2.0` in its package metadata. Model weights are distributed under their own upstream licenses; check those terms separately before use or redistribution.
+VerbaFlow is available under MIT OR Apache-2.0. Model weights have separate licenses. Review the linked model cards before deploying or redistributing weights.
 
 ---
 
