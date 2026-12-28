@@ -29,8 +29,8 @@ jobs:
           add("linux-x86_64", "ubuntu-24.04", "cpu", "openmp", "vulkan", "cuda", "rocm")
           add("linux-arm64", "ubuntu-24.04-arm", "cpu", "openmp", "vulkan", "cuda")
           add("windows-x86_64", "windows-2022", "cpu", "openmp", "vulkan", "cuda")
-          add("windows-arm64", "windows-11-arm", "cpu", "openmp")
-          add("macos-x86_64", "macos-15-intel", "cpu", "metal", "openmp")
+          add("windows-arm64", "windows-11-arm", "cpu")
+          add("macos-x86_64", "macos-15-intel", "cpu", "openmp")
           add("macos-arm64", "macos-15", "cpu", "metal", "openmp")
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               print("matrix=" + json.dumps({"include": targets}), file=out)
@@ -92,7 +92,9 @@ jobs:
             rocm)
               curl -fsSL --retry 3 https://repo.radeon.com/rocm/rocm.gpg.key | gpg --dearmor | sudo tee /etc/apt/keyrings/rocm.gpg >/dev/null
               echo 'deb [arch=amd64 signed-by=/etc/apt/keyrings/rocm.gpg] https://repo.radeon.com/rocm/apt/7.1.1 noble main' | sudo tee /etc/apt/sources.list.d/rocm.list
-              packages+=(hip-dev hipblas-dev rocblas-dev rocm-llvm)
+              # Prefer AMD's packages over Ubuntu's older ROCm ones.
+              printf '%s\n' 'Package: *' 'Pin: release o=repo.radeon.com' 'Pin-Priority: 600' | sudo tee /etc/apt/preferences.d/rocm >/dev/null
+              packages+=(hip-dev hipblas-dev rocblas-dev rocm-llvm rocm-device-libs)
               echo /opt/rocm/bin >> "$GITHUB_PATH"
               cat >> "$GITHUB_ENV" <<'ENV'
           ROCM_PATH=/opt/rocm
@@ -122,6 +124,20 @@ jobs:
             'VULKAN_SDK=C:\VulkanSDK' >> $env:GITHUB_ENV
             'CMAKE_PREFIX_PATH=C:\VulkanSDK' >> $env:GITHUB_ENV
             'C:\VulkanSDK\Bin' >> $env:GITHUB_PATH
+          }
+
+      # The Visual Studio generator fails on the nested Vulkan shader build, and
+      # llama.cpp rejects plain MSVC on ARM.
+      - name: Windows build tools
+        if: runner.os == 'Windows' && (matrix.backend == 'vulkan' || matrix.platform == 'windows-arm64')
+        shell: pwsh
+        run: |
+          if (!(Get-Command ninja -ErrorAction SilentlyContinue)) { choco install ninja -y --no-progress }
+          "CMAKE_GENERATOR=Ninja" >> $env:GITHUB_ENV
+          if ($env:PLATFORM -eq 'windows-arm64') {
+            "CC=clang-cl" >> $env:GITHUB_ENV
+            "CXX=clang-cl" >> $env:GITHUB_ENV
+            'C:\Program Files\LLVM\bin' >> $env:GITHUB_PATH
           }
 
       - name: Windows CUDA toolkit
