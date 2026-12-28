@@ -147,6 +147,8 @@ jobs:
             openmp) features=(--features openmp) ;;
             *) features=(--features "gpu-$BACKEND") ;;
           esac
+          # --locked needs a lockfile; create one if the repo does not ship it.
+          [[ -f Cargo.lock ]] || cargo generate-lockfile
           cargo build --locked --release --bin verbaflow "${features[@]}"
           # llama.cpp can silently fall back to CPU when OpenMP is unavailable.
           if [[ $BACKEND == openmp ]]; then
