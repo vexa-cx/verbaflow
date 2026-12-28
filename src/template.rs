@@ -25,8 +25,6 @@ pub struct Template {
     pub messages_baseline: &'static [Message],
     /// Full prompt string for a completions endpoint.
     pub raw_prompt: Option<&'static str>,
-    /// Encoder input for sequence-to-sequence models.
-    pub input: Option<&'static str>,
     /// Stop strings.
     pub stop: &'static [&'static str],
     /// Sampling parameters.
@@ -57,7 +55,6 @@ impl Template {
         messages_for_chinese_pairs: &[],
         messages_baseline: &[],
         raw_prompt: None,
-        input: None,
         stop: &[],
         params: None,
         enable_thinking: None,

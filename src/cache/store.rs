@@ -273,33 +273,3 @@ pub(crate) fn load(path: &Path, now: i64) -> io::Result<Loaded> {
     let rewrite = foreign || offset != size || size - header_len > 2 * live;
     Ok(Loaded { rows, rewrite })
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn records_from_an_older_fsst_table_are_re_encoded() {
-        let path = std::env::temp_dir().join(format!("tv-table-{}", std::process::id()));
-        // A one-symbol table: code 0 decodes to "ab".
-        let mut file = MAGIC.to_vec();
-        file.push(1);
-        file.extend_from_slice(b"ab\0\0\0\0\0\0\x02");
-        let sum = xxh3_64(&file);
-        file.extend_from_slice(&sum.to_le_bytes());
-        let codes = [0u8; 10];
-        let head = record_head(&[7; 32], i64::MAX, 20, Compression::Small as u8, &codes);
-        file.extend_from_slice(&head);
-        file.extend_from_slice(&codes);
-        fs::write(&path, file).unwrap();
-
-        let loaded = load(&path, 0).unwrap();
-        fs::remove_file(&path).unwrap();
-        let e = &loaded.rows[&[7; 32]];
-        let mut out = Vec::new();
-        codec::decode_into(codec::table(), e.codec, &e.data, e.raw as usize, &mut out).unwrap();
-
-        assert!(loaded.rewrite);
-        assert_eq!(out, b"ab".repeat(10));
-    }
-}

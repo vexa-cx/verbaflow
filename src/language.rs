@@ -1243,7 +1243,7 @@ impl Language {
         if code.len() == 2 { Some(code) } else { None }
     }
 
-    /// FLORES tag when explicitly listed in the NLLB provider.
+    /// FLORES tag when available in the language registry.
     pub const fn flores_code(self) -> Option<&'static str> {
         self.info().flores
     }
