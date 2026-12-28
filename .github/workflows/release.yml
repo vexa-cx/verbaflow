@@ -1,19 +1,18 @@
 name: Release CLI
 
 on:
-  push:
-    tags: ['**']
   release:
     types: [published]
 
 permissions:
   contents: read
 
-# Creating a release with a new tag can trigger both events. Serialize them
-# and check the release again before scheduling any builds.
 concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
+
+env:
+  RELEASE_ID: ${{ github.event.release.id }}
 
 defaults:
   run:
@@ -21,7 +20,6 @@ defaults:
 
 jobs:
   plan:
-    if: github.event_name == 'release' || (github.event.created && !github.event.deleted)
     runs-on: ubuntu-24.04
     outputs:
       expected: ${{ steps.targets.outputs.expected }}
@@ -37,14 +35,12 @@ jobs:
         run: |
           import json, os, subprocess
           tag = os.environ["GITHUB_REF_NAME"]
-          result = subprocess.run(["gh", "release", "view", tag, "--json", "assets"],
-                                  capture_output=True, text=True)
-          existing = set()
-          if result.returncode == 0:
-              existing = {a["name"] for a in json.loads(result.stdout)["assets"]
-                          if a["size"] > 0 and a["state"] == "uploaded"}
-          elif "release not found" not in result.stderr.lower() and "404" not in result.stderr:
-              raise SystemExit(result.stderr)
+          api = "repos/{GH_REPO}/releases/{RELEASE_ID}".format(**os.environ)
+          release = json.loads(subprocess.check_output(["gh", "api", api]))
+          if release["draft"] or release["tag_name"] != tag:
+              raise SystemExit("The published release or its tag changed.")
+          existing = {a["name"] for a in release["assets"]
+                      if a["size"] > 0 and a["state"] == "uploaded"}
 
           targets = []
           def add(platform, runner, *backends):
@@ -333,14 +329,11 @@ jobs:
           if ref["sha"] != os.environ["GITHUB_SHA"]:
               raise SystemExit("Tag changed during the build. Refusing to publish.")
 
-          # Recheck at upload time. A maintainer can publish the release while
-          # jobs run. Never replace their title, notes, draft status or binaries.
-          view = subprocess.run(["gh", "release", "view", tag, "--json", "assets"],
-                                capture_output=True, text=True)
-          if view.returncode and "release not found" not in view.stderr.lower() and "404" not in view.stderr:
-              raise SystemExit(view.stderr)
-          exists = view.returncode == 0
-          assets = {a["name"]: a for a in json.loads(view.stdout)["assets"]} if exists else {}
+          # Stop if the original release was deleted, unpublished or retagged.
+          release = json.loads(gh("api", repo + "/releases/" + os.environ["RELEASE_ID"]))
+          if release["draft"] or release["tag_name"] != tag:
+              raise SystemExit("The published release or its tag changed.")
+          assets = {a["name"]: a for a in release["assets"]}
           hashes, upload = {}, []
           for name in sorted(expected):
               path = dist / name
@@ -371,15 +364,12 @@ jobs:
           checksum = Path(filename)
           checksum.write_text("".join(f"{digest}  {name}\n" for name, digest in hashes.items()))
           checksum_arg = f"{filename}#{label}"
-          if not exists:
-              gh("release", "create", tag, "--verify-tag", "--generate-notes", *upload, checksum_arg)
-          else:
-              if upload:
-                  gh("release", "upload", tag, *upload)
-              previous = assets.get(filename)
-              if previous is None:
-                  gh("release", "upload", tag, checksum_arg)
-              elif previous.get("label") != label:
-                  raise SystemExit("Both checksum names are in use. Existing files were kept.")
-              elif previous.get("digest") != "sha256:" + hashlib.sha256(checksum.read_bytes()).hexdigest():
-                  gh("release", "upload", tag, "--clobber", checksum_arg)
+          if upload:
+              gh("release", "upload", tag, *upload)
+          previous = assets.get(filename)
+          if previous is None:
+              gh("release", "upload", tag, checksum_arg)
+          elif previous.get("label") != label:
+              raise SystemExit("Both checksum names are in use. Existing files were kept.")
+          elif previous.get("digest") != "sha256:" + hashlib.sha256(checksum.read_bytes()).hexdigest():
+              gh("release", "upload", tag, "--clobber", checksum_arg)
