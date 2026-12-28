@@ -2,10 +2,11 @@
 
 # VerbaFlow
 
-**Local AI translation, directly from Rust.**
+***Local AI-powered machine translation for Rust.***
 
-A lightweight Rust library for translating text with local GGUF language models —
-with automatic model downloads, an async API, and optional GPU acceleration.
+### ***Break language barriers. Keep your data local.***
+
+Translate across languages, entirely on your own hardware. VerbaFlow brings seamless, offline AI translation to Rust with local LLMs and GPU acceleration.
 
 [![Rust](https://img.shields.io/badge/Rust-2021-orange?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![License](https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-blue?style=for-the-badge)](https://github.com/vexa-cx/verbaflow)
@@ -18,6 +19,15 @@ with automatic model downloads, an async API, and optional GPU acceleration.
 </div>
 
 ---
+
+## Features
+
+- 🌍 Multilingual machine translation
+- 🔒 Private, local inference
+- 📦 Automatic model downloads
+- ⚡ Asynchronous Rust API
+- 🚀 CUDA, Vulkan, Metal and ROCm support
+- 🧩 Custom GGUF model support
 
 ## Quick start
 
