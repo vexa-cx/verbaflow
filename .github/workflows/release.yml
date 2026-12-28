@@ -23,8 +23,13 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       expected: ${{ steps.targets.outputs.expected }}
-      other: ${{ steps.targets.outputs.other }}
-      mac: ${{ steps.targets.outputs.mac }}
+      pending: ${{ steps.targets.outputs.pending }}
+      linux_x86_64: ${{ steps.targets.outputs.linux_x86_64 }}
+      linux_arm64: ${{ steps.targets.outputs.linux_arm64 }}
+      windows_x86_64: ${{ steps.targets.outputs.windows_x86_64 }}
+      windows_arm64: ${{ steps.targets.outputs.windows_arm64 }}
+      macos_x86_64: ${{ steps.targets.outputs.macos_x86_64 }}
+      macos_arm64: ${{ steps.targets.outputs.macos_arm64 }}
     steps:
       - id: targets
         name: Select archives missing from the release
@@ -39,46 +44,57 @@ jobs:
           release = json.loads(subprocess.check_output(["gh", "api", api]))
           if release["draft"] or release["tag_name"] != tag:
               raise SystemExit("The published release or its tag changed.")
+          if release.get("immutable"):
+              raise SystemExit("This published release is immutable. GitHub does not allow new assets.")
           existing = {a["name"] for a in release["assets"]
                       if a["size"] > 0 and a["state"] == "uploaded"}
 
           targets = []
-          def add(platform, runner, *backends):
+          def add(platform, runner, *backends, fallback=None):
               ext = "zip" if platform.startswith("windows") else "tar.gz"
               for backend in backends:
                   artifact = f"verbaflow-{platform}-{backend}"
-                  targets.append(dict(platform=platform, runner=runner, backend=backend,
+                  targets.append(dict(platform=platform, runner=runner, fallback=fallback or runner, backend=backend,
                                       artifact=artifact, filename=f"{artifact}.{ext}"))
 
-          add("linux-x86_64", "ubuntu-24.04", "cpu", "openmp", "vulkan", "cuda", "rocm")
-          add("linux-arm64", "ubuntu-24.04-arm", "cpu", "openmp", "vulkan", "cuda")
-          add("windows-x86_64", "windows-2022", "cpu", "openmp", "vulkan", "cuda")
+          add("linux-x86_64", "ubuntu-24.04", "rocm", "cpu", "openmp", "vulkan", "cuda")
+          add("linux-arm64", "ubuntu-24.04-arm", "cuda", "cpu", "openmp", "vulkan")
+          add("windows-x86_64", "windows-2022", "cuda", "cpu", "openmp", "vulkan")
           add("windows-arm64", "windows-11-arm", "cpu")
-          add("macos-x86_64", "macos-26-intel", "cpu", "openmp")
-          add("macos-arm64", "macos-26", "cpu", "metal", "openmp")
+          add("macos-x86_64", "macos-26-intel", "cpu", "openmp", fallback="macos-15-intel")
+          add("macos-arm64", "macos-26", "cpu", "metal", "openmp", fallback="macos-15")
+          if len({t["filename"] for t in targets}) != 19:
+              raise SystemExit("Expected 19 distinct VerbaFlow archives.")
           pending = [t for t in targets if t["filename"] not in existing]
           print(f"{len(pending)} of {len(targets)} archives need building")
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               print("expected=" + json.dumps([t["filename"] for t in targets]), file=out)
-              for key, mac in [("mac", True), ("other", False)]:
-                  rows = [t for t in pending if t["platform"].startswith("macos") == mac]
-                  if rows:
-                      print(key + "=" + json.dumps({"include": rows}), file=out)
+              print(f"pending={len(pending)}", file=out)
+              for platform in sorted({t["platform"] for t in pending}):
+                  key = platform.replace("-", "_")
+                  rows = [t for t in pending if t["platform"] == platform]
+                  print(key + "=" + json.dumps({"include": rows}), file=out)
 
-  build:
+  # Each OS/architecture has its own build, artifact check and single retry.
+  # A slow GPU build must not delay retries for a different platform.
+  linux_x86_64:
     needs: plan
-    if: needs.plan.outputs.other != ''
+    if: needs.plan.outputs.linux_x86_64 != ''
     name: ${{ matrix.platform }} / ${{ matrix.backend }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 330
+    continue-on-error: true
     strategy:
       fail-fast: false
-      matrix: ${{ fromJSON(needs.plan.outputs.other) }}
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.linux_x86_64) }}
     env: &build_env
       PLATFORM: ${{ matrix.platform }}
       BACKEND: ${{ matrix.backend }}
       CMAKE_BUILD_PARALLEL_LEVEL: '2'
       CARGO_PROFILE_RELEASE_STRIP: debuginfo
+      CARGO_NET_RETRY: '5'
+      CARGO_HTTP_TIMEOUT: '120'
       GGML_METAL: ${{ matrix.backend == 'metal' && 'ON' || 'OFF' }}
     steps: &build_steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -136,8 +152,8 @@ jobs:
           ENV
               ;;
           esac
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends "${packages[@]}"
+          sudo apt-get -o Acquire::Retries=4 update
+          sudo apt-get -o Acquire::Retries=4 install -y --no-install-recommends "${packages[@]}"
 
       - name: Windows native dependencies
         if: runner.os == 'Windows'
@@ -149,7 +165,7 @@ jobs:
           "LIBCLANG_PATH=C:\Program Files\LLVM\bin" >> $env:GITHUB_ENV
           if ($env:BACKEND -eq 'vulkan') {
             $url = 'https://sdk.lunarg.com/sdk/download/1.4.321.1/windows/vulkansdk-windows-X64-1.4.321.1.exe'
-            Invoke-WebRequest $url -OutFile sdk.exe
+            Invoke-WebRequest $url -OutFile sdk.exe -MaximumRetryCount 3 -RetryIntervalSec 5
             $proc = Start-Process .\sdk.exe -ArgumentList '--root C:\VulkanSDK --accept-licenses --default-answer --confirm-command install' -Wait -PassThru
             if ($proc.ExitCode -ne 0) { throw 'Vulkan SDK installation failed' }
             'VULKAN_SDK=C:\VulkanSDK' >> $env:GITHUB_ENV
@@ -168,10 +184,16 @@ jobs:
           if ($env:PLATFORM -eq 'windows-arm64') {
             "CC=clang-cl" >> $env:GITHUB_ENV
             "CXX=clang-cl" >> $env:GITHUB_ENV
-            # cc-rs compiles wrapper_common.cpp before CMake starts.
-            "CXXFLAGS_aarch64_pc_windows_msvc=/EHsc" >> $env:GITHUB_ENV
+            # The slash form is converted to a path by Git Bash before Cargo runs.
+            "CXXFLAGS_aarch64_pc_windows_msvc=-EHsc" >> $env:GITHUB_ENV
             'C:\Program Files\LLVM\bin' >> $env:GITHUB_PATH
           }
+
+      - name: Check Windows ARM64 C++ exceptions through Git Bash
+        if: matrix.platform == 'windows-arm64'
+        run: |
+          echo 'int check() { try { throw 1; } catch (int code) { return code; } }' > exception-probe.cpp
+          clang-cl --target=aarch64-pc-windows-msvc "$CXXFLAGS_aarch64_pc_windows_msvc" -c -Foexception-probe.obj -- exception-probe.cpp
 
       - name: Windows CUDA toolkit
         if: runner.os == 'Windows' && matrix.backend == 'cuda'
@@ -199,11 +221,6 @@ jobs:
           # Prefer the committed lockfile, including on retries.
           [[ -f Cargo.lock ]] || cargo generate-lockfile
           cargo build --locked --release --bin verbaflow "${features[@]}"
-          # llama.cpp can silently fall back to CPU when OpenMP is unavailable.
-          if [[ $BACKEND == openmp ]]; then
-            cache=$(find "$CARGO_TARGET_DIR/release/build" -path '*/llama-cpp-sys-2*/out/build/CMakeCache.txt' -print -quit)
-            grep -q '^GGML_OPENMP_ENABLED:INTERNAL=ON' "$cache"
-          fi
           exe=verbaflow
           if [[ $RUNNER_OS == Windows ]]; then exe=verbaflow.exe; fi
           mkdir package
@@ -219,9 +236,41 @@ jobs:
       - name: Package
         shell: python
         run: |
-          import os, shutil
-          name = "verbaflow-{PLATFORM}-{BACKEND}".format(**os.environ)
-          shutil.make_archive("dist/" + name, "zip" if os.name == "nt" else "gztar", "package")
+          import os, re, shutil
+          from pathlib import Path
+
+          platform, backend = os.environ["PLATFORM"], os.environ["BACKEND"]
+          system, arch = platform.split("-")
+          exe = Path("package", "verbaflow.exe" if system == "windows" else "verbaflow")
+          # Check the binary itself, including GPU builds that cannot run on the host.
+          with exe.open("rb") as f:
+              head = f.read(64)
+              if system == "windows":
+                  f.seek(int.from_bytes(head[60:64], "little"))
+                  pe = f.read(6)
+                  valid = head[:2] == b"MZ" and pe[:4] == b"PE\0\0"
+                  machine, ids = pe[4:6], {"x86_64": 0x8664, "arm64": 0xaa64}
+              elif system == "linux":
+                  valid = head[:6] == b"\x7fELF\x02\x01"
+                  machine, ids = head[18:20], {"x86_64": 62, "arm64": 183}
+              else:
+                  valid = head[:4] == bytes.fromhex("cffaedfe")
+                  machine, ids = head[4:8], {"x86_64": 0x01000007, "arm64": 0x0100000c}
+          if not valid or int.from_bytes(machine, "little") != ids[arch]:
+              raise SystemExit(f"Unexpected executable format or architecture for {platform}")
+
+          # Verify the requested backend was enabled in llama.cpp, even without a GPU.
+          flags = {"openmp": "OPENMP_ENABLED", "cuda": "CUDA", "rocm": "HIP",
+                   "vulkan": "VULKAN", "metal": "METAL"}
+          if backend in flags:
+              key = "GGML_" + flags[backend]
+              build = Path(os.environ["CARGO_TARGET_DIR"], "release", "build")
+              caches = build.glob("llama-cpp-sys-2*/**/CMakeCache.txt")
+              enabled = re.compile(rf"^{key}:[^=]+=(ON|TRUE|YES|1)$", re.M | re.I)
+              if not any(enabled.search(p.read_text(errors="replace")) for p in caches):
+                  raise SystemExit(f"{key} was not enabled for {platform}")
+          name = f"verbaflow-{platform}-{backend}"
+          shutil.make_archive("dist/" + name, "zip" if system == "windows" else "gztar", "package")
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -229,88 +278,272 @@ jobs:
           path: dist/${{ matrix.filename }}
           compression-level: 0
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 14
 
-  mac:
-    needs: plan
-    if: needs.plan.outputs.mac != ''
-    name: ${{ matrix.platform }} / ${{ matrix.backend }}
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 180
-    # The second attempt reports any persistent macOS failures.
-    continue-on-error: true
-    strategy:
-      fail-fast: false
-      max-parallel: 2
-      matrix: ${{ fromJSON(needs.plan.outputs.mac) }}
-    env: *build_env
-    steps: *build_steps
-
-  # A runner that never starts cannot run a retry step. Check for the actual
-  # archives on Linux, then schedule only missing Macs on the other image.
-  check_mac:
-    needs: [plan, mac]
-    if: "!cancelled() && needs.plan.result == 'success' && needs.plan.outputs.mac != ''"
+  check_linux_x86_64:
+    name: Check linux-x86_64
+    needs: [plan, linux_x86_64]
+    if: "!cancelled() && needs.plan.result == 'success' && needs.plan.outputs.linux_x86_64 != ''"
     runs-on: ubuntu-24.04
-    permissions:
+    env:
+      TARGETS: ${{ needs.plan.outputs.linux_x86_64 }}
+    permissions: &check_permissions
       actions: read
-    outputs:
+    outputs: &check_outputs
       retry: ${{ steps.check.outputs.retry }}
-    steps:
+    steps: &check_steps
       - id: check
+        name: Find missing archives for this architecture
         shell: python
         env:
           GH_TOKEN: ${{ github.token }}
-          MAC: ${{ needs.plan.outputs.mac }}
         run: |
           import json, os, subprocess
           api = "repos/{GITHUB_REPOSITORY}/actions/runs/{GITHUB_RUN_ID}/artifacts?per_page=100".format(**os.environ)
           artifacts = json.loads(subprocess.check_output(["gh", "api", api]))["artifacts"]
           done = {a["name"] for a in artifacts if not a["expired"]}
-          missing = [t for t in json.loads(os.environ["MAC"])["include"] if t["artifact"] not in done]
+          missing = [t for t in json.loads(os.environ["TARGETS"])["include"] if t["artifact"] not in done]
+          # Keep the same SDK-compatible host family on Windows and Linux.
+          # Switch macOS images without switching processor architecture.
           for target in missing:
-              target["runner"] = "macos-15-intel" if target["platform"] == "macos-x86_64" else "macos-15"
+              target["runner"] = target["fallback"]
               print("Retrying", target["artifact"], "on", target["runner"])
           if missing:
               with open(os.environ["GITHUB_OUTPUT"], "a") as out:
                   print("retry=" + json.dumps({"include": missing}), file=out)
 
-  retry_mac:
-    needs: check_mac
-    if: "!cancelled() && needs.check_mac.outputs.retry != ''"
+  retry_linux_x86_64:
+    needs: check_linux_x86_64
+    if: "!cancelled() && needs.check_linux_x86_64.outputs.retry != ''"
+    name: Retry ${{ matrix.platform }} / ${{ matrix.backend }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJSON(needs.check_linux_x86_64.outputs.retry) }}
+    env: *build_env
+    steps: *build_steps
+
+  linux_arm64:
+    needs: plan
+    if: needs.plan.outputs.linux_arm64 != ''
+    name: ${{ matrix.platform }} / ${{ matrix.backend }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 330
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.linux_arm64) }}
+    env: *build_env
+    steps: *build_steps
+
+  check_linux_arm64:
+    name: Check linux-arm64
+    needs: [plan, linux_arm64]
+    if: "!cancelled() && needs.plan.result == 'success' && needs.plan.outputs.linux_arm64 != ''"
+    runs-on: ubuntu-24.04
+    env:
+      TARGETS: ${{ needs.plan.outputs.linux_arm64 }}
+    permissions: *check_permissions
+    outputs: *check_outputs
+    steps: *check_steps
+
+  retry_linux_arm64:
+    needs: check_linux_arm64
+    if: "!cancelled() && needs.check_linux_arm64.outputs.retry != ''"
+    name: Retry ${{ matrix.platform }} / ${{ matrix.backend }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJSON(needs.check_linux_arm64.outputs.retry) }}
+    env: *build_env
+    steps: *build_steps
+
+  windows_x86_64:
+    needs: plan
+    if: needs.plan.outputs.windows_x86_64 != ''
+    name: ${{ matrix.platform }} / ${{ matrix.backend }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 330
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.windows_x86_64) }}
+    env: *build_env
+    steps: *build_steps
+
+  check_windows_x86_64:
+    name: Check windows-x86_64
+    needs: [plan, windows_x86_64]
+    if: "!cancelled() && needs.plan.result == 'success' && needs.plan.outputs.windows_x86_64 != ''"
+    runs-on: ubuntu-24.04
+    env:
+      TARGETS: ${{ needs.plan.outputs.windows_x86_64 }}
+    permissions: *check_permissions
+    outputs: *check_outputs
+    steps: *check_steps
+
+  retry_windows_x86_64:
+    needs: check_windows_x86_64
+    if: "!cancelled() && needs.check_windows_x86_64.outputs.retry != ''"
+    name: Retry ${{ matrix.platform }} / ${{ matrix.backend }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJSON(needs.check_windows_x86_64.outputs.retry) }}
+    env: *build_env
+    steps: *build_steps
+
+  windows_arm64:
+    needs: plan
+    if: needs.plan.outputs.windows_arm64 != ''
+    name: ${{ matrix.platform }} / ${{ matrix.backend }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 330
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.windows_arm64) }}
+    env: *build_env
+    steps: *build_steps
+
+  check_windows_arm64:
+    name: Check windows-arm64
+    needs: [plan, windows_arm64]
+    if: "!cancelled() && needs.plan.result == 'success' && needs.plan.outputs.windows_arm64 != ''"
+    runs-on: ubuntu-24.04
+    env:
+      TARGETS: ${{ needs.plan.outputs.windows_arm64 }}
+    permissions: *check_permissions
+    outputs: *check_outputs
+    steps: *check_steps
+
+  retry_windows_arm64:
+    needs: check_windows_arm64
+    if: "!cancelled() && needs.check_windows_arm64.outputs.retry != ''"
+    name: Retry ${{ matrix.platform }} / ${{ matrix.backend }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJSON(needs.check_windows_arm64.outputs.retry) }}
+    env: *build_env
+    steps: *build_steps
+
+  macos_x86_64:
+    needs: plan
+    if: needs.plan.outputs.macos_x86_64 != ''
+    name: ${{ matrix.platform }} / ${{ matrix.backend }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJSON(needs.plan.outputs.macos_x86_64) }}
+    env: *build_env
+    steps: *build_steps
+
+  check_macos_x86_64:
+    name: Check macos-x86_64
+    needs: [plan, macos_x86_64]
+    if: "!cancelled() && needs.plan.result == 'success' && needs.plan.outputs.macos_x86_64 != ''"
+    runs-on: ubuntu-24.04
+    env:
+      TARGETS: ${{ needs.plan.outputs.macos_x86_64 }}
+    permissions: *check_permissions
+    outputs: *check_outputs
+    steps: *check_steps
+
+  retry_macos_x86_64:
+    needs: check_macos_x86_64
+    if: "!cancelled() && needs.check_macos_x86_64.outputs.retry != ''"
     name: Retry ${{ matrix.platform }} / ${{ matrix.backend }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 180
     strategy:
       fail-fast: false
       max-parallel: 1
-      matrix: ${{ fromJSON(needs.check_mac.outputs.retry) }}
+      matrix: ${{ fromJSON(needs.check_macos_x86_64.outputs.retry) }}
+    env: *build_env
+    steps: *build_steps
+
+  macos_arm64:
+    needs: plan
+    if: needs.plan.outputs.macos_arm64 != ''
+    name: ${{ matrix.platform }} / ${{ matrix.backend }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJSON(needs.plan.outputs.macos_arm64) }}
+    env: *build_env
+    steps: *build_steps
+
+  check_macos_arm64:
+    name: Check macos-arm64
+    needs: [plan, macos_arm64]
+    if: "!cancelled() && needs.plan.result == 'success' && needs.plan.outputs.macos_arm64 != ''"
+    runs-on: ubuntu-24.04
+    env:
+      TARGETS: ${{ needs.plan.outputs.macos_arm64 }}
+    permissions: *check_permissions
+    outputs: *check_outputs
+    steps: *check_steps
+
+  retry_macos_arm64:
+    needs: check_macos_arm64
+    if: "!cancelled() && needs.check_macos_arm64.outputs.retry != ''"
+    name: Retry ${{ matrix.platform }} / ${{ matrix.backend }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJSON(needs.check_macos_arm64.outputs.retry) }}
     env: *build_env
     steps: *build_steps
 
   publish:
-    needs: [plan, build, mac, check_mac, retry_mac]
-    if: >-
-      !cancelled() && needs.plan.result == 'success' &&
-      (needs.plan.outputs.other != '' || needs.plan.outputs.mac != '')
+    needs:
+      - plan
+      - retry_linux_x86_64
+      - retry_linux_arm64
+      - retry_windows_x86_64
+      - retry_windows_arm64
+      - retry_macos_x86_64
+      - retry_macos_arm64
+    if: "!cancelled() && needs.plan.result == 'success'"
     permissions:
       contents: write
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: needs.plan.outputs.pending != '0'
         with:
           pattern: verbaflow-*
           merge-multiple: true
           path: dist
 
-      - name: Publish available archives and checksums for this tag
+      - name: Publish and verify all 19 archives and their checksums
         shell: python
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           EXPECTED: ${{ needs.plan.outputs.expected }}
         run: |
-          import hashlib, json, os, re, subprocess
+          import hashlib, json, os, re, subprocess, time
           from pathlib import Path
           from urllib.parse import quote
 
@@ -330,16 +563,19 @@ jobs:
               raise SystemExit("Tag changed during the build. Refusing to publish.")
 
           # Stop if the original release was deleted, unpublished or retagged.
-          release = json.loads(gh("api", repo + "/releases/" + os.environ["RELEASE_ID"]))
-          if release["draft"] or release["tag_name"] != tag:
-              raise SystemExit("The published release or its tag changed.")
-          assets = {a["name"]: a for a in release["assets"]}
+          def read_assets():
+              release = json.loads(gh("api", repo + "/releases/" + os.environ["RELEASE_ID"]))
+              if release["draft"] or release["tag_name"] != tag or release.get("immutable"):
+                  raise SystemExit("The release changed or is no longer writable.")
+              return {a["name"]: a for a in release["assets"]}
+
+          assets = read_assets()
           hashes, upload = {}, []
           for name in sorted(expected):
               path = dist / name
               if name in assets:
                   digest = assets[name].get("digest") or ""
-                  if assets[name]["state"] != "uploaded" or not re.fullmatch("sha256:[0-9a-f]{64}", digest):
+                  if assets[name]["state"] != "uploaded" or not assets[name]["size"] or not re.fullmatch("sha256:[0-9a-f]{64}", digest):
                       raise SystemExit(f"Cannot verify existing asset {name}. Check the release.")
                   hashes[name] = digest[7:]
               elif path.is_file() and not path.is_symlink() and path.stat().st_size:
@@ -347,29 +583,57 @@ jobs:
                       hashes[name] = hashlib.file_digest(f, "sha256").hexdigest()
                   upload.append(str(path))
 
-          if not hashes:
-              raise SystemExit("No usable archives were produced.")
+          # A published release already exists. Hold the upload until every target
+          # is available locally or on that release. A rerun reuses successful jobs.
+          summary = Path(os.environ["GITHUB_STEP_SUMMARY"])
           missing = sorted(expected - hashes.keys())
-          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
-              print(f"## {len(hashes)} of {len(expected)} archives available", file=summary)
-              if missing:
-                  print("Missing builds\n" + "".join(f"- {name}\n" for name in missing), file=summary)
-                  print("::warning::Publishing completed builds. Missing: " + ", ".join(missing))
+          if missing:
+              summary.write_text(f"## Incomplete build ({len(hashes)}/{len(expected)})\n"
+                                 + "".join(f"- {name}\n" for name in missing))
+              raise SystemExit("Upload paused. Missing archives: " + ", ".join(missing))
 
-          # Keep the checksum list current across partial releases and reruns.
           label = "VerbaFlow SHA-256 checksums"
           filename = "SHA256SUMS"
           if filename in assets and assets[filename].get("label") != label:
               filename = "verbaflow-SHA256SUMS"
+          if filename in assets and assets[filename].get("label") != label:
+              raise SystemExit("Both checksum names are in use. Existing files were kept.")
           checksum = Path(filename)
           checksum.write_text("".join(f"{digest}  {name}\n" for name, digest in hashes.items()))
-          checksum_arg = f"{filename}#{label}"
-          if upload:
-              gh("release", "upload", tag, *upload)
-          previous = assets.get(filename)
-          if previous is None:
-              gh("release", "upload", tag, checksum_arg)
-          elif previous.get("label") != label:
-              raise SystemExit("Both checksum names are in use. Existing files were kept.")
-          elif previous.get("digest") != "sha256:" + hashlib.sha256(checksum.read_bytes()).hexdigest():
-              gh("release", "upload", tag, "--clobber", checksum_arg)
+          checksum_hash = hashlib.sha256(checksum.read_bytes()).hexdigest()
+
+          # A network error can occur after GitHub has accepted some files.
+          # Reconcile by name and SHA-256 before retrying only the missing files.
+          def verified(name, digest):
+              item = assets.get(name, {})
+              return (item.get("state") == "uploaded" and item.get("size", 0) > 0
+                      and item.get("digest") == "sha256:" + digest)
+
+          for attempt in range(4):
+              if attempt:
+                  time.sleep(3 * attempt)
+                  assets = read_assets()
+              remaining = [path for path in upload if Path(path).name not in assets]
+              try:
+                  if remaining:
+                      gh("release", "upload", tag, *remaining)
+                      assets = read_assets()
+                  incomplete = [name for name, digest in hashes.items() if not verified(name, digest)]
+                  if incomplete:
+                      print("Waiting for verified release assets:", ", ".join(incomplete))
+                      continue
+                  if not verified(filename, checksum_hash):
+                      previous = assets.get(filename)
+                      if previous and previous.get("label") != label:
+                          raise SystemExit("Refusing to overwrite an unrelated checksum file.")
+                      options = ["--clobber"] if previous else []
+                      gh("release", "upload", tag, *options, f"{filename}#{label}")
+                      assets = read_assets()
+                  if verified(filename, checksum_hash) and all(verified(n, h) for n, h in hashes.items()):
+                      summary.write_text(f"## Verified {len(hashes)}/{len(expected)} archives and {filename} on GitHub\n")
+                      break
+              except subprocess.CalledProcessError:
+                  if attempt == 3:
+                      raise
+          else:
+              raise SystemExit("GitHub did not confirm all archive and checksum digests.")
