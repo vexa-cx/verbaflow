@@ -1,0 +1,230 @@
+name: Release CLI
+on:
+  push:
+    tags: ['**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: github.event.created && !github.event.deleted
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.targets.outputs.matrix }}
+    steps:
+      - id: targets
+        shell: python
+        run: |
+          import json, os
+          targets = []
+          def add(platform, runner, *backends):
+              for backend in backends:
+                  targets.append(dict(platform=platform, runner=runner, backend=backend))
+
+          add("linux-x86_64", "ubuntu-24.04", "cpu", "openmp", "vulkan", "cuda", "rocm")
+          add("linux-arm64", "ubuntu-24.04-arm", "cpu", "openmp", "vulkan", "cuda")
+          add("windows-x86_64", "windows-2022", "cpu", "openmp", "vulkan", "cuda")
+          add("windows-arm64", "windows-11-arm", "cpu", "openmp")
+          add("macos-x86_64", "macos-15-intel", "cpu", "metal", "openmp")
+          add("macos-arm64", "macos-15", "cpu", "metal", "openmp")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("matrix=" + json.dumps({"include": targets}), file=out)
+
+  build:
+    needs: plan
+    name: ${{ matrix.platform }} / ${{ matrix.backend }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      PLATFORM: ${{ matrix.platform }}
+      BACKEND: ${{ matrix.backend }}
+      CMAKE_BUILD_PARALLEL_LEVEL: '2'
+      CARGO_PROFILE_RELEASE_STRIP: debuginfo
+      GGML_METAL: ${{ matrix.backend == 'metal' && 'ON' || 'OFF' }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Select native Rust toolchain
+        run: |
+          arch=x86_64
+          if [[ $PLATFORM == *-arm64 ]]; then arch=aarch64; fi
+          case "$RUNNER_OS" in
+            Windows) host=$arch-pc-windows-msvc ;;
+            macOS) host=$arch-apple-darwin ;;
+            Linux) host=$arch-unknown-linux-gnu ;;
+          esac
+          rustup toolchain install "stable-$host" --profile minimal
+          echo "RUSTUP_TOOLCHAIN=stable-$host" >> "$GITHUB_ENV"
+          target_dir="$PWD/target"
+          if [[ $RUNNER_OS == Windows ]]; then target_dir=C:/vf; fi
+          echo "CARGO_TARGET_DIR=$target_dir" >> "$GITHUB_ENV"
+
+      - name: Linux native dependencies
+        if: runner.os == 'Linux'
+        run: |
+          packages=(clang libclang-dev cmake ninja-build pkg-config)
+          case "$BACKEND" in
+            vulkan) packages+=(libvulkan-dev glslc spirv-headers) ;;
+            cuda)
+              arch=x86_64
+              if [[ $PLATFORM == *-arm64 ]]; then arch=sbsa; fi
+              curl -fsSL --retry 3 "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/$arch/cuda-keyring_1.1-1_all.deb" -o keyring.deb
+              sudo dpkg -i keyring.deb
+              packages+=(cuda-compiler-12-8 cuda-cudart-dev-12-8 cuda-driver-dev-12-8 libcublas-dev-12-8)
+              cuda=/usr/local/cuda-12.8
+              echo "$cuda/bin" >> "$GITHUB_PATH"
+              echo "CUDA_PATH=$cuda" >> "$GITHUB_ENV"
+              echo "LIBRARY_PATH=$cuda/lib64/stubs:$cuda/lib64" >> "$GITHUB_ENV"
+              ;;
+            rocm)
+              curl -fsSL --retry 3 https://repo.radeon.com/rocm/rocm.gpg.key | gpg --dearmor | sudo tee /etc/apt/keyrings/rocm.gpg >/dev/null
+              echo 'deb [arch=amd64 signed-by=/etc/apt/keyrings/rocm.gpg] https://repo.radeon.com/rocm/apt/7.1.1 noble main' | sudo tee /etc/apt/sources.list.d/rocm.list
+              packages+=(hip-dev hipblas-dev rocblas-dev rocm-llvm)
+              echo /opt/rocm/bin >> "$GITHUB_PATH"
+              cat >> "$GITHUB_ENV" <<'ENV'
+          ROCM_PATH=/opt/rocm
+          CMAKE_PREFIX_PATH=/opt/rocm
+          CMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++
+          CMAKE_HIP_ARCHITECTURES=gfx906;gfx908;gfx90a;gfx942;gfx1030;gfx1100;gfx1101;gfx1102;gfx1150;gfx1200;gfx1201
+          LD_LIBRARY_PATH=/opt/rocm/lib
+          ENV
+              ;;
+          esac
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends "${packages[@]}"
+
+      - name: Windows native dependencies
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (!(Test-Path 'C:\Program Files\LLVM\bin\libclang.dll')) {
+            choco install llvm -y --no-progress
+          }
+          "LIBCLANG_PATH=C:\Program Files\LLVM\bin" >> $env:GITHUB_ENV
+          if ($env:BACKEND -eq 'vulkan') {
+            $url = 'https://sdk.lunarg.com/sdk/download/1.4.321.1/windows/vulkansdk-windows-X64-1.4.321.1.exe'
+            Invoke-WebRequest $url -OutFile sdk.exe
+            $proc = Start-Process .\sdk.exe -ArgumentList '--root C:\VulkanSDK --accept-licenses --default-answer --confirm-command install' -Wait -PassThru
+            if ($proc.ExitCode -ne 0) { throw 'Vulkan SDK installation failed' }
+            'VULKAN_SDK=C:\VulkanSDK' >> $env:GITHUB_ENV
+            'CMAKE_PREFIX_PATH=C:\VulkanSDK' >> $env:GITHUB_ENV
+            'C:\VulkanSDK\Bin' >> $env:GITHUB_PATH
+          }
+
+      - name: Windows CUDA toolkit
+        if: runner.os == 'Windows' && matrix.backend == 'cuda'
+        uses: Jimver/cuda-toolkit@b6fc3a9f3f15256d9d94ffe1254f9c5a2565cde6 # v0.2.30
+        with:
+          cuda: '12.8.1'
+          method: network
+          sub-packages: '["nvcc","cudart","cublas","cublas_dev","visual_studio_integration"]'
+
+      - name: macOS OpenMP
+        if: runner.os == 'macOS' && matrix.backend == 'openmp'
+        run: |
+          brew install libomp
+          omp=$(brew --prefix libomp)
+          echo "CMAKE_PREFIX_PATH=$omp" >> "$GITHUB_ENV"
+          echo "RUSTFLAGS=-L native=$omp/lib -l omp" >> "$GITHUB_ENV"
+
+      - name: Build CLI and check startup
+        run: |
+          case "$BACKEND" in
+            cpu) features=() ;;
+            openmp) features=(--features openmp) ;;
+            *) features=(--features "gpu-$BACKEND") ;;
+          esac
+          cargo build --locked --release --bin verbaflow "${features[@]}"
+          # llama.cpp can silently fall back to CPU when OpenMP is unavailable.
+          if [[ $BACKEND == openmp ]]; then
+            cache=$(find "$CARGO_TARGET_DIR/release/build" -path '*/llama-cpp-sys-2*/out/build/CMakeCache.txt' -print -quit)
+            grep -q '^GGML_OPENMP_ENABLED:INTERNAL=ON' "$cache"
+          fi
+          exe=verbaflow
+          if [[ $RUNNER_OS == Windows ]]; then exe=verbaflow.exe; fi
+          mkdir package
+          cp "$CARGO_TARGET_DIR/release/$exe" README.md SUPPORTED_MODELS.md package/
+          # Hosted runners lack the GPU driver DLLs needed at process startup.
+          case "$BACKEND" in
+            cpu|openmp|metal)
+              "package/$exe" --help
+              "package/$exe" --models > models.tsv
+              grep -q '^EuroLlm9b' models.tsv ;;
+          esac
+
+      - name: Package
+        shell: python
+        run: |
+          import os, shutil
+          name = "verbaflow-{PLATFORM}-{BACKEND}".format(**os.environ)
+          shutil.make_archive("dist/" + name, "zip" if os.name == "nt" else "gztar", "package")
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verbaflow-${{ matrix.platform }}-${{ matrix.backend }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: [plan, build]
+    if: "!cancelled() && needs.plan.result == 'success'"
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: verbaflow-*
+          merge-multiple: true
+          path: dist
+      - name: Check coverage and prepare release notes
+        shell: python
+        env:
+          MATRIX: ${{ needs.plan.outputs.matrix }}
+        run: |
+          import json, os, pathlib
+          required = {"linux-x86_64", "windows-x86_64", "macos-arm64"}
+          missing = []
+          for entry in json.loads(os.environ["MATRIX"])["include"]:
+              platform, backend = entry["platform"], entry["backend"]
+              ext = "zip" if platform.startswith("windows") else "tar.gz"
+              name = f"verbaflow-{platform}-{backend}.{ext}"
+              path = pathlib.Path("dist", name)
+              if not path.is_file() or not path.stat().st_size:
+                  missing.append(name)
+              elif backend == "cpu":
+                  required.discard(platform)
+          if required:
+              raise SystemExit(f"Missing required CPU builds for {sorted(required)}")
+          notes = "Choose your OS, architecture and backend. Start with CPU if unsure. See README.md in each archive for runtime dependencies. Model weights are downloaded separately.\n"
+          if missing:
+              print("::warning::Some builds failed. See the release notes.")
+              notes += "\n### Unavailable builds\n" + "".join(f"- {name}\n" for name in missing)
+          pathlib.Path("notes.md").write_text(notes)
+      - name: Publish verified tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          (cd dist && sha256sum verbaflow-* > SHA256SUMS)
+          tag="$GITHUB_REF_NAME"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists for $tag. Refusing to overwrite."
+            exit 1
+          fi
+          gh release create "$tag" dist/* --verify-tag --generate-notes --notes-file notes.md

@@ -2,7 +2,6 @@ use clap::{Command, arg};
 use sawe::tokio;
 use std::str::FromStr;
 use std::io::{self, Write};
-use sys_locale::get_locale;
 use verbaflow::{Content, Language, Provider, StreamExt, VerbaFlow};
 
 fn supported_models() -> io::Result<()> {
@@ -25,7 +24,7 @@ fn supported_models() -> io::Result<()> {
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
-
+    
     let args = Command::new("verbaflow")
         .about("Detect a language or stream a translation with Qwen3.5-0.8B")
         .arg(
@@ -72,28 +71,32 @@ async fn main() -> anyhow::Result<()> {
         return Ok(());
     }
 
+    let filter = tracing_subscriber::EnvFilter::try_from_default_env()
+        .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("off"));
     tracing_subscriber::fmt()
         .with_writer(io::stderr)
         .with_target(false)
         .with_timer(tracing_subscriber::fmt::time::uptime())
-        .with_max_level(tracing::Level::INFO)
+        .with_env_filter(filter)
         .init();
 
     let model_path = std::env::current_dir()?.join("temp").join("models");
-
     let mut engine = VerbaFlow::new(model_path, provider).await?;
+
     if let Some(path) = args.get_one::<String>("cache") {
         engine.cache_mut().set_persistent(path)?;
     }
+
     let source = args
         .get_one::<String>("from")
         .map(String::as_str)
         .unwrap_or(if input.is_some() { "auto" } else { "en" });
-    let sys_local = get_locale().unwrap_or_else(|| String::from("en-US"));
+
+    let locale = sys_locale::get_locale().unwrap_or_else(|| String::from("en-US"));
     let target = args
         .get_one::<String>("to")
         .map(String::as_str)
-        .or_else(|| Some(&sys_local))
+        .or_else(|| Some(&locale))
         .ok_or_else(|| anyhow::anyhow!("specify a target with --to"))?;
 
     let mut stream = engine

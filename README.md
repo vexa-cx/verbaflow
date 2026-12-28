@@ -119,7 +119,7 @@ async fn main() -> Result<(), verbaflow::Error> {
 }
 ```
 
-- Import `verbaflow::StreamExt` for `.next()`. Each item carries a new text fragment or a generation error. Append fragments in order, preserving spaces and line breaks. Trim only the joined string if you want the same whitespace handling as `translate`. Reasoning and the repeated final response are excluded.
+- Import `verbaflow::StreamExt` for `.next()`. Each item carries a new text fragment or a generation error. Append fragments in order, preserving spaces and line breaks. Both methods trim outer whitespace and omit reasoning blocks, even when a `<think>` tag spans multiple fragments. A stream excludes the repeated final response.
 - Detection runs locally. VerbaFlow accepts a reliable [Whatlang](https://crates.io/crates/whatlang) result or a lower-confidence result confirmed by [Whichlang](https://crates.io/crates/whichlang). Otherwise, if the provider defines a detection prompt, VerbaFlow uses its temperature and token limit for a separate request. Model errors are propagated.
 - A model reply of `und`, nonlinguistic input or inconclusive detection gives `Ok(None)`. Automatic translation then returns `Error::UndeterminedLanguage`. Short or mixed-language text can be ambiguous. Supply an explicit source in that case. Empty input and reserved control markers produce errors.
 - Detection does not verify translation support. With `"auto"`, VerbaFlow chooses a source name or a provider code. If a code requires a specific script or locale, supply it explicitly. Use the provider's expected target format as usual.
@@ -164,17 +164,17 @@ async fn main() -> Result<(), verbaflow::Error> {
 
 ### Inspect providers before downloading
 
-This standalone program needs no model files. It looks up a provider by its exact Rust name, prints the download URL and lists configured languages.
+Provider names ignore ASCII case and surrounding whitespace. Both `Provider::from_str("EuroLlm9b")` and `"eurollm9b".parse::<Provider>()` return `Ok(Provider::EuroLlm9b)`. Unknown names return `ParseProviderError`.
+
+This standalone program prints the download URL and lists configured languages without loading model files.
 
 ```rust
+use std::str::FromStr;
 use verbaflow::{Language, Provider};
 
-fn main() -> Result<(), verbaflow::ParseLanguageError> {
+fn main() -> Result<(), Box<dyn std::error::Error>> {
     let requested = std::env::args().nth(1).unwrap_or_else(|| "Lfm25350m".into());
-    let Some(provider) = Provider::ALL.iter().copied().find(|p| p.name() == requested) else {
-        eprintln!("Unknown provider: {requested}");
-        return Ok(());
-    };
+    let provider = Provider::from_str(&requested)?;
 
     let t = provider.template();
     println!("{} ({})", t.model, provider.name());
@@ -190,7 +190,7 @@ fn main() -> Result<(), verbaflow::ParseLanguageError> {
 }
 ```
 
-Run it with `cargo run --release -- Gemma31bIt`. To print every ID, use `for p in Provider::ALL { println!("{}", p.name()); }` inside `main`.
+Run it with `cargo run --release -- eurollm9b`. To print every ID, use `for p in Provider::ALL { println!("{}", p.name()); }` inside `main`.
 
 **Before loading a model**, check its prompt type as well as its download URL.
 
@@ -371,6 +371,8 @@ fn main() {
 }
 ```
 
+`template!` fills omitted fields from `Template::BLANK`. It creates data for your own code. VerbaFlow requires a built-in `Provider` for loading and rendering. Adding a new provider to that enum requires a source change.
+
 ### Access the underlying agent
 
 ```rust
@@ -449,9 +451,25 @@ async fn main() -> Result<(), Error> {
 
 For example, `translator.translate("   ", "English", "German").await` fails before inference. Requesting an unavailable prompt, such as `Variant::Baseline` on `Provider::Lfm25350m`, yields `RenderError::MissingVariant` from `render`.
 
+## CLI releases
+
+Download an archive from [GitHub Releases](https://github.com/vexa-cx/verbaflow/releases) and check it against `SHA256SUMS`. Extract it and run `./verbaflow --models` or `.\verbaflow.exe --models` on Windows. Model weights are separate and download on first use.
+
+| Platform | x86_64 | ARM64 |
+| --- | --- | --- |
+| Linux (Ubuntu 24.04 build) | CPU, OpenMP, Vulkan, CUDA, ROCm | CPU, OpenMP, Vulkan, CUDA (SBSA) |
+| Windows (MSVC) | CPU, OpenMP, Vulkan, CUDA | CPU, OpenMP |
+| macOS | CPU, OpenMP, Metal | CPU, OpenMP, Metal |
+
+Choose CPU if unsure. Windows builds may require the Microsoft Visual C++ Redistributable. OpenMP uses libgomp on Linux, the MSVC runtime on Windows and Homebrew libomp on macOS. Vulkan needs a compatible driver and loader. Metal requires a Metal-capable Mac. CUDA needs an NVIDIA driver compatible with CUDA 12.8 and, on Windows, CUDA 12.8 runtime and cuBLAS DLLs on PATH. The Linux ARM64 CUDA build targets SBSA servers. ROCm needs matching AMD hardware, ROCm 7.1.1 and the HIP, hipBLAS and rocBLAS libraries on the loader path.
+
+### Publishing a release
+
+Commit the workflow and Cargo.lock before pushing a new tag. Every new tag triggers 21 native build jobs, which can consume substantial Actions minutes. Protect release tags and restrict creation to trusted maintainers. The publish job uses the built-in GitHub token. It requires CPU archives for Linux x86_64, Windows x86_64 and macOS ARM64. Other failed builds appear in the release notes. The workflow leaves existing releases untouched. Hosted jobs check CLI startup for CPU, OpenMP and Metal. Test GPU inference separately on matching hardware.
+
 ## Hardware options
 
-The default feature set is empty. Choose the backend that matches your hardware and install its [native build prerequisites](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md).
+The CLI is enabled by default. Library users can set `default-features = false` to skip CLI dependencies. Choose the backend that matches your hardware and install its [native build prerequisites](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md).
 
 | Feature | Use | Example in an application with VerbaFlow as a dependency |
 | --- | --- | --- |
@@ -461,7 +479,7 @@ The default feature set is empty. Choose the backend that matches your hardware 
 | `gpu-metal` | Apple Metal | `cargo build --release --features verbaflow/gpu-metal` |
 | `gpu-vulkan` | Vulkan | `cargo build --release --features verbaflow/gpu-vulkan` |
 | `gpu-rocm` | AMD ROCm | `cargo build --release --features verbaflow/gpu-rocm` |
-| `cli` | Bundled demonstration binary | `cargo install --path . --features cli` |
+| `cli` | CLI (enabled by default) | `cargo install --path .` |
 
 For persistent CUDA support, replace the VerbaFlow dependency line in `Cargo.toml` with this entry.
 
@@ -471,19 +489,25 @@ verbaflow = { path = "../verbaflow-dev", features = ["gpu-cuda"] }
 
 ## Run the CLI
 
-From the extracted project, use `--detect` for model-free language identification. It prints a language code or `und` if detection is inconclusive. The translation commands stream output. Add `--cache` to reuse completed results between runs, or `--from` to supply a known source language.
+Install from the project directory with `cargo install --path .`. For example, run `verbaflow --models` after installation.
+
+Use `--supported-models` (alias `--models`) to list every registered provider ID and model name without downloading weights. Each row starts with the ID accepted by `Provider::from_str`. Models that need an external backend for structured input are marked in the list.
+
+Use `--list` to print the configured language codes and names without downloading weights. Use `--detect` for model-free language identification. It prints a language code or `und` if detection is inconclusive. The translation commands stream output. Add `--cache` to reuse completed results between runs, or `--from` to supply a known source language.
 
 ```bash
-cargo run --release --features cli -- --detect "Bonjour tout le monde !"
-cargo run --release --features cli -- --to German --cache translations.db "Bonjour tout le monde !"
-cargo run --release --features cli -- --from English --to French "Good morning!"
+cargo run --release -- --supported-models
+cargo run --release -- --list
+cargo run --release -- --detect "Bonjour tout le monde !"
+cargo run --release -- --to German --cache translations.db "Bonjour tout le monde !"
+cargo run --release -- --from English --to French "Good morning!"
 ```
 
-The CLI uses `Provider::Qwen3508b` with weights in `./temp/models`. Without arguments, it lists the configured languages and streams the original greeting into the first language in `list_raw()`.
+The CLI uses `Provider::Qwen3508b` with weights in `./temp/models`. With no arguments, it translates the demo greeting into the first configured target (Standard Arabic). Only translated text goes to stdout during translation. Agent tracing is off by default. Use `RUST_LOG=info verbaflow --to French "Good morning!"` to enable diagnostics on stderr or `RUST_LOG=off` to override a global log setting. Native llama.cpp logs are controlled separately by `RIG_LLAMA_CPP_LOGS` and are off by default. Errors still appear on stderr.
 
 ## Tests
 
-`cargo test --features cli` runs the offline tests and builds the demo. To run the optional model test, use the following command. It downloads LFM2.5 350M on first use and compares streamed text with a separate complete translation and verifies that both APIs reuse cached results. Set `VERBAFLOW_MODEL_DIR` to reuse a cache outside `temp/models`.
+`cargo test` runs the offline tests and builds the demo. To run the optional model test, use the following command. It downloads LFM2.5 350M on first use and compares streamed text with a separate complete translation and verifies that both APIs reuse cached results. Set `VERBAFLOW_MODEL_DIR` to reuse a cache outside `temp/models`.
 
 ```bash
 cargo test --test local_model -- --ignored --nocapture
