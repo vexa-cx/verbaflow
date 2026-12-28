@@ -1,59 +1,91 @@
 name: Release CLI
+
 on:
   push:
     tags: ['**']
+  release:
+    types: [published]
 
 permissions:
   contents: read
 
+# Creating a release with a new tag can trigger both events. Serialize them
+# and check the release again before scheduling any builds.
 concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   plan:
-    if: github.event.created && !github.event.deleted
+    if: github.event_name == 'release' || (github.event.created && !github.event.deleted)
     runs-on: ubuntu-24.04
     outputs:
-      matrix: ${{ steps.targets.outputs.matrix }}
+      expected: ${{ steps.targets.outputs.expected }}
+      other: ${{ steps.targets.outputs.other }}
+      mac: ${{ steps.targets.outputs.mac }}
     steps:
       - id: targets
+        name: Select archives missing from the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         shell: python
         run: |
-          import json, os
+          import json, os, subprocess
+          tag = os.environ["GITHUB_REF_NAME"]
+          result = subprocess.run(["gh", "release", "view", tag, "--json", "assets"],
+                                  capture_output=True, text=True)
+          existing = set()
+          if result.returncode == 0:
+              existing = {a["name"] for a in json.loads(result.stdout)["assets"]
+                          if a["size"] > 0 and a["state"] == "uploaded"}
+          elif "release not found" not in result.stderr.lower() and "404" not in result.stderr:
+              raise SystemExit(result.stderr)
+
           targets = []
           def add(platform, runner, *backends):
+              ext = "zip" if platform.startswith("windows") else "tar.gz"
               for backend in backends:
-                  targets.append(dict(platform=platform, runner=runner, backend=backend))
+                  artifact = f"verbaflow-{platform}-{backend}"
+                  targets.append(dict(platform=platform, runner=runner, backend=backend,
+                                      artifact=artifact, filename=f"{artifact}.{ext}"))
 
           add("linux-x86_64", "ubuntu-24.04", "cpu", "openmp", "vulkan", "cuda", "rocm")
           add("linux-arm64", "ubuntu-24.04-arm", "cpu", "openmp", "vulkan", "cuda")
           add("windows-x86_64", "windows-2022", "cpu", "openmp", "vulkan", "cuda")
           add("windows-arm64", "windows-11-arm", "cpu")
-          add("macos-x86_64", "macos-15-intel", "cpu", "openmp")
-          add("macos-arm64", "macos-15", "cpu", "metal", "openmp")
+          add("macos-x86_64", "macos-26-intel", "cpu", "openmp")
+          add("macos-arm64", "macos-26", "cpu", "metal", "openmp")
+          pending = [t for t in targets if t["filename"] not in existing]
+          print(f"{len(pending)} of {len(targets)} archives need building")
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
-              print("matrix=" + json.dumps({"include": targets}), file=out)
+              print("expected=" + json.dumps([t["filename"] for t in targets]), file=out)
+              for key, mac in [("mac", True), ("other", False)]:
+                  rows = [t for t in pending if t["platform"].startswith("macos") == mac]
+                  if rows:
+                      print(key + "=" + json.dumps({"include": rows}), file=out)
 
   build:
     needs: plan
+    if: needs.plan.outputs.other != ''
     name: ${{ matrix.platform }} / ${{ matrix.backend }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 330
     strategy:
       fail-fast: false
-      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
-    env:
+      matrix: ${{ fromJSON(needs.plan.outputs.other) }}
+    env: &build_env
       PLATFORM: ${{ matrix.platform }}
       BACKEND: ${{ matrix.backend }}
       CMAKE_BUILD_PARALLEL_LEVEL: '2'
       CARGO_PROFILE_RELEASE_STRIP: debuginfo
       GGML_METAL: ${{ matrix.backend == 'metal' && 'ON' || 'OFF' }}
-    defaults:
-      run:
-        shell: bash
-    steps:
-      - uses: actions/checkout@v4
+    steps: &build_steps
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -96,10 +128,13 @@ jobs:
               printf '%s\n' 'Package: *' 'Pin: release o=repo.radeon.com' 'Pin-Priority: 600' | sudo tee /etc/apt/preferences.d/rocm >/dev/null
               packages+=(hip-dev hipblas-dev rocblas-dev rocm-llvm rocm-device-libs)
               echo /opt/rocm/bin >> "$GITHUB_PATH"
+              # HIP host objects in the static GGML archive must link into a PIE.
               cat >> "$GITHUB_ENV" <<'ENV'
           ROCM_PATH=/opt/rocm
           CMAKE_PREFIX_PATH=/opt/rocm
           CMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++
+          CMAKE_POSITION_INDEPENDENT_CODE=ON
+          CMAKE_HIP_FLAGS=-fPIC
           CMAKE_HIP_ARCHITECTURES=gfx906;gfx908;gfx90a;gfx942;gfx1030;gfx1100;gfx1101;gfx1102;gfx1150;gfx1200;gfx1201
           LD_LIBRARY_PATH=/opt/rocm/lib
           ENV
@@ -137,12 +172,14 @@ jobs:
           if ($env:PLATFORM -eq 'windows-arm64') {
             "CC=clang-cl" >> $env:GITHUB_ENV
             "CXX=clang-cl" >> $env:GITHUB_ENV
+            # cc-rs compiles wrapper_common.cpp before CMake starts.
+            "CXXFLAGS_aarch64_pc_windows_msvc=/EHsc" >> $env:GITHUB_ENV
             'C:\Program Files\LLVM\bin' >> $env:GITHUB_PATH
           }
 
       - name: Windows CUDA toolkit
         if: runner.os == 'Windows' && matrix.backend == 'cuda'
-        uses: Jimver/cuda-toolkit@b6fc3a9f3f15256d9d94ffe1254f9c5a2565cde6 # v0.2.30
+        uses: Jimver/cuda-toolkit@b8bf9c6c28f8a92fbb04dcfcaee872e60c57462d # v0.2.36
         with:
           cuda: '12.8.1'
           method: network
@@ -163,7 +200,7 @@ jobs:
             openmp) features=(--features openmp) ;;
             *) features=(--features "gpu-$BACKEND") ;;
           esac
-          # --locked needs a lockfile; create one if the repo does not ship it.
+          # Prefer the committed lockfile, including on retries.
           [[ -f Cargo.lock ]] || cargo generate-lockfile
           cargo build --locked --release --bin verbaflow "${features[@]}"
           # llama.cpp can silently fall back to CPU when OpenMP is unavailable.
@@ -190,59 +227,159 @@ jobs:
           name = "verbaflow-{PLATFORM}-{BACKEND}".format(**os.environ)
           shutil.make_archive("dist/" + name, "zip" if os.name == "nt" else "gztar", "package")
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: verbaflow-${{ matrix.platform }}-${{ matrix.backend }}
-          path: dist/*
+          name: ${{ matrix.artifact }}
+          path: dist/${{ matrix.filename }}
+          compression-level: 0
           if-no-files-found: error
           retention-days: 7
 
+  mac:
+    needs: plan
+    if: needs.plan.outputs.mac != ''
+    name: ${{ matrix.platform }} / ${{ matrix.backend }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+    # The second attempt reports any persistent macOS failures.
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.mac) }}
+    env: *build_env
+    steps: *build_steps
+
+  # A runner that never starts cannot run a retry step. Check for the actual
+  # archives on Linux, then schedule only missing Macs on the other image.
+  check_mac:
+    needs: [plan, mac]
+    if: "!cancelled() && needs.plan.result == 'success' && needs.plan.outputs.mac != ''"
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+    outputs:
+      retry: ${{ steps.check.outputs.retry }}
+    steps:
+      - id: check
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAC: ${{ needs.plan.outputs.mac }}
+        run: |
+          import json, os, subprocess
+          api = "repos/{GITHUB_REPOSITORY}/actions/runs/{GITHUB_RUN_ID}/artifacts?per_page=100".format(**os.environ)
+          artifacts = json.loads(subprocess.check_output(["gh", "api", api]))["artifacts"]
+          done = {a["name"] for a in artifacts if not a["expired"]}
+          missing = [t for t in json.loads(os.environ["MAC"])["include"] if t["artifact"] not in done]
+          for target in missing:
+              target["runner"] = "macos-15-intel" if target["platform"] == "macos-x86_64" else "macos-15"
+              print("Retrying", target["artifact"], "on", target["runner"])
+          if missing:
+              with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                  print("retry=" + json.dumps({"include": missing}), file=out)
+
+  retry_mac:
+    needs: check_mac
+    if: "!cancelled() && needs.check_mac.outputs.retry != ''"
+    name: Retry ${{ matrix.platform }} / ${{ matrix.backend }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJSON(needs.check_mac.outputs.retry) }}
+    env: *build_env
+    steps: *build_steps
+
   publish:
-    needs: [plan, build]
-    if: "!cancelled() && needs.plan.result == 'success'"
+    needs: [plan, build, mac, check_mac, retry_mac]
+    if: >-
+      !cancelled() && needs.plan.result == 'success' &&
+      (needs.plan.outputs.other != '' || needs.plan.outputs.mac != '')
     permissions:
       contents: write
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: verbaflow-*
           merge-multiple: true
           path: dist
-      - name: Check coverage and prepare release notes
+
+      - name: Publish available archives and checksums for this tag
         shell: python
-        env:
-          MATRIX: ${{ needs.plan.outputs.matrix }}
-        run: |
-          import json, os, pathlib
-          required = {"linux-x86_64", "windows-x86_64", "macos-arm64"}
-          missing = []
-          for entry in json.loads(os.environ["MATRIX"])["include"]:
-              platform, backend = entry["platform"], entry["backend"]
-              ext = "zip" if platform.startswith("windows") else "tar.gz"
-              name = f"verbaflow-{platform}-{backend}.{ext}"
-              path = pathlib.Path("dist", name)
-              if not path.is_file() or not path.stat().st_size:
-                  missing.append(name)
-              elif backend == "cpu":
-                  required.discard(platform)
-          if required:
-              raise SystemExit(f"Missing required CPU builds for {sorted(required)}")
-          notes = "Choose your OS, architecture and backend. Start with CPU if unsure. See README.md in each archive for runtime dependencies. Model weights are downloaded separately.\n"
-          if missing:
-              print("::warning::Some builds failed. See the release notes.")
-              notes += "\n### Unavailable builds\n" + "".join(f"- {name}\n" for name in missing)
-          pathlib.Path("notes.md").write_text(notes)
-      - name: Publish verified tag
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          EXPECTED: ${{ needs.plan.outputs.expected }}
         run: |
-          set -euo pipefail
-          (cd dist && sha256sum verbaflow-* > SHA256SUMS)
-          tag="$GITHUB_REF_NAME"
-          if gh release view "$tag" >/dev/null 2>&1; then
-            echo "Release already exists for $tag. Refusing to overwrite."
-            exit 1
-          fi
-          gh release create "$tag" dist/* --verify-tag --generate-notes --notes-file notes.md
+          import hashlib, json, os, re, subprocess
+          from pathlib import Path
+          from urllib.parse import quote
+
+          tag = os.environ["GITHUB_REF_NAME"]
+          expected = set(json.loads(os.environ["EXPECTED"]))
+          dist = Path("dist")
+
+          def gh(*args):
+              return subprocess.check_output(["gh", *args], text=True)
+
+          # Do not publish binaries if the tag was moved during a long GPU build.
+          repo = "repos/" + os.environ["GH_REPO"]
+          ref = json.loads(gh("api", repo + "/git/ref/tags/" + quote(tag)))["object"]
+          while ref["type"] == "tag" and ref["sha"] != os.environ["GITHUB_SHA"]:
+              ref = json.loads(gh("api", repo + "/git/tags/" + ref["sha"]))["object"]
+          if ref["sha"] != os.environ["GITHUB_SHA"]:
+              raise SystemExit("Tag changed during the build. Refusing to publish.")
+
+          # Recheck at upload time. A maintainer can publish the release while
+          # jobs run. Never replace their title, notes, draft status or binaries.
+          view = subprocess.run(["gh", "release", "view", tag, "--json", "assets"],
+                                capture_output=True, text=True)
+          if view.returncode and "release not found" not in view.stderr.lower() and "404" not in view.stderr:
+              raise SystemExit(view.stderr)
+          exists = view.returncode == 0
+          assets = {a["name"]: a for a in json.loads(view.stdout)["assets"]} if exists else {}
+          hashes, upload = {}, []
+          for name in sorted(expected):
+              path = dist / name
+              if name in assets:
+                  digest = assets[name].get("digest") or ""
+                  if assets[name]["state"] != "uploaded" or not re.fullmatch("sha256:[0-9a-f]{64}", digest):
+                      raise SystemExit(f"Cannot verify existing asset {name}. Check the release.")
+                  hashes[name] = digest[7:]
+              elif path.is_file() and not path.is_symlink() and path.stat().st_size:
+                  with path.open("rb") as f:
+                      hashes[name] = hashlib.file_digest(f, "sha256").hexdigest()
+                  upload.append(str(path))
+
+          if not hashes:
+              raise SystemExit("No usable archives were produced.")
+          missing = sorted(expected - hashes.keys())
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(f"## {len(hashes)} of {len(expected)} archives available", file=summary)
+              if missing:
+                  print("Missing builds\n" + "".join(f"- {name}\n" for name in missing), file=summary)
+                  print("::warning::Publishing completed builds. Missing: " + ", ".join(missing))
+
+          # Keep the checksum list current across partial releases and reruns.
+          label = "VerbaFlow SHA-256 checksums"
+          filename = "SHA256SUMS"
+          if filename in assets and assets[filename].get("label") != label:
+              filename = "verbaflow-SHA256SUMS"
+          checksum = Path(filename)
+          checksum.write_text("".join(f"{digest}  {name}\n" for name, digest in hashes.items()))
+          checksum_arg = f"{filename}#{label}"
+          if not exists:
+              gh("release", "create", tag, "--verify-tag", "--generate-notes", *upload, checksum_arg)
+          else:
+              if upload:
+                  gh("release", "upload", tag, *upload)
+              previous = assets.get(filename)
+              if previous is None:
+                  gh("release", "upload", tag, checksum_arg)
+              elif previous.get("label") != label:
+                  raise SystemExit("Both checksum names are in use. Existing files were kept.")
+              elif previous.get("digest") != "sha256:" + hashlib.sha256(checksum.read_bytes()).hexdigest():
+                  gh("release", "upload", tag, "--clobber", checksum_arg)
