@@ -1,9 +1,11 @@
-mod cache;
 mod downloader;
 mod engine;
 
 
 
+
+mod cache;
+pub use cache::*;
 
 mod language;
 pub use language::*;
@@ -37,6 +39,7 @@ use std::path::Path;
 
 
 pub struct VerbaFlow {
+    cache: Cache,
     engine: Engine,
 }
 
@@ -44,12 +47,17 @@ impl VerbaFlow {
     
     pub async fn new(path: impl AsRef<Path>, provider: Provider) -> Result<Self, Error> {
         Ok(Self {
+            cache: Cache::new(),
             engine: Engine::new(path, provider).await?,
         })
     }
 
     pub fn list(&self) -> &'static [Language] {
         languages!(self.engine.provider.template().languages)
+    }
+
+    pub fn list_raw(&self) -> &'static [&'static str] {
+        self.engine.provider.template().languages
     }
 
     pub async fn translate(
@@ -70,6 +78,27 @@ impl VerbaFlow {
             return Err(Error::TranslateError("target language is empty.".into()))
         }
 
+        let key = format!("{}-{}-{}", text, source_language, target_language);
+
+        let result = match self.cache.find(&key) {
+            Some(stored) => String::from_utf8(stored.to_vec())?,
+            None => {
+                let translated = self.translator(text, source_language, target_language).await?;
+                self.cache.add(key, &translated)?;
+                translated
+            },
+        };
+
+        Ok(result)
+    }
+
+    async fn translator(
+        &self,
+        text: &str,
+        source_language: &str,
+        target_language: &str,
+    ) -> Result<String, Error> {
+
         let prompt = self.engine.provider.render(
             Variant::Default,
             Request{ source_language, target_language, input_text: text }
@@ -77,49 +106,38 @@ impl VerbaFlow {
 
         let response = match prompt {
             Prompt::Chat(messages) => {
-
                 let mut history: Vec<RigMessage> = vec![];
-
                 for message in messages {
-
                     let ChatContent::Text(content) = message.content else {
                         return Err(Error::TranslateError("structured content: use transformers (see EXAMPLES.md)".into()));
                     };
-
                     match message.role {
                         Role::System => history.push(RigMessage::system(content)),
                         Role::User => history.push(RigMessage::user(content)),
                     }
-
                 }
-
                 let message = history.pop().unwrap();
-
                 self.engine.agent
                     .chat(message, &mut history)
                     .await?
-
             }
-            
             Prompt::Raw(prompt) => {
                 self.engine.agent
                     .prompt(prompt)
                     .await?
             }
-
-            Prompt::Seq2Seq(_) => return Err(Error::TranslateError("seq2seq model: use transformers (see EXAMPLES.md)".into())),
-
+            Prompt::Seq2Seq(prompt) => {  
+                self.engine.agent
+                    .prompt(prompt)
+                    .await?
+            },
         };
 
         Ok(response.output().trim().to_owned())
+
     }
 
 }
-
-
-
-
-
 
 
 
@@ -135,6 +153,9 @@ pub enum Error {
 
     #[error(transparent)]
     Io(#[from] std::io::Error),
+
+    #[error(transparent)]
+    FromUtf8Error(#[from] std::string::FromUtf8Error),
     
     #[error(transparent)]
     UrlError(#[from] url::ParseError),

@@ -1,0 +1,1636 @@
+2026-12-10T10:43:11Z DEBUG [server] GET /api/v1/users/307 200 78ms
+Introduce una dirección de correo electrónico y una contraseña válidas.
+As configurações foram salvas com sucesso.
+<div class="card"><h2 class="title">Our support team will get back to you as soon as possible.</h2><a href="/items/884">Details</a></div>
+https://www.example.com/en/users/2195?lang=ko&page=8
+Diese Funktion ist nur mit einem Premium-Konto verfügbar. Möchten Sie über neue Kommentare benachrichtigt werden?
+{"id":4907,"name":"ben","email":"ben23@example.com","active":false,"created_at":"2026-03-01T06:11:00Z"}
+Ustawienia zostały pomyślnie zapisane.
+{"id":11119,"name":"anna","email":"anna25@example.com","active":false,"created_at":"2026-10-11T19:12:00Z"}
+Tienes tres mensajes sin leer de tu equipo.
+https://www.example.com/en/products/6684?lang=pl&page=12
+Änderungen an diesem Dokument sind für alle mit Zugriff sichtbar. Vielen Dank für Ihre Bestellung, sie wird in zwei Werktagen versendet.
+{"id":80108,"name":"hana","email":"hana29@example.com","active":true,"created_at":"2026-07-18T15:26:00Z"}
+شكرا على طلبك، سيتم شحنه خلال يومي عمل.
+Je sessie is verlopen, meld je opnieuw aan om door te gaan.
+2026-12-18T10:45:11Z ERROR [server] GET /api/v1/users/28 200 792ms
+https://www.example.com/en/orders/1561?lang=ru&page=2
+{"status":"pending","message":"You have three unread messages from your team.","data":null,"page":25,"total":495}
+{"id":67610,"name":"georg","email":"georg44@example.com","active":false,"created_at":"2026-01-17T21:59:00Z"}
+La sessione è scaduta, effettua di nuovo l’accesso.
+2026-12-15T10:12:11Z ERROR [server] GET /api/v1/users/817 500 554ms
+Vielen Dank für Ihre Bestellung, sie wird in zwei Werktagen versendet.
+<div class="card"><h2 class="title">The user settings were saved successfully.</h2><a href="/items/774">Details</a></div>
+https://www.example.com/de/orders/4502?lang=it&page=20
+<div class="card"><h2 class="title">We could not find the page you are looking for.</h2><a href="/items/910">Details</a></div>
+https://www.example.com/api/v1/products/4473?lang=uk&page=10
+Please enter a valid email address and password. Your session has expired, please sign in again to continue.
+{"id":62461,"name":"georg","email":"georg19@example.com","active":false,"created_at":"2026-02-27T06:26:00Z"}
+https://www.example.com/en/orders/3349?lang=nl&page=14
+<div class="card"><h2 class="title">Changes to this document are shared with everyone who has access.</h2><a href="/items/969">Details</a></div>
+{"status":"pending","message":"Please enter a valid email address and password.","data":null,"page":7,"total":764}
+Bedankt voor je bestelling, deze wordt binnen twee werkdagen verzonden.
+{"id":50127,"name":"fatima","email":"fatima49@example.com","active":true,"created_at":"2026-02-15T04:39:00Z"}
+<div class="card"><h2 class="title">We could not find the page you are looking for.</h2><a href="/items/570">Details</a></div>
+Bitte geben Sie eine gültige E-Mail-Adresse und ein Passwort ein.
+{"id":2787,"name":"emil","email":"emil7@example.com","active":true,"created_at":"2026-08-02T02:46:00Z"}
+2026-12-10T10:32:11Z WARN [server] GET /api/v1/users/750 201 430ms
+Please enter a valid email address and password.
+https://www.example.com/de/users/8907?lang=de&page=14
+Thank you for your order, it will be shipped within two business days.
+https://www.example.com/static/images/9547?lang=en&page=20
+Siparişiniz için teşekkürler, iki iş günü içinde gönderilecek.
+{"id":29935,"name":"chris","email":"chris4@example.com","active":true,"created_at":"2026-12-10T06:10:00Z"}
+<div class="card"><h2 class="title">We could not find the page you are looking for.</h2><a href="/items/935">Details</a></div>
+<div class="card"><h2 class="title">The request took too long and was cancelled by the server.</h2><a href="/items/552">Details</a></div>
+<div class="card"><h2 class="title">The file was uploaded and is now being processed.</h2><a href="/items/400">Details</a></div>
+{"id":43593,"name":"ben","email":"ben1@example.com","active":true,"created_at":"2026-07-10T03:08:00Z"}
+2026-12-22T10:29:11Z INFO [server] GET /api/v1/users/537 404 728ms
+https://www.example.com/static/users/4592?lang=es&page=30
+2026-12-21T10:30:11Z DEBUG [server] GET /api/v1/users/85 404 20ms
+<div class="card"><h2 class="title">Search results for products in your shopping cart.</h2><a href="/items/784">Details</a></div>
+<div class="card"><h2 class="title">Thank you for your order, it will be shipped within two business days.</h2><a href="/items/331">Details</a></div>
+Die Datei wurde hochgeladen und wird jetzt verarbeitet. Vielen Dank für Ihre Bestellung, sie wird in zwei Werktagen versendet.
+2026-12-08T10:05:11Z ERROR [server] GET /api/v1/users/398 200 446ms
+https://www.example.com/en/products/7785?lang=it&page=6
+The meeting has been moved to Thursday afternoon.
+Si è verificato un errore durante il caricamento dei dati.
+{"status":"pending","message":"We could not find the page you are looking for.","data":null,"page":34,"total":769}
+Your session has expired, please sign in again to continue. Something went wrong while loading the data, try again later.
+您的会话已过期，请重新登录后继续操作。
+データの読み込み中にエラーが発生しました。
+2026-12-22T10:05:11Z INFO [server] GET /api/v1/users/264 500 746ms
+Das Treffen wurde auf Donnerstagnachmittag verschoben.
+{"status":"error","message":"Please enter a valid email address and password.","data":null,"page":5,"total":822}
+{"status":"pending","message":"Search results for products in your shopping cart.","data":null,"page":19,"total":147}
+{"id":86783,"name":"emil","email":"emil36@example.com","active":true,"created_at":"2026-12-07T09:31:00Z"}
+The request took too long and was cancelled by the server.
+https://www.example.com/de/users/3666?lang=nl&page=24
+https://www.example.com/api/v1/products/6646?lang=fr&page=29
+{"id":96608,"name":"ben","email":"ben39@example.com","active":true,"created_at":"2026-06-09T02:01:00Z"}
+{"id":27110,"name":"chris","email":"chris26@example.com","active":true,"created_at":"2026-02-13T10:19:00Z"}
+2026-12-17T10:10:11Z ERROR [server] GET /api/v1/users/149 404 891ms
+https://www.example.com/en/images/598?lang=ja&page=15
+{"status":"ok","message":"The request took too long and was cancelled by the server.","data":null,"page":35,"total":344}
+https://www.example.com/api/v1/orders/2772?lang=de&page=15
+https://www.example.com/en/images/2436?lang=tr&page=29
+https://www.example.com/de/orders/7918?lang=uk&page=9
+Tu sesión ha caducado, vuelve a iniciar sesión para continuar.
+2026-12-15T10:14:11Z DEBUG [server] GET /api/v1/users/51 201 138ms
+Настройки успешно сохранены.
+{"status":"pending","message":"Something went wrong while loading the data, try again later.","data":null,"page":2,"total":216}
+Changes to this document are shared with everyone who has access.
+https://www.example.com/api/v1/users/3884?lang=it&page=15
+Grazie per il tuo ordine, sarà spedito entro due giorni lavorativi.
+You have three unread messages from your team. We could not find the page you are looking for.
+<div class="card"><h2 class="title">Thank you for your order, it will be shipped within two business days.</h2><a href="/items/470">Details</a></div>
+お探しのページは見つかりませんでした。
+Aradığınız sayfa bulunamadı.
+Die Anfrage hat zu lange gedauert und wurde vom Server abgebrochen. Für die ausgewählten Filter gibt es keine passenden Einträge.
+Diese Funktion ist nur mit einem Premium-Konto verfügbar.
+Veuillez saisir une adresse e-mail et un mot de passe valides.
+{"status":"pending","message":"There are no items that match the selected filters.","data":null,"page":34,"total":507}
+2026-12-01T10:43:11Z DEBUG [server] GET /api/v1/users/80 200 335ms
+{"status":"error","message":"Thank you for your order, it will be shipped within two business days.","data":null,"page":1,"total":365}
+{"id":51755,"name":"georg","email":"georg2@example.com","active":false,"created_at":"2026-04-04T00:17:00Z"}
+{"id":65494,"name":"hana","email":"hana20@example.com","active":true,"created_at":"2026-09-04T19:16:00Z"}
+Für die ausgewählten Filter gibt es keine passenden Einträge.
+Die Anfrage hat zu lange gedauert und wurde vom Server abgebrochen.
+Search results for products in your shopping cart.
+Changes to this document are shared with everyone who has access. The request took too long and was cancelled by the server.
+<div class="card"><h2 class="title">The meeting has been moved to Thursday afternoon.</h2><a href="/items/517">Details</a></div>
+The meeting has been moved to Thursday afternoon. This feature is only available with a premium account.
+{"status":"pending","message":"Thank you for your order, it will be shipped within two business days.","data":null,"page":30,"total":897}
+https://www.example.com/static/images/3957?lang=pt&page=13
+<div class="card"><h2 class="title">Our support team will get back to you as soon as possible.</h2><a href="/items/282">Details</a></div>
+{"id":78181,"name":"georg","email":"georg5@example.com","active":false,"created_at":"2026-05-27T16:11:00Z"}
+Ocorreu um erro ao carregar as informações, tente novamente.
+Une erreur s’est produite lors du chargement des données.
+Gracias por tu pedido, se enviará en un plazo de dos días hábiles.
+https://www.example.com/static/users/6157?lang=uk&page=14
+<div class="card"><h2 class="title">Our support team will get back to you as soon as possible.</h2><a href="/items/257">Details</a></div>
+https://www.example.com/de/users/5953?lang=uk&page=13
+2026-12-08T10:30:11Z INFO [server] GET /api/v1/users/184 201 279ms
+https://www.example.com/de/orders/7426?lang=fr&page=19
+2026-12-02T10:02:11Z INFO [server] GET /api/v1/users/487 404 718ms
+{"status":"ok","message":"Our support team will get back to you as soon as possible.","data":null,"page":8,"total":516}
+Die Datei wurde hochgeladen und wird jetzt verarbeitet.
+2026-12-27T10:18:11Z ERROR [server] GET /api/v1/users/741 404 251ms
+<div class="card"><h2 class="title">Something went wrong while loading the data, try again later.</h2><a href="/items/281">Details</a></div>
+Страница, которую вы ищете, не найдена.
+<div class="card"><h2 class="title">Search results for products in your shopping cart.</h2><a href="/items/901">Details</a></div>
+2026-12-10T10:19:11Z ERROR [server] GET /api/v1/users/577 500 742ms
+세션이 만료되었습니다. 계속하려면 다시 로그인하세요.
+https://www.example.com/de/orders/257?lang=pt&page=17
+<div class="card"><h2 class="title">Something went wrong while loading the data, try again later.</h2><a href="/items/680">Details</a></div>
+Sie haben drei ungelesene Nachrichten von Ihrem Team.
+We could not find the page you are looking for.
+<div class="card"><h2 class="title">You have three unread messages from your team.</h2><a href="/items/767">Details</a></div>
+찾으시는 페이지를 찾을 수 없습니다.
+2026-12-27T10:36:11Z WARN [server] GET /api/v1/users/888 500 188ms
+Sua sessão expirou, faça login novamente para continuar.
+Our support team will get back to you as soon as possible.
+https://www.example.com/api/v1/images/8948?lang=pt&page=24
+Não foi possível encontrar a página que você procura.
+{"status":"error","message":"The user settings were saved successfully.","data":null,"page":38,"total":493}
+{"id":55895,"name":"georg","email":"georg24@example.com","active":false,"created_at":"2026-07-15T06:38:00Z"}
+{"id":62034,"name":"ben","email":"ben8@example.com","active":true,"created_at":"2026-07-22T00:55:00Z"}
+<div class="card"><h2 class="title">The meeting has been moved to Thursday afternoon.</h2><a href="/items/816">Details</a></div>
+<div class="card"><h2 class="title">Please enter a valid email address and password.</h2><a href="/items/605">Details</a></div>
+https://www.example.com/api/v1/images/777?lang=de&page=4
+找不到您要访问的页面。
+2026-12-02T10:59:11Z WARN [server] GET /api/v1/users/813 404 361ms
+2026-12-14T10:19:11Z DEBUG [server] GET /api/v1/users/684 200 369ms
+https://www.example.com/de/orders/5064?lang=uk&page=26
+Would you like to receive notifications about new comments?
+Twoja sesja wygasła, zaloguj się ponownie, aby kontynuować.
+Changes to this document are shared with everyone who has access. There are no items that match the selected filters.
+Vous avez trois messages non lus de votre équipe.
+{"id":41337,"name":"hana","email":"hana12@example.com","active":false,"created_at":"2026-06-22T02:53:00Z"}
+2026-12-27T10:37:11Z ERROR [server] GET /api/v1/users/807 200 343ms
+Die Datei wurde hochgeladen und wird jetzt verarbeitet. Ihre Sitzung ist abgelaufen, bitte melden Sie sich erneut an.
+Möchten Sie über neue Kommentare benachrichtigt werden? Ihre Sitzung ist abgelaufen, bitte melden Sie sich erneut an.
+2026-12-09T10:59:11Z WARN [server] GET /api/v1/users/396 500 174ms
+Le impostazioni sono state salvate correttamente.
+設定が正常に保存されました。
+{"status":"pending","message":"You have three unread messages from your team.","data":null,"page":34,"total":900}
+تعذر العثور على الصفحة التي تبحث عنها.
+{"status":"error","message":"Our support team will get back to you as soon as possible.","data":null,"page":17,"total":497}
+2026-12-15T10:14:11Z INFO [server] GET /api/v1/users/161 200 445ms
+The user settings were saved successfully.
+Das Treffen wurde auf Donnerstagnachmittag verschoben. Bitte geben Sie eine gültige E-Mail-Adresse und ein Passwort ein.
+<div class="card"><h2 class="title">You have three unread messages from your team.</h2><a href="/items/649">Details</a></div>
+{"status":"ok","message":"This feature is only available with a premium account.","data":null,"page":1,"total":616}
+{"status":"ok","message":"The file was uploaded and is now being processed.","data":null,"page":39,"total":43}
+Merci pour votre commande, elle sera expédiée sous deux jours ouvrés.
+{"id":97095,"name":"chris","email":"chris21@example.com","active":false,"created_at":"2026-03-08T10:38:00Z"}
+Beim Laden der Daten ist ein Fehler aufgetreten, versuchen Sie es später noch einmal.
+Die gesuchte Seite konnte nicht gefunden werden.
+https://www.example.com/en/products/1351?lang=pt&page=9
+2026-12-10T10:16:11Z WARN [server] GET /api/v1/users/758 500 264ms
+https://www.example.com/static/products/6905?lang=ru&page=28
+{"id":96343,"name":"fatima","email":"fatima9@example.com","active":false,"created_at":"2026-08-13T14:53:00Z"}
+De pagina die je zoekt kon niet worden gevonden.
+{"status":"error","message":"Something went wrong while loading the data, try again later.","data":null,"page":2,"total":227}
+<div class="card"><h2 class="title">The user settings were saved successfully.</h2><a href="/items/704">Details</a></div>
+{"status":"error","message":"Thank you for your order, it will be shipped within two business days.","data":null,"page":32,"total":96}
+2026-12-11T10:34:11Z ERROR [server] GET /api/v1/users/786 500 784ms
+Our support team will get back to you as soon as possible. Search results for products in your shopping cart.
+2026-12-13T10:42:11Z DEBUG [server] GET /api/v1/users/584 201 546ms
+https://www.example.com/api/v1/images/1249?lang=tr&page=20
+{"id":17920,"name":"fatima","email":"fatima40@example.com","active":false,"created_at":"2026-08-22T17:51:00Z"}
+{"id":91399,"name":"fatima","email":"fatima14@example.com","active":true,"created_at":"2026-07-18T22:57:00Z"}
+2026-12-07T10:45:11Z DEBUG [server] GET /api/v1/users/583 404 449ms
+<div class="card"><h2 class="title">We could not find the page you are looking for.</h2><a href="/items/39">Details</a></div>
+<div class="card"><h2 class="title">Our support team will get back to you as soon as possible.</h2><a href="/items/853">Details</a></div>
+Dziękujemy za zamówienie, wyślemy je w ciągu dwóch dni roboczych.
+2026-12-20T10:15:11Z DEBUG [server] GET /api/v1/users/505 201 348ms
+{"status":"error","message":"The user settings were saved successfully.","data":null,"page":3,"total":865}
+{"status":"error","message":"Would you like to receive notifications about new comments?","data":null,"page":3,"total":729}
+{"id":14130,"name":"ben","email":"ben0@example.com","active":false,"created_at":"2026-07-13T02:01:00Z"}
+<div class="card"><h2 class="title">The file was uploaded and is now being processed.</h2><a href="/items/587">Details</a></div>
+https://www.example.com/static/orders/64?lang=zh&page=13
+https://www.example.com/static/images/2912?lang=uk&page=18
+{"id":94626,"name":"dana","email":"dana15@example.com","active":true,"created_at":"2026-04-04T07:57:00Z"}
+Bitte geben Sie eine gültige E-Mail-Adresse und ein Passwort ein. Sie haben drei ungelesene Nachrichten von Ihrem Team.
+Votre session a expiré, veuillez vous reconnecter.
+{"id":71908,"name":"fatima","email":"fatima35@example.com","active":true,"created_at":"2026-07-10T20:23:00Z"}
+Ihre Sitzung ist abgelaufen, bitte melden Sie sich erneut an.
+{"id":6108,"name":"dana","email":"dana6@example.com","active":true,"created_at":"2026-05-02T11:33:00Z"}
+您的设置已成功保存。
+<div class="card"><h2 class="title">Our support team will get back to you as soon as possible.</h2><a href="/items/835">Details</a></div>
+{"status":"error","message":"The meeting has been moved to Thursday afternoon.","data":null,"page":39,"total":320}
+{"status":"pending","message":"The request took too long and was cancelled by the server.","data":null,"page":25,"total":701}
+<div class="card"><h2 class="title">The request took too long and was cancelled by the server.</h2><a href="/items/426">Details</a></div>
+{"status":"ok","message":"Would you like to receive notifications about new comments?","data":null,"page":5,"total":701}
+{"status":"pending","message":"This feature is only available with a premium account.","data":null,"page":6,"total":371}
+{"status":"ok","message":"Search results for products in your shopping cart.","data":null,"page":26,"total":52}
+{"id":97501,"name":"georg","email":"georg32@example.com","active":true,"created_at":"2026-05-12T23:08:00Z"}
+{"status":"error","message":"The meeting has been moved to Thursday afternoon.","data":null,"page":36,"total":683}
+<div class="card"><h2 class="title">Search results for products in your shopping cart.</h2><a href="/items/222">Details</a></div>
+加载数据时出现错误，请稍后再试。
+You have three unread messages from your team.
+Diese Funktion ist nur mit einem Premium-Konto verfügbar. Beim Laden der Daten ist ein Fehler aufgetreten, versuchen Sie es später noch einmal.
+Möchten Sie über neue Kommentare benachrichtigt werden? Bitte geben Sie eine gültige E-Mail-Adresse und ein Passwort ein.
+{"id":97213,"name":"chris","email":"chris45@example.com","active":false,"created_at":"2026-09-21T17:03:00Z"}
+{"status":"pending","message":"The user settings were saved successfully.","data":null,"page":17,"total":133}
+{"id":14409,"name":"anna","email":"anna41@example.com","active":false,"created_at":"2026-07-26T04:15:00Z"}
+{"status":"ok","message":"The meeting has been moved to Thursday afternoon.","data":null,"page":37,"total":24}
+Änderungen an diesem Dokument sind für alle mit Zugriff sichtbar.
+<div class="card"><h2 class="title">Search results for products in your shopping cart.</h2><a href="/items/515">Details</a></div>
+Vos paramètres ont été enregistrés avec succès.
+Diese Funktion ist nur mit einem Premium-Konto verfügbar. Die Einstellungen wurden erfolgreich gespeichert.
+{"status":"error","message":"Thank you for your order, it will be shipped within two business days.","data":null,"page":29,"total":13}
+{"status":"error","message":"Thank you for your order, it will be shipped within two business days.","data":null,"page":14,"total":882}
+2026-12-18T10:43:11Z WARN [server] GET /api/v1/users/823 200 494ms
+{"status":"ok","message":"Please enter a valid email address and password.","data":null,"page":12,"total":185}
+<div class="card"><h2 class="title">The meeting has been moved to Thursday afternoon.</h2><a href="/items/276">Details</a></div>
+Vielen Dank für Ihre Bestellung, sie wird in zwei Werktagen versendet. Die Datei wurde hochgeladen und wird jetzt verarbeitet.
+{"status":"error","message":"You have three unread messages from your team.","data":null,"page":14,"total":797}
+{"status":"pending","message":"We could not find the page you are looking for.","data":null,"page":40,"total":48}
+2026-12-09T10:29:11Z DEBUG [server] GET /api/v1/users/359 404 827ms
+{"status":"ok","message":"We could not find the page you are looking for.","data":null,"page":27,"total":740}
+{"id":24247,"name":"dana","email":"dana43@example.com","active":false,"created_at":"2026-07-15T05:58:00Z"}
+<div class="card"><h2 class="title">The user settings were saved successfully.</h2><a href="/items/386">Details</a></div>
+<div class="card"><h2 class="title">Your session has expired, please sign in again to continue.</h2><a href="/items/525">Details</a></div>
+{"id":76430,"name":"georg","email":"georg11@example.com","active":false,"created_at":"2026-04-08T04:08:00Z"}
+https://www.example.com/de/orders/1891?lang=ar&page=17
+<div class="card"><h2 class="title">Your session has expired, please sign in again to continue.</h2><a href="/items/922">Details</a></div>
+<div class="card"><h2 class="title">Please enter a valid email address and password.</h2><a href="/items/745">Details</a></div>
+https://www.example.com/api/v1/orders/3091?lang=es&page=13
+2026-12-10T10:37:11Z WARN [server] GET /api/v1/users/615 500 610ms
+Ihre Sitzung ist abgelaufen, bitte melden Sie sich erneut an. Beim Laden der Daten ist ein Fehler aufgetreten, versuchen Sie es später noch einmal.
+Möchten Sie über neue Kommentare benachrichtigt werden?
+https://www.example.com/en/images/5423?lang=uk&page=24
+{"status":"ok","message":"Thank you for your order, it will be shipped within two business days.","data":null,"page":1,"total":62}
+2026-12-15T10:58:11Z WARN [server] GET /api/v1/users/620 201 98ms
+Your session has expired, please sign in again to continue. Thank you for your order, it will be shipped within two business days.
+<div class="card"><h2 class="title">We could not find the page you are looking for.</h2><a href="/items/103">Details</a></div>
+{"id":3724,"name":"emil","email":"emil16@example.com","active":true,"created_at":"2026-02-16T13:51:00Z"}
+https://www.example.com/api/v1/products/8875?lang=it&page=3
+https://www.example.com/en/orders/5359?lang=pt&page=30
+{"status":"ok","message":"The request took too long and was cancelled by the server.","data":null,"page":1,"total":210}
+2026-12-04T10:28:11Z ERROR [server] GET /api/v1/users/564 500 787ms
+<div class="card"><h2 class="title">We could not find the page you are looking for.</h2><a href="/items/83">Details</a></div>
+<div class="card"><h2 class="title">There are no items that match the selected filters.</h2><a href="/items/66">Details</a></div>
+{"id":41631,"name":"emil","email":"emil37@example.com","active":true,"created_at":"2026-07-15T23:57:00Z"}
+<div class="card"><h2 class="title">There are no items that match the selected filters.</h2><a href="/items/75">Details</a></div>
+<div class="card"><h2 class="title">Thank you for your order, it will be shipped within two business days.</h2><a href="/items/44">Details</a></div>
+Ваш сеанс истёк, войдите снова, чтобы продолжить.
+{"status":"pending","message":"The request took too long and was cancelled by the server.","data":null,"page":22,"total":676}
+설정이 성공적으로 저장되었습니다.
+{"status":"ok","message":"The file was uploaded and is now being processed.","data":null,"page":20,"total":688}
+Nie można znaleźć strony, której szukasz.
+2026-12-22T10:49:11Z INFO [server] GET /api/v1/users/877 201 631ms
+Сторінку, яку ви шукаєте, не знайдено.
+{"id":32137,"name":"hana","email":"hana31@example.com","active":true,"created_at":"2026-01-05T19:26:00Z"}
+<div class="card"><h2 class="title">Please enter a valid email address and password.</h2><a href="/items/975">Details</a></div>
+2026-12-15T10:31:11Z WARN [server] GET /api/v1/users/421 200 516ms
+We could not find the page you are looking for. The user settings were saved successfully.
+2026-12-26T10:56:11Z INFO [server] GET /api/v1/users/483 404 749ms
+The file was uploaded and is now being processed.
+2026-12-18T10:35:11Z ERROR [server] GET /api/v1/users/475 404 667ms
+{"status":"ok","message":"The user settings were saved successfully.","data":null,"page":31,"total":381}
+Пожалуйста, введите действительный адрес электронной почты и пароль.
+Changes to this document are shared with everyone who has access. This feature is only available with a premium account.
+{"id":69031,"name":"dana","email":"dana17@example.com","active":false,"created_at":"2026-12-15T17:40:00Z"}
+Die Einstellungen wurden erfolgreich gespeichert.
+{"status":"pending","message":"The user settings were saved successfully.","data":null,"page":7,"total":206}
+No hemos podido encontrar la página que buscas.
+The request took too long and was cancelled by the server. Your session has expired, please sign in again to continue.
+セッションの有効期限が切れました。もう一度ログインしてください。
+2026-12-22T10:08:11Z DEBUG [server] GET /api/v1/users/466 201 26ms
+https://www.example.com/api/v1/images/6152?lang=ar&page=13
+{"id":18465,"name":"emil","email":"emil13@example.com","active":true,"created_at":"2026-11-08T03:28:00Z"}
+{"status":"pending","message":"We could not find the page you are looking for.","data":null,"page":9,"total":234}
+Your session has expired, please sign in again to continue.
+Ayarlarınız başarıyla kaydedildi.
+تم حفظ الإعدادات بنجاح.
+{"id":39457,"name":"anna","email":"anna10@example.com","active":true,"created_at":"2026-11-12T19:12:00Z"}
+ご注文ありがとうございます。二営業日以内に発送いたします。
+2026-12-04T10:09:11Z WARN [server] GET /api/v1/users/453 404 10ms
+{"id":5179,"name":"dana","email":"dana33@example.com","active":true,"created_at":"2026-01-22T08:16:00Z"}
+La page que vous recherchez est introuvable.
+{"status":"error","message":"The user settings were saved successfully.","data":null,"page":40,"total":39}
+<div class="card"><h2 class="title">Would you like to receive notifications about new comments?</h2><a href="/items/454">Details</a></div>
+https://www.example.com/api/v1/orders/8653?lang=fr&page=4
+{"id":62726,"name":"fatima","email":"fatima34@example.com","active":false,"created_at":"2026-04-16T10:21:00Z"}
+{"status":"pending","message":"The user settings were saved successfully.","data":null,"page":14,"total":215}
+<div class="card"><h2 class="title">Thank you for your order, it will be shipped within two business days.</h2><a href="/items/912">Details</a></div>
+{"id":92385,"name":"georg","email":"georg22@example.com","active":true,"created_at":"2026-04-18T12:40:00Z"}
+Oturumunuzun süresi doldu, devam etmek için tekrar giriş yapın.
+{"status":"ok","message":"You have three unread messages from your team.","data":null,"page":12,"total":861}
+{"id":38840,"name":"fatima","email":"fatima3@example.com","active":false,"created_at":"2026-02-27T02:05:00Z"}
+<div class="card"><h2 class="title">The user settings were saved successfully.</h2><a href="/items/657">Details</a></div>
+Non è stato possibile trovare la pagina che stai cercando.
+https://www.example.com/api/v1/orders/9852?lang=de&page=16
+<div class="card"><h2 class="title">Would you like to receive notifications about new comments?</h2><a href="/items/223">Details</a></div>
+https://www.example.com/en/users/8827?lang=pl&page=14
+2026-12-16T10:51:11Z WARN [server] GET /api/v1/users/378 201 670ms
+<div class="card"><h2 class="title">Would you like to receive notifications about new comments?</h2><a href="/items/416">Details</a></div>
+{"id":25307,"name":"dana","email":"dana46@example.com","active":true,"created_at":"2026-08-14T06:02:00Z"}
+Спасибо за ваш заказ, он будет отправлен в течение двух рабочих дней.
+Se ha producido un error al cargar los datos, inténtalo más tarde.
+{"id":18423,"name":"ben","email":"ben47@example.com","active":true,"created_at":"2026-11-22T12:43:00Z"}
+There are no items that match the selected filters.
+2026-12-22T10:43:11Z WARN [server] GET /api/v1/users/564 201 647ms
+The request took too long and was cancelled by the server. Something went wrong while loading the data, try again later.
+<div class="card"><h2 class="title">Your session has expired, please sign in again to continue.</h2><a href="/items/396">Details</a></div>
+The user settings were saved successfully. There are no items that match the selected filters.
+https://www.example.com/api/v1/images/3493?lang=pl&page=14
+Ваш сеанс закінчився, увійдіть знову, щоб продовжити.
+{"status":"pending","message":"There are no items that match the selected filters.","data":null,"page":34,"total":582}
+{"id":67463,"name":"ben","email":"ben27@example.com","active":false,"created_at":"2026-11-13T06:44:00Z"}
+<div class="card"><h2 class="title">Thank you for your order, it will be shipped within two business days.</h2><a href="/items/338">Details</a></div>
+2026-12-08T10:59:11Z WARN [server] GET /api/v1/users/851 500 392ms
+Bitte geben Sie eine gültige E-Mail-Adresse und ein Passwort ein. Die Einstellungen wurden erfolgreich gespeichert.
+2026-12-05T10:08:11Z DEBUG [server] GET /api/v1/users/467 404 655ms
+{"status":"pending","message":"Please enter a valid email address and password.","data":null,"page":6,"total":371}
+2026-12-19T10:48:11Z WARN [server] GET /api/v1/users/47 200 830ms
+<div class="card"><h2 class="title">You have three unread messages from your team.</h2><a href="/items/459">Details</a></div>
+感谢您的订购，商品将在两个工作日内发货。
+{"id":82284,"name":"chris","email":"chris48@example.com","active":false,"created_at":"2026-09-10T23:19:00Z"}
+Obrigado pelo seu pedido, ele será enviado em dois dias úteis.
+2026-12-27T10:01:11Z INFO [server] GET /api/v1/users/276 500 457ms
+2026-12-13T10:44:11Z INFO [server] GET /api/v1/users/510 500 262ms
+2026-12-13T10:03:11Z WARN [server] GET /api/v1/users/664 500 12ms
+This feature is only available with a premium account. Something went wrong while loading the data, try again later.
+https://www.example.com/static/products/7382?lang=pl&page=7
+2026-12-12T10:17:11Z WARN [server] GET /api/v1/users/195 201 515ms
+De instellingen zijn succesvol opgeslagen.
+2026-12-04T10:13:11Z WARN [server] GET /api/v1/users/543 201 872ms
+https://www.example.com/api/v1/orders/1781?lang=es&page=6
+{"status":"error","message":"Search results for products in your shopping cart.","data":null,"page":9,"total":75}
+2026-12-12T10:40:11Z DEBUG [server] GET /api/v1/users/824 201 220ms
+Changes to this document are shared with everyone who has access. Please enter a valid email address and password.
+https://www.example.com/static/images/3891?lang=it&page=19
+https://www.example.com/en/images/9864?lang=uk&page=19
+Something went wrong while loading the data, try again later.
+{"id":5607,"name":"dana","email":"dana30@example.com","active":true,"created_at":"2026-07-19T21:24:00Z"}
+{"id":77483,"name":"chris","email":"chris38@example.com","active":true,"created_at":"2026-03-27T02:48:00Z"}
+https://www.example.com/static/orders/8968?lang=zh&page=3
+2026-12-13T10:36:11Z WARN [server] GET /api/v1/users/798 404 345ms
+{"status":"error","message":"The user settings were saved successfully.","data":null,"page":40,"total":679}
+https://www.example.com/api/v1/products/9298?lang=it&page=1
+2026-12-16T10:56:11Z DEBUG [server] GET /api/v1/users/593 200 777ms
+This feature is only available with a premium account.
+https://www.example.com/static/products/3612?lang=pl&page=25
+{"id":49419,"name":"anna","email":"anna18@example.com","active":true,"created_at":"2026-09-20T01:33:00Z"}
+<div class="card"><h2 class="title">The user settings were saved successfully.</h2><a href="/items/236">Details</a></div>
+{"status":"pending","message":"Search results for products in your shopping cart.","data":null,"page":17,"total":287}
+{"status":"error","message":"We could not find the page you are looking for.","data":null,"page":20,"total":550}
+https://www.example.com/en/orders/5179?lang=it&page=13
+انتهت صلاحية الجلسة، يرجى تسجيل الدخول مرة أخرى.
+The user settings were saved successfully. The meeting has been moved to Thursday afternoon.
+{"id":84933,"name":"ben","email":"ben42@example.com","active":true,"created_at":"2026-03-10T01:48:00Z"}
+Налаштування успішно збережено.
+{"id":32885,"name":"ben","email":"ben28@example.com","active":false,"created_at":"2026-06-09T17:34:00Z"}
+https://www.example.com/api/v1/users/3181?lang=fr&page=8
+<div class="card"><h2 class="title">The file was uploaded and is now being processed.</h2><a href="/items/204">Details</a></div>
+La configuración se ha guardado correctamente.
+https://www.example.com/static/products/4989?lang=ja&page=5
+2026-12-10T10:43:11Z DEBUG [server] GET /api/v1/users/307 200 78ms
+Introduce una dirección de correo electrónico y una contraseña válidas.
+As configurações foram salvas com sucesso.
+<div class="card"><h2 class="title">Our support team will get back to you as soon as possible.</h2><a href="/items/884">Details</a></div>
+https://www.example.com/en/users/2195?lang=ko&page=8
+Diese Funktion ist nur mit einem Premium-Konto verfügbar. Möchten Sie über neue Kommentare benachrichtigt werden?
+{"id":4907,"name":"ben","email":"ben23@example.com","active":false,"created_at":"2026-03-01T06:11:00Z"}
+Ustawienia zostały pomyślnie zapisane.
+{"id":11119,"name":"anna","email":"anna25@example.com","active":false,"created_at":"2026-10-11T19:12:00Z"}
+Tienes tres mensajes sin leer de tu equipo.
+https://www.example.com/en/products/6684?lang=pl&page=12
+Änderungen an diesem Dokument sind für alle mit Zugriff sichtbar. Vielen Dank für Ihre Bestellung, sie wird in zwei Werktagen versendet.
+{"id":80108,"name":"hana","email":"hana29@example.com","active":true,"created_at":"2026-07-18T15:26:00Z"}
+شكرا على طلبك، سيتم شحنه خلال يومي عمل.
+Je sessie is verlopen, meld je opnieuw aan om door te gaan.
+2026-12-18T10:45:11Z ERROR [server] GET /api/v1/users/28 200 792ms
+https://www.example.com/en/orders/1561?lang=ru&page=2
+{"status":"pending","message":"You have three unread messages from your team.","data":null,"page":25,"total":495}
+{"id":67610,"name":"georg","email":"georg44@example.com","active":false,"created_at":"2026-01-17T21:59:00Z"}
+La sessione è scaduta, effettua di nuovo l’accesso.
+2026-12-15T10:12:11Z ERROR [server] GET /api/v1/users/817 500 554ms
+Vielen Dank für Ihre Bestellung, sie wird in zwei Werktagen versendet.
+<div class="card"><h2 class="title">The user settings were saved successfully.</h2><a href="/items/774">Details</a></div>
+https://www.example.com/de/orders/4502?lang=it&page=20
+<div class="card"><h2 class="title">We could not find the page you are looking for.</h2><a href="/items/910">Details</a></div>
+https://www.example.com/api/v1/products/4473?lang=uk&page=10
+Please enter a valid email address and password. Your session has expired, please sign in again to continue.
+{"id":62461,"name":"georg","email":"georg19@example.com","active":false,"created_at":"2026-02-27T06:26:00Z"}
+https://www.example.com/en/orders/3349?lang=nl&page=14
+<div class="card"><h2 class="title">Changes to this document are shared with everyone who has access.</h2><a href="/items/969">Details</a></div>
+{"status":"pending","message":"Please enter a valid email address and password.","data":null,"page":7,"total":764}
+Bedankt voor je bestelling, deze wordt binnen twee werkdagen verzonden.
+{"id":50127,"name":"fatima","email":"fatima49@example.com","active":true,"created_at":"2026-02-15T04:39:00Z"}
+<div class="card"><h2 class="title">We could not find the page you are looking for.</h2><a href="/items/570">Details</a></div>
+Bitte geben Sie eine gültige E-Mail-Adresse und ein Passwort ein.
+{"id":2787,"name":"emil","email":"emil7@example.com","active":true,"created_at":"2026-08-02T02:46:00Z"}
+2026-12-10T10:32:11Z WARN [server] GET /api/v1/users/750 201 430ms
+Please enter a valid email address and password.
+https://www.example.com/de/users/8907?lang=de&page=14
+Thank you for your order, it will be shipped within two business days.
+https://www.example.com/static/images/9547?lang=en&page=20
+Siparişiniz için teşekkürler, iki iş günü içinde gönderilecek.
+{"id":29935,"name":"chris","email":"chris4@example.com","active":true,"created_at":"2026-12-10T06:10:00Z"}
+<div class="card"><h2 class="title">We could not find the page you are looking for.</h2><a href="/items/935">Details</a></div>
+<div class="card"><h2 class="title">The request took too long and was cancelled by the server.</h2><a href="/items/552">Details</a></div>
+<div class="card"><h2 class="title">The file was uploaded and is now being processed.</h2><a href="/items/400">Details</a></div>
+{"id":43593,"name":"ben","email":"ben1@example.com","active":true,"created_at":"2026-07-10T03:08:00Z"}
+2026-12-22T10:29:11Z INFO [server] GET /api/v1/users/537 404 728ms
+https://www.example.com/static/users/4592?lang=es&page=30
+2026-12-21T10:30:11Z DEBUG [server] GET /api/v1/users/85 404 20ms
+<div class="card"><h2 class="title">Search results for products in your shopping cart.</h2><a href="/items/784">Details</a></div>
+<div class="card"><h2 class="title">Thank you for your order, it will be shipped within two business days.</h2><a href="/items/331">Details</a></div>
+Die Datei wurde hochgeladen und wird jetzt verarbeitet. Vielen Dank für Ihre Bestellung, sie wird in zwei Werktagen versendet.
+2026-12-08T10:05:11Z ERROR [server] GET /api/v1/users/398 200 446ms
+https://www.example.com/en/products/7785?lang=it&page=6
+The meeting has been moved to Thursday afternoon.
+Si è verificato un errore durante il caricamento dei dati.
+{"status":"pending","message":"We could not find the page you are looking for.","data":null,"page":34,"total":769}
+Your session has expired, please sign in again to continue. Something went wrong while loading the data, try again later.
+您的会话已过期，请重新登录后继续操作。
+データの読み込み中にエラーが発生しました。
+2026-12-22T10:05:11Z INFO [server] GET /api/v1/users/264 500 746ms
+Das Treffen wurde auf Donnerstagnachmittag verschoben.
+{"status":"error","message":"Please enter a valid email address and password.","data":null,"page":5,"total":822}
+{"status":"pending","message":"Search results for products in your shopping cart.","data":null,"page":19,"total":147}
+{"id":86783,"name":"emil","email":"emil36@example.com","active":true,"created_at":"2026-12-07T09:31:00Z"}
+The request took too long and was cancelled by the server.
+https://www.example.com/de/users/3666?lang=nl&page=24
+https://www.example.com/api/v1/products/6646?lang=fr&page=29
+{"id":96608,"name":"ben","email":"ben39@example.com","active":true,"created_at":"2026-06-09T02:01:00Z"}
+{"id":27110,"name":"chris","email":"chris26@example.com","active":true,"created_at":"2026-02-13T10:19:00Z"}
+2026-12-17T10:10:11Z ERROR [server] GET /api/v1/users/149 404 891ms
+https://www.example.com/en/images/598?lang=ja&page=15
+{"status":"ok","message":"The request took too long and was cancelled by the server.","data":null,"page":35,"total":344}
+https://www.example.com/api/v1/orders/2772?lang=de&page=15
+https://www.example.com/en/images/2436?lang=tr&page=29
+https://www.example.com/de/orders/7918?lang=uk&page=9
+Tu sesión ha caducado, vuelve a iniciar sesión para continuar.
+2026-12-15T10:14:11Z DEBUG [server] GET /api/v1/users/51 201 138ms
+Настройки успешно сохранены.
+{"status":"pending","message":"Something went wrong while loading the data, try again later.","data":null,"page":2,"total":216}
+Changes to this document are shared with everyone who has access.
+https://www.example.com/api/v1/users/3884?lang=it&page=15
+Grazie per il tuo ordine, sarà spedito entro due giorni lavorativi.
+You have three unread messages from your team. We could not find the page you are looking for.
+<div class="card"><h2 class="title">Thank you for your order, it will be shipped within two business days.</h2><a href="/items/470">Details</a></div>
+お探しのページは見つかりませんでした。
+Aradığınız sayfa bulunamadı.
+Die Anfrage hat zu lange gedauert und wurde vom Server abgebrochen. Für die ausgewählten Filter gibt es keine passenden Einträge.
+Diese Funktion ist nur mit einem Premium-Konto verfügbar.
+Veuillez saisir une adresse e-mail et un mot de passe valides.
+{"status":"pending","message":"There are no items that match the selected filters.","data":null,"page":34,"total":507}
+2026-12-01T10:43:11Z DEBUG [server] GET /api/v1/users/80 200 335ms
+{"status":"error","message":"Thank you for your order, it will be shipped within two business days.","data":null,"page":1,"total":365}
+{"id":51755,"name":"georg","email":"georg2@example.com","active":false,"created_at":"2026-04-04T00:17:00Z"}
+{"id":65494,"name":"hana","email":"hana20@example.com","active":true,"created_at":"2026-09-04T19:16:00Z"}
+Für die ausgewählten Filter gibt es keine passenden Einträge.
+Die Anfrage hat zu lange gedauert und wurde vom Server abgebrochen.
+Search results for products in your shopping cart.
+Changes to this document are shared with everyone who has access. The request took too long and was cancelled by the server.
+<div class="card"><h2 class="title">The meeting has been moved to Thursday afternoon.</h2><a href="/items/517">Details</a></div>
+The meeting has been moved to Thursday afternoon. This feature is only available with a premium account.
+{"status":"pending","message":"Thank you for your order, it will be shipped within two business days.","data":null,"page":30,"total":897}
+https://www.example.com/static/images/3957?lang=pt&page=13
+<div class="card"><h2 class="title">Our support team will get back to you as soon as possible.</h2><a href="/items/282">Details</a></div>
+{"id":78181,"name":"georg","email":"georg5@example.com","active":false,"created_at":"2026-05-27T16:11:00Z"}
+Ocorreu um erro ao carregar as informações, tente novamente.
+Une erreur s’est produite lors du chargement des données.
+Gracias por tu pedido, se enviará en un plazo de dos días hábiles.
+https://www.example.com/static/users/6157?lang=uk&page=14
+<div class="card"><h2 class="title">Our support team will get back to you as soon as possible.</h2><a href="/items/257">Details</a></div>
+https://www.example.com/de/users/5953?lang=uk&page=13
+2026-12-08T10:30:11Z INFO [server] GET /api/v1/users/184 201 279ms
+https://www.example.com/de/orders/7426?lang=fr&page=19
+2026-12-02T10:02:11Z INFO [server] GET /api/v1/users/487 404 718ms
+{"status":"ok","message":"Our support team will get back to you as soon as possible.","data":null,"page":8,"total":516}
+Die Datei wurde hochgeladen und wird jetzt verarbeitet.
+2026-12-27T10:18:11Z ERROR [server] GET /api/v1/users/741 404 251ms
+<div class="card"><h2 class="title">Something went wrong while loading the data, try again later.</h2><a href="/items/281">Details</a></div>
+Страница, которую вы ищете, не найдена.
+<div class="card"><h2 class="title">Search results for products in your shopping cart.</h2><a href="/items/901">Details</a></div>
+2026-12-10T10:19:11Z ERROR [server] GET /api/v1/users/577 500 742ms
+세션이 만료되었습니다. 계속하려면 다시 로그인하세요.
+https://www.example.com/de/orders/257?lang=pt&page=17
+<div class="card"><h2 class="title">Something went wrong while loading the data, try again later.</h2><a href="/items/680">Details</a></div>
+Sie haben drei ungelesene Nachrichten von Ihrem Team.
+We could not find the page you are looking for.
+<div class="card"><h2 class="title">You have three unread messages from your team.</h2><a href="/items/767">Details</a></div>
+찾으시는 페이지를 찾을 수 없습니다.
+2026-12-27T10:36:11Z WARN [server] GET /api/v1/users/888 500 188ms
+Sua sessão expirou, faça login novamente para continuar.
+Our support team will get back to you as soon as possible.
+https://www.example.com/api/v1/images/8948?lang=pt&page=24
+Não foi possível encontrar a página que você procura.
+{"status":"error","message":"The user settings were saved successfully.","data":null,"page":38,"total":493}
+{"id":55895,"name":"georg","email":"georg24@example.com","active":false,"created_at":"2026-07-15T06:38:00Z"}
+{"id":62034,"name":"ben","email":"ben8@example.com","active":true,"created_at":"2026-07-22T00:55:00Z"}
+<div class="card"><h2 class="title">The meeting has been moved to Thursday afternoon.</h2><a href="/items/816">Details</a></div>
+<div class="card"><h2 class="title">Please enter a valid email address and password.</h2><a href="/items/605">Details</a></div>
+https://www.example.com/api/v1/images/777?lang=de&page=4
+找不到您要访问的页面。
+2026-12-02T10:59:11Z WARN [server] GET /api/v1/users/813 404 361ms
+2026-12-14T10:19:11Z DEBUG [server] GET /api/v1/users/684 200 369ms
+https://www.example.com/de/orders/5064?lang=uk&page=26
+Would you like to receive notifications about new comments?
+Twoja sesja wygasła, zaloguj się ponownie, aby kontynuować.
+Changes to this document are shared with everyone who has access. There are no items that match the selected filters.
+Vous avez trois messages non lus de votre équipe.
+{"id":41337,"name":"hana","email":"hana12@example.com","active":false,"created_at":"2026-06-22T02:53:00Z"}
+2026-12-27T10:37:11Z ERROR [server] GET /api/v1/users/807 200 343ms
+Die Datei wurde hochgeladen und wird jetzt verarbeitet. Ihre Sitzung ist abgelaufen, bitte melden Sie sich erneut an.
+Möchten Sie über neue Kommentare benachrichtigt werden? Ihre Sitzung ist abgelaufen, bitte melden Sie sich erneut an.
+2026-12-09T10:59:11Z WARN [server] GET /api/v1/users/396 500 174ms
+Le impostazioni sono state salvate correttamente.
+設定が正常に保存されました。
+{"status":"pending","message":"You have three unread messages from your team.","data":null,"page":34,"total":900}
+تعذر العثور على الصفحة التي تبحث عنها.
+{"status":"error","message":"Our support team will get back to you as soon as possible.","data":null,"page":17,"total":497}
+2026-12-15T10:14:11Z INFO [server] GET /api/v1/users/161 200 445ms
+The user settings were saved successfully.
+Das Treffen wurde auf Donnerstagnachmittag verschoben. Bitte geben Sie eine gültige E-Mail-Adresse und ein Passwort ein.
+<div class="card"><h2 class="title">You have three unread messages from your team.</h2><a href="/items/649">Details</a></div>
+{"status":"ok","message":"This feature is only available with a premium account.","data":null,"page":1,"total":616}
+{"status":"ok","message":"The file was uploaded and is now being processed.","data":null,"page":39,"total":43}
+Merci pour votre commande, elle sera expédiée sous deux jours ouvrés.
+{"id":97095,"name":"chris","email":"chris21@example.com","active":false,"created_at":"2026-03-08T10:38:00Z"}
+Beim Laden der Daten ist ein Fehler aufgetreten, versuchen Sie es später noch einmal.
+Die gesuchte Seite konnte nicht gefunden werden.
+https://www.example.com/en/products/1351?lang=pt&page=9
+2026-12-10T10:16:11Z WARN [server] GET /api/v1/users/758 500 264ms
+https://www.example.com/static/products/6905?lang=ru&page=28
+{"id":96343,"name":"fatima","email":"fatima9@example.com","active":false,"created_at":"2026-08-13T14:53:00Z"}
+De pagina die je zoekt kon niet worden gevonden.
+{"status":"error","message":"Something went wrong while loading the data, try again later.","data":null,"page":2,"total":227}
+<div class="card"><h2 class="title">The user settings were saved successfully.</h2><a href="/items/704">Details</a></div>
+{"status":"error","message":"Thank you for your order, it will be shipped within two business days.","data":null,"page":32,"total":96}
+2026-12-11T10:34:11Z ERROR [server] GET /api/v1/users/786 500 784ms
+Our support team will get back to you as soon as possible. Search results for products in your shopping cart.
+2026-12-13T10:42:11Z DEBUG [server] GET /api/v1/users/584 201 546ms
+https://www.example.com/api/v1/images/1249?lang=tr&page=20
+{"id":17920,"name":"fatima","email":"fatima40@example.com","active":false,"created_at":"2026-08-22T17:51:00Z"}
+{"id":91399,"name":"fatima","email":"fatima14@example.com","active":true,"created_at":"2026-07-18T22:57:00Z"}
+2026-12-07T10:45:11Z DEBUG [server] GET /api/v1/users/583 404 449ms
+<div class="card"><h2 class="title">We could not find the page you are looking for.</h2><a href="/items/39">Details</a></div>
+<div class="card"><h2 class="title">Our support team will get back to you as soon as possible.</h2><a href="/items/853">Details</a></div>
+Dziękujemy za zamówienie, wyślemy je w ciągu dwóch dni roboczych.
+2026-12-20T10:15:11Z DEBUG [server] GET /api/v1/users/505 201 348ms
+{"status":"error","message":"The user settings were saved successfully.","data":null,"page":3,"total":865}
+{"status":"error","message":"Would you like to receive notifications about new comments?","data":null,"page":3,"total":729}
+{"id":14130,"name":"ben","email":"ben0@example.com","active":false,"created_at":"2026-07-13T02:01:00Z"}
+<div class="card"><h2 class="title">The file was uploaded and is now being processed.</h2><a href="/items/587">Details</a></div>
+https://www.example.com/static/orders/64?lang=zh&page=13
+https://www.example.com/static/images/2912?lang=uk&page=18
+{"id":94626,"name":"dana","email":"dana15@example.com","active":true,"created_at":"2026-04-04T07:57:00Z"}
+Bitte geben Sie eine gültige E-Mail-Adresse und ein Passwort ein. Sie haben drei ungelesene Nachrichten von Ihrem Team.
+Votre session a expiré, veuillez vous reconnecter.
+{"id":71908,"name":"fatima","email":"fatima35@example.com","active":true,"created_at":"2026-07-10T20:23:00Z"}
+Ihre Sitzung ist abgelaufen, bitte melden Sie sich erneut an.
+{"id":6108,"name":"dana","email":"dana6@example.com","active":true,"created_at":"2026-05-02T11:33:00Z"}
+您的设置已成功保存。
+<div class="card"><h2 class="title">Our support team will get back to you as soon as possible.</h2><a href="/items/835">Details</a></div>
+{"status":"error","message":"The meeting has been moved to Thursday afternoon.","data":null,"page":39,"total":320}
+{"status":"pending","message":"The request took too long and was cancelled by the server.","data":null,"page":25,"total":701}
+<div class="card"><h2 class="title">The request took too long and was cancelled by the server.</h2><a href="/items/426">Details</a></div>
+{"status":"ok","message":"Would you like to receive notifications about new comments?","data":null,"page":5,"total":701}
+{"status":"pending","message":"This feature is only available with a premium account.","data":null,"page":6,"total":371}
+{"status":"ok","message":"Search results for products in your shopping cart.","data":null,"page":26,"total":52}
+{"id":97501,"name":"georg","email":"georg32@example.com","active":true,"created_at":"2026-05-12T23:08:00Z"}
+{"status":"error","message":"The meeting has been moved to Thursday afternoon.","data":null,"page":36,"total":683}
+<div class="card"><h2 class="title">Search results for products in your shopping cart.</h2><a href="/items/222">Details</a></div>
+加载数据时出现错误，请稍后再试。
+You have three unread messages from your team.
+Diese Funktion ist nur mit einem Premium-Konto verfügbar. Beim Laden der Daten ist ein Fehler aufgetreten, versuchen Sie es später noch einmal.
+Möchten Sie über neue Kommentare benachrichtigt werden? Bitte geben Sie eine gültige E-Mail-Adresse und ein Passwort ein.
+{"id":97213,"name":"chris","email":"chris45@example.com","active":false,"created_at":"2026-09-21T17:03:00Z"}
+{"status":"pending","message":"The user settings were saved successfully.","data":null,"page":17,"total":133}
+{"id":14409,"name":"anna","email":"anna41@example.com","active":false,"created_at":"2026-07-26T04:15:00Z"}
+{"status":"ok","message":"The meeting has been moved to Thursday afternoon.","data":null,"page":37,"total":24}
+Änderungen an diesem Dokument sind für alle mit Zugriff sichtbar.
+<div class="card"><h2 class="title">Search results for products in your shopping cart.</h2><a href="/items/515">Details</a></div>
+Vos paramètres ont été enregistrés avec succès.
+Diese Funktion ist nur mit einem Premium-Konto verfügbar. Die Einstellungen wurden erfolgreich gespeichert.
+{"status":"error","message":"Thank you for your order, it will be shipped within two business days.","data":null,"page":29,"total":13}
+{"status":"error","message":"Thank you for your order, it will be shipped within two business days.","data":null,"page":14,"total":882}
+2026-12-18T10:43:11Z WARN [server] GET /api/v1/users/823 200 494ms
+{"status":"ok","message":"Please enter a valid email address and password.","data":null,"page":12,"total":185}
+<div class="card"><h2 class="title">The meeting has been moved to Thursday afternoon.</h2><a href="/items/276">Details</a></div>
+Vielen Dank für Ihre Bestellung, sie wird in zwei Werktagen versendet. Die Datei wurde hochgeladen und wird jetzt verarbeitet.
+{"status":"error","message":"You have three unread messages from your team.","data":null,"page":14,"total":797}
+{"status":"pending","message":"We could not find the page you are looking for.","data":null,"page":40,"total":48}
+2026-12-09T10:29:11Z DEBUG [server] GET /api/v1/users/359 404 827ms
+{"status":"ok","message":"We could not find the page you are looking for.","data":null,"page":27,"total":740}
+{"id":24247,"name":"dana","email":"dana43@example.com","active":false,"created_at":"2026-07-15T05:58:00Z"}
+<div class="card"><h2 class="title">The user settings were saved successfully.</h2><a href="/items/386">Details</a></div>
+<div class="card"><h2 class="title">Your session has expired, please sign in again to continue.</h2><a href="/items/525">Details</a></div>
+{"id":76430,"name":"georg","email":"georg11@example.com","active":false,"created_at":"2026-04-08T04:08:00Z"}
+https://www.example.com/de/orders/1891?lang=ar&page=17
+<div class="card"><h2 class="title">Your session has expired, please sign in again to continue.</h2><a href="/items/922">Details</a></div>
+<div class="card"><h2 class="title">Please enter a valid email address and password.</h2><a href="/items/745">Details</a></div>
+https://www.example.com/api/v1/orders/3091?lang=es&page=13
+2026-12-10T10:37:11Z WARN [server] GET /api/v1/users/615 500 610ms
+Ihre Sitzung ist abgelaufen, bitte melden Sie sich erneut an. Beim Laden der Daten ist ein Fehler aufgetreten, versuchen Sie es später noch einmal.
+Möchten Sie über neue Kommentare benachrichtigt werden?
+https://www.example.com/en/images/5423?lang=uk&page=24
+{"status":"ok","message":"Thank you for your order, it will be shipped within two business days.","data":null,"page":1,"total":62}
+2026-12-15T10:58:11Z WARN [server] GET /api/v1/users/620 201 98ms
+Your session has expired, please sign in again to continue. Thank you for your order, it will be shipped within two business days.
+<div class="card"><h2 class="title">We could not find the page you are looking for.</h2><a href="/items/103">Details</a></div>
+{"id":3724,"name":"emil","email":"emil16@example.com","active":true,"created_at":"2026-02-16T13:51:00Z"}
+https://www.example.com/api/v1/products/8875?lang=it&page=3
+https://www.example.com/en/orders/5359?lang=pt&page=30
+{"status":"ok","message":"The request took too long and was cancelled by the server.","data":null,"page":1,"total":210}
+2026-12-04T10:28:11Z ERROR [server] GET /api/v1/users/564 500 787ms
+<div class="card"><h2 class="title">We could not find the page you are looking for.</h2><a href="/items/83">Details</a></div>
+<div class="card"><h2 class="title">There are no items that match the selected filters.</h2><a href="/items/66">Details</a></div>
+{"id":41631,"name":"emil","email":"emil37@example.com","active":true,"created_at":"2026-07-15T23:57:00Z"}
+<div class="card"><h2 class="title">There are no items that match the selected filters.</h2><a href="/items/75">Details</a></div>
+<div class="card"><h2 class="title">Thank you for your order, it will be shipped within two business days.</h2><a href="/items/44">Details</a></div>
+Ваш сеанс истёк, войдите снова, чтобы продолжить.
+{"status":"pending","message":"The request took too long and was cancelled by the server.","data":null,"page":22,"total":676}
+설정이 성공적으로 저장되었습니다.
+{"status":"ok","message":"The file was uploaded and is now being processed.","data":null,"page":20,"total":688}
+Nie można znaleźć strony, której szukasz.
+2026-12-22T10:49:11Z INFO [server] GET /api/v1/users/877 201 631ms
+Сторінку, яку ви шукаєте, не знайдено.
+{"id":32137,"name":"hana","email":"hana31@example.com","active":true,"created_at":"2026-01-05T19:26:00Z"}
+<div class="card"><h2 class="title">Please enter a valid email address and password.</h2><a href="/items/975">Details</a></div>
+2026-12-15T10:31:11Z WARN [server] GET /api/v1/users/421 200 516ms
+We could not find the page you are looking for. The user settings were saved successfully.
+2026-12-26T10:56:11Z INFO [server] GET /api/v1/users/483 404 749ms
+The file was uploaded and is now being processed.
+2026-12-18T10:35:11Z ERROR [server] GET /api/v1/users/475 404 667ms
+{"status":"ok","message":"The user settings were saved successfully.","data":null,"page":31,"total":381}
+Пожалуйста, введите действительный адрес электронной почты и пароль.
+Changes to this document are shared with everyone who has access. This feature is only available with a premium account.
+{"id":69031,"name":"dana","email":"dana17@example.com","active":false,"created_at":"2026-12-15T17:40:00Z"}
+Die Einstellungen wurden erfolgreich gespeichert.
+{"status":"pending","message":"The user settings were saved successfully.","data":null,"page":7,"total":206}
+No hemos podido encontrar la página que buscas.
+The request took too long and was cancelled by the server. Your session has expired, please sign in again to continue.
+セッションの有効期限が切れました。もう一度ログインしてください。
+2026-12-22T10:08:11Z DEBUG [server] GET /api/v1/users/466 201 26ms
+https://www.example.com/api/v1/images/6152?lang=ar&page=13
+{"id":18465,"name":"emil","email":"emil13@example.com","active":true,"created_at":"2026-11-08T03:28:00Z"}
+{"status":"pending","message":"We could not find the page you are looking for.","data":null,"page":9,"total":234}
+Your session has expired, please sign in again to continue.
+Ayarlarınız başarıyla kaydedildi.
+تم حفظ الإعدادات بنجاح.
+{"id":39457,"name":"anna","email":"anna10@example.com","active":true,"created_at":"2026-11-12T19:12:00Z"}
+ご注文ありがとうございます。二営業日以内に発送いたします。
+2026-12-04T10:09:11Z WARN [server] GET /api/v1/users/453 404 10ms
+{"id":5179,"name":"dana","email":"dana33@example.com","active":true,"created_at":"2026-01-22T08:16:00Z"}
+La page que vous recherchez est introuvable.
+{"status":"error","message":"The user settings were saved successfully.","data":null,"page":40,"total":39}
+<div class="card"><h2 class="title">Would you like to receive notifications about new comments?</h2><a href="/items/454">Details</a></div>
+https://www.example.com/api/v1/orders/8653?lang=fr&page=4
+{"id":62726,"name":"fatima","email":"fatima34@example.com","active":false,"created_at":"2026-04-16T10:21:00Z"}
+{"status":"pending","message":"The user settings were saved successfully.","data":null,"page":14,"total":215}
+<div class="card"><h2 class="title">Thank you for your order, it will be shipped within two business days.</h2><a href="/items/912">Details</a></div>
+{"id":92385,"name":"georg","email":"georg22@example.com","active":true,"created_at":"2026-04-18T12:40:00Z"}
+Oturumunuzun süresi doldu, devam etmek için tekrar giriş yapın.
+{"status":"ok","message":"You have three unread messages from your team.","data":null,"page":12,"total":861}
+{"id":38840,"name":"fatima","email":"fatima3@example.com","active":false,"created_at":"2026-02-27T02:05:00Z"}
+<div class="card"><h2 class="title">The user settings were saved successfully.</h2><a href="/items/657">Details</a></div>
+Non è stato possibile trovare la pagina che stai cercando.
+https://www.example.com/api/v1/orders/9852?lang=de&page=16
+<div class="card"><h2 class="title">Would you like to receive notifications about new comments?</h2><a href="/items/223">Details</a></div>
+https://www.example.com/en/users/8827?lang=pl&page=14
+2026-12-16T10:51:11Z WARN [server] GET /api/v1/users/378 201 670ms
+<div class="card"><h2 class="title">Would you like to receive notifications about new comments?</h2><a href="/items/416">Details</a></div>
+{"id":25307,"name":"dana","email":"dana46@example.com","active":true,"created_at":"2026-08-14T06:02:00Z"}
+Спасибо за ваш заказ, он будет отправлен в течение двух рабочих дней.
+Se ha producido un error al cargar los datos, inténtalo más tarde.
+{"id":18423,"name":"ben","email":"ben47@example.com","active":true,"created_at":"2026-11-22T12:43:00Z"}
+There are no items that match the selected filters.
+2026-12-22T10:43:11Z WARN [server] GET /api/v1/users/564 201 647ms
+The request took too long and was cancelled by the server. Something went wrong while loading the data, try again later.
+<div class="card"><h2 class="title">Your session has expired, please sign in again to continue.</h2><a href="/items/396">Details</a></div>
+The user settings were saved successfully. There are no items that match the selected filters.
+https://www.example.com/api/v1/images/3493?lang=pl&page=14
+Ваш сеанс закінчився, увійдіть знову, щоб продовжити.
+{"status":"pending","message":"There are no items that match the selected filters.","data":null,"page":34,"total":582}
+{"id":67463,"name":"ben","email":"ben27@example.com","active":false,"created_at":"2026-11-13T06:44:00Z"}
+<div class="card"><h2 class="title">Thank you for your order, it will be shipped within two business days.</h2><a href="/items/338">Details</a></div>
+2026-12-08T10:59:11Z WARN [server] GET /api/v1/users/851 500 392ms
+Bitte geben Sie eine gültige E-Mail-Adresse und ein Passwort ein. Die Einstellungen wurden erfolgreich gespeichert.
+2026-12-05T10:08:11Z DEBUG [server] GET /api/v1/users/467 404 655ms
+{"status":"pending","message":"Please enter a valid email address and password.","data":null,"page":6,"total":371}
+2026-12-19T10:48:11Z WARN [server] GET /api/v1/users/47 200 830ms
+<div class="card"><h2 class="title">You have three unread messages from your team.</h2><a href="/items/459">Details</a></div>
+感谢您的订购，商品将在两个工作日内发货。
+{"id":82284,"name":"chris","email":"chris48@example.com","active":false,"created_at":"2026-09-10T23:19:00Z"}
+Obrigado pelo seu pedido, ele será enviado em dois dias úteis.
+2026-12-27T10:01:11Z INFO [server] GET /api/v1/users/276 500 457ms
+2026-12-13T10:44:11Z INFO [server] GET /api/v1/users/510 500 262ms
+2026-12-13T10:03:11Z WARN [server] GET /api/v1/users/664 500 12ms
+This feature is only available with a premium account. Something went wrong while loading the data, try again later.
+https://www.example.com/static/products/7382?lang=pl&page=7
+2026-12-12T10:17:11Z WARN [server] GET /api/v1/users/195 201 515ms
+De instellingen zijn succesvol opgeslagen.
+2026-12-04T10:13:11Z WARN [server] GET /api/v1/users/543 201 872ms
+https://www.example.com/api/v1/orders/1781?lang=es&page=6
+{"status":"error","message":"Search results for products in your shopping cart.","data":null,"page":9,"total":75}
+2026-12-12T10:40:11Z DEBUG [server] GET /api/v1/users/824 201 220ms
+Changes to this document are shared with everyone who has access. Please enter a valid email address and password.
+https://www.example.com/static/images/3891?lang=it&page=19
+https://www.example.com/en/images/9864?lang=uk&page=19
+Something went wrong while loading the data, try again later.
+{"id":5607,"name":"dana","email":"dana30@example.com","active":true,"created_at":"2026-07-19T21:24:00Z"}
+{"id":77483,"name":"chris","email":"chris38@example.com","active":true,"created_at":"2026-03-27T02:48:00Z"}
+https://www.example.com/static/orders/8968?lang=zh&page=3
+2026-12-13T10:36:11Z WARN [server] GET /api/v1/users/798 404 345ms
+{"status":"error","message":"The user settings were saved successfully.","data":null,"page":40,"total":679}
+https://www.example.com/api/v1/products/9298?lang=it&page=1
+2026-12-16T10:56:11Z DEBUG [server] GET /api/v1/users/593 200 777ms
+This feature is only available with a premium account.
+https://www.example.com/static/products/3612?lang=pl&page=25
+{"id":49419,"name":"anna","email":"anna18@example.com","active":true,"created_at":"2026-09-20T01:33:00Z"}
+<div class="card"><h2 class="title">The user settings were saved successfully.</h2><a href="/items/236">Details</a></div>
+{"status":"pending","message":"Search results for products in your shopping cart.","data":null,"page":17,"total":287}
+{"status":"error","message":"We could not find the page you are looking for.","data":null,"page":20,"total":550}
+https://www.example.com/en/orders/5179?lang=it&page=13
+انتهت صلاحية الجلسة، يرجى تسجيل الدخول مرة أخرى.
+The user settings were saved successfully. The meeting has been moved to Thursday afternoon.
+{"id":84933,"name":"ben","email":"ben42@example.com","active":true,"created_at":"2026-03-10T01:48:00Z"}
+Налаштування успішно збережено.
+{"id":32885,"name":"ben","email":"ben28@example.com","active":false,"created_at":"2026-06-09T17:34:00Z"}
+https://www.example.com/api/v1/users/3181?lang=fr&page=8
+<div class="card"><h2 class="title">The file was uploaded and is now being processed.</h2><a href="/items/204">Details</a></div>
+La configuración se ha guardado correctamente.
+https://www.example.com/static/products/4989?lang=ja&page=5
+2026-12-10T10:43:11Z DEBUG [server] GET /api/v1/users/307 200 78ms
+Introduce una dirección de correo electrónico y una contraseña válidas.
+As configurações foram salvas com sucesso.
+<div class="card"><h2 class="title">Our support team will get back to you as soon as possible.</h2><a href="/items/884">Details</a></div>
+https://www.example.com/en/users/2195?lang=ko&page=8
+Diese Funktion ist nur mit einem Premium-Konto verfügbar. Möchten Sie über neue Kommentare benachrichtigt werden?
+{"id":4907,"name":"ben","email":"ben23@example.com","active":false,"created_at":"2026-03-01T06:11:00Z"}
+Ustawienia zostały pomyślnie zapisane.
+{"id":11119,"name":"anna","email":"anna25@example.com","active":false,"created_at":"2026-10-11T19:12:00Z"}
+Tienes tres mensajes sin leer de tu equipo.
+https://www.example.com/en/products/6684?lang=pl&page=12
+Änderungen an diesem Dokument sind für alle mit Zugriff sichtbar. Vielen Dank für Ihre Bestellung, sie wird in zwei Werktagen versendet.
+{"id":80108,"name":"hana","email":"hana29@example.com","active":true,"created_at":"2026-07-18T15:26:00Z"}
+شكرا على طلبك، سيتم شحنه خلال يومي عمل.
+Je sessie is verlopen, meld je opnieuw aan om door te gaan.
+2026-12-18T10:45:11Z ERROR [server] GET /api/v1/users/28 200 792ms
+https://www.example.com/en/orders/1561?lang=ru&page=2
+{"status":"pending","message":"You have three unread messages from your team.","data":null,"page":25,"total":495}
+{"id":67610,"name":"georg","email":"georg44@example.com","active":false,"created_at":"2026-01-17T21:59:00Z"}
+La sessione è scaduta, effettua di nuovo l’accesso.
+2026-12-15T10:12:11Z ERROR [server] GET /api/v1/users/817 500 554ms
+Vielen Dank für Ihre Bestellung, sie wird in zwei Werktagen versendet.
+<div class="card"><h2 class="title">The user settings were saved successfully.</h2><a href="/items/774">Details</a></div>
+https://www.example.com/de/orders/4502?lang=it&page=20
+<div class="card"><h2 class="title">We could not find the page you are looking for.</h2><a href="/items/910">Details</a></div>
+https://www.example.com/api/v1/products/4473?lang=uk&page=10
+Please enter a valid email address and password. Your session has expired, please sign in again to continue.
+{"id":62461,"name":"georg","email":"georg19@example.com","active":false,"created_at":"2026-02-27T06:26:00Z"}
+https://www.example.com/en/orders/3349?lang=nl&page=14
+<div class="card"><h2 class="title">Changes to this document are shared with everyone who has access.</h2><a href="/items/969">Details</a></div>
+{"status":"pending","message":"Please enter a valid email address and password.","data":null,"page":7,"total":764}
+Bedankt voor je bestelling, deze wordt binnen twee werkdagen verzonden.
+{"id":50127,"name":"fatima","email":"fatima49@example.com","active":true,"created_at":"2026-02-15T04:39:00Z"}
+<div class="card"><h2 class="title">We could not find the page you are looking for.</h2><a href="/items/570">Details</a></div>
+Bitte geben Sie eine gültige E-Mail-Adresse und ein Passwort ein.
+{"id":2787,"name":"emil","email":"emil7@example.com","active":true,"created_at":"2026-08-02T02:46:00Z"}
+2026-12-10T10:32:11Z WARN [server] GET /api/v1/users/750 201 430ms
+Please enter a valid email address and password.
+https://www.example.com/de/users/8907?lang=de&page=14
+Thank you for your order, it will be shipped within two business days.
+https://www.example.com/static/images/9547?lang=en&page=20
+Siparişiniz için teşekkürler, iki iş günü içinde gönderilecek.
+{"id":29935,"name":"chris","email":"chris4@example.com","active":true,"created_at":"2026-12-10T06:10:00Z"}
+<div class="card"><h2 class="title">We could not find the page you are looking for.</h2><a href="/items/935">Details</a></div>
+<div class="card"><h2 class="title">The request took too long and was cancelled by the server.</h2><a href="/items/552">Details</a></div>
+<div class="card"><h2 class="title">The file was uploaded and is now being processed.</h2><a href="/items/400">Details</a></div>
+{"id":43593,"name":"ben","email":"ben1@example.com","active":true,"created_at":"2026-07-10T03:08:00Z"}
+2026-12-22T10:29:11Z INFO [server] GET /api/v1/users/537 404 728ms
+https://www.example.com/static/users/4592?lang=es&page=30
+2026-12-21T10:30:11Z DEBUG [server] GET /api/v1/users/85 404 20ms
+<div class="card"><h2 class="title">Search results for products in your shopping cart.</h2><a href="/items/784">Details</a></div>
+<div class="card"><h2 class="title">Thank you for your order, it will be shipped within two business days.</h2><a href="/items/331">Details</a></div>
+Die Datei wurde hochgeladen und wird jetzt verarbeitet. Vielen Dank für Ihre Bestellung, sie wird in zwei Werktagen versendet.
+2026-12-08T10:05:11Z ERROR [server] GET /api/v1/users/398 200 446ms
+https://www.example.com/en/products/7785?lang=it&page=6
+The meeting has been moved to Thursday afternoon.
+Si è verificato un errore durante il caricamento dei dati.
+{"status":"pending","message":"We could not find the page you are looking for.","data":null,"page":34,"total":769}
+Your session has expired, please sign in again to continue. Something went wrong while loading the data, try again later.
+您的会话已过期，请重新登录后继续操作。
+データの読み込み中にエラーが発生しました。
+2026-12-22T10:05:11Z INFO [server] GET /api/v1/users/264 500 746ms
+Das Treffen wurde auf Donnerstagnachmittag verschoben.
+{"status":"error","message":"Please enter a valid email address and password.","data":null,"page":5,"total":822}
+{"status":"pending","message":"Search results for products in your shopping cart.","data":null,"page":19,"total":147}
+{"id":86783,"name":"emil","email":"emil36@example.com","active":true,"created_at":"2026-12-07T09:31:00Z"}
+The request took too long and was cancelled by the server.
+https://www.example.com/de/users/3666?lang=nl&page=24
+https://www.example.com/api/v1/products/6646?lang=fr&page=29
+{"id":96608,"name":"ben","email":"ben39@example.com","active":true,"created_at":"2026-06-09T02:01:00Z"}
+{"id":27110,"name":"chris","email":"chris26@example.com","active":true,"created_at":"2026-02-13T10:19:00Z"}
+2026-12-17T10:10:11Z ERROR [server] GET /api/v1/users/149 404 891ms
+https://www.example.com/en/images/598?lang=ja&page=15
+{"status":"ok","message":"The request took too long and was cancelled by the server.","data":null,"page":35,"total":344}
+https://www.example.com/api/v1/orders/2772?lang=de&page=15
+https://www.example.com/en/images/2436?lang=tr&page=29
+https://www.example.com/de/orders/7918?lang=uk&page=9
+Tu sesión ha caducado, vuelve a iniciar sesión para continuar.
+2026-12-15T10:14:11Z DEBUG [server] GET /api/v1/users/51 201 138ms
+Настройки успешно сохранены.
+{"status":"pending","message":"Something went wrong while loading the data, try again later.","data":null,"page":2,"total":216}
+Changes to this document are shared with everyone who has access.
+https://www.example.com/api/v1/users/3884?lang=it&page=15
+Grazie per il tuo ordine, sarà spedito entro due giorni lavorativi.
+You have three unread messages from your team. We could not find the page you are looking for.
+<div class="card"><h2 class="title">Thank you for your order, it will be shipped within two business days.</h2><a href="/items/470">Details</a></div>
+お探しのページは見つかりませんでした。
+Aradığınız sayfa bulunamadı.
+Die Anfrage hat zu lange gedauert und wurde vom Server abgebrochen. Für die ausgewählten Filter gibt es keine passenden Einträge.
+Diese Funktion ist nur mit einem Premium-Konto verfügbar.
+Veuillez saisir une adresse e-mail et un mot de passe valides.
+{"status":"pending","message":"There are no items that match the selected filters.","data":null,"page":34,"total":507}
+2026-12-01T10:43:11Z DEBUG [server] GET /api/v1/users/80 200 335ms
+{"status":"error","message":"Thank you for your order, it will be shipped within two business days.","data":null,"page":1,"total":365}
+{"id":51755,"name":"georg","email":"georg2@example.com","active":false,"created_at":"2026-04-04T00:17:00Z"}
+{"id":65494,"name":"hana","email":"hana20@example.com","active":true,"created_at":"2026-09-04T19:16:00Z"}
+Für die ausgewählten Filter gibt es keine passenden Einträge.
+Die Anfrage hat zu lange gedauert und wurde vom Server abgebrochen.
+Search results for products in your shopping cart.
+Changes to this document are shared with everyone who has access. The request took too long and was cancelled by the server.
+<div class="card"><h2 class="title">The meeting has been moved to Thursday afternoon.</h2><a href="/items/517">Details</a></div>
+The meeting has been moved to Thursday afternoon. This feature is only available with a premium account.
+{"status":"pending","message":"Thank you for your order, it will be shipped within two business days.","data":null,"page":30,"total":897}
+https://www.example.com/static/images/3957?lang=pt&page=13
+<div class="card"><h2 class="title">Our support team will get back to you as soon as possible.</h2><a href="/items/282">Details</a></div>
+{"id":78181,"name":"georg","email":"georg5@example.com","active":false,"created_at":"2026-05-27T16:11:00Z"}
+Ocorreu um erro ao carregar as informações, tente novamente.
+Une erreur s’est produite lors du chargement des données.
+Gracias por tu pedido, se enviará en un plazo de dos días hábiles.
+https://www.example.com/static/users/6157?lang=uk&page=14
+<div class="card"><h2 class="title">Our support team will get back to you as soon as possible.</h2><a href="/items/257">Details</a></div>
+https://www.example.com/de/users/5953?lang=uk&page=13
+2026-12-08T10:30:11Z INFO [server] GET /api/v1/users/184 201 279ms
+https://www.example.com/de/orders/7426?lang=fr&page=19
+2026-12-02T10:02:11Z INFO [server] GET /api/v1/users/487 404 718ms
+{"status":"ok","message":"Our support team will get back to you as soon as possible.","data":null,"page":8,"total":516}
+Die Datei wurde hochgeladen und wird jetzt verarbeitet.
+2026-12-27T10:18:11Z ERROR [server] GET /api/v1/users/741 404 251ms
+<div class="card"><h2 class="title">Something went wrong while loading the data, try again later.</h2><a href="/items/281">Details</a></div>
+Страница, которую вы ищете, не найдена.
+<div class="card"><h2 class="title">Search results for products in your shopping cart.</h2><a href="/items/901">Details</a></div>
+2026-12-10T10:19:11Z ERROR [server] GET /api/v1/users/577 500 742ms
+세션이 만료되었습니다. 계속하려면 다시 로그인하세요.
+https://www.example.com/de/orders/257?lang=pt&page=17
+<div class="card"><h2 class="title">Something went wrong while loading the data, try again later.</h2><a href="/items/680">Details</a></div>
+Sie haben drei ungelesene Nachrichten von Ihrem Team.
+We could not find the page you are looking for.
+<div class="card"><h2 class="title">You have three unread messages from your team.</h2><a href="/items/767">Details</a></div>
+찾으시는 페이지를 찾을 수 없습니다.
+2026-12-27T10:36:11Z WARN [server] GET /api/v1/users/888 500 188ms
+Sua sessão expirou, faça login novamente para continuar.
+Our support team will get back to you as soon as possible.
+https://www.example.com/api/v1/images/8948?lang=pt&page=24
+Não foi possível encontrar a página que você procura.
+{"status":"error","message":"The user settings were saved successfully.","data":null,"page":38,"total":493}
+{"id":55895,"name":"georg","email":"georg24@example.com","active":false,"created_at":"2026-07-15T06:38:00Z"}
+{"id":62034,"name":"ben","email":"ben8@example.com","active":true,"created_at":"2026-07-22T00:55:00Z"}
+<div class="card"><h2 class="title">The meeting has been moved to Thursday afternoon.</h2><a href="/items/816">Details</a></div>
+<div class="card"><h2 class="title">Please enter a valid email address and password.</h2><a href="/items/605">Details</a></div>
+https://www.example.com/api/v1/images/777?lang=de&page=4
+找不到您要访问的页面。
+2026-12-02T10:59:11Z WARN [server] GET /api/v1/users/813 404 361ms
+2026-12-14T10:19:11Z DEBUG [server] GET /api/v1/users/684 200 369ms
+https://www.example.com/de/orders/5064?lang=uk&page=26
+Would you like to receive notifications about new comments?
+Twoja sesja wygasła, zaloguj się ponownie, aby kontynuować.
+Changes to this document are shared with everyone who has access. There are no items that match the selected filters.
+Vous avez trois messages non lus de votre équipe.
+{"id":41337,"name":"hana","email":"hana12@example.com","active":false,"created_at":"2026-06-22T02:53:00Z"}
+2026-12-27T10:37:11Z ERROR [server] GET /api/v1/users/807 200 343ms
+Die Datei wurde hochgeladen und wird jetzt verarbeitet. Ihre Sitzung ist abgelaufen, bitte melden Sie sich erneut an.
+Möchten Sie über neue Kommentare benachrichtigt werden? Ihre Sitzung ist abgelaufen, bitte melden Sie sich erneut an.
+2026-12-09T10:59:11Z WARN [server] GET /api/v1/users/396 500 174ms
+Le impostazioni sono state salvate correttamente.
+設定が正常に保存されました。
+{"status":"pending","message":"You have three unread messages from your team.","data":null,"page":34,"total":900}
+تعذر العثور على الصفحة التي تبحث عنها.
+{"status":"error","message":"Our support team will get back to you as soon as possible.","data":null,"page":17,"total":497}
+2026-12-15T10:14:11Z INFO [server] GET /api/v1/users/161 200 445ms
+The user settings were saved successfully.
+Das Treffen wurde auf Donnerstagnachmittag verschoben. Bitte geben Sie eine gültige E-Mail-Adresse und ein Passwort ein.
+<div class="card"><h2 class="title">You have three unread messages from your team.</h2><a href="/items/649">Details</a></div>
+{"status":"ok","message":"This feature is only available with a premium account.","data":null,"page":1,"total":616}
+{"status":"ok","message":"The file was uploaded and is now being processed.","data":null,"page":39,"total":43}
+Merci pour votre commande, elle sera expédiée sous deux jours ouvrés.
+{"id":97095,"name":"chris","email":"chris21@example.com","active":false,"created_at":"2026-03-08T10:38:00Z"}
+Beim Laden der Daten ist ein Fehler aufgetreten, versuchen Sie es später noch einmal.
+Die gesuchte Seite konnte nicht gefunden werden.
+https://www.example.com/en/products/1351?lang=pt&page=9
+2026-12-10T10:16:11Z WARN [server] GET /api/v1/users/758 500 264ms
+https://www.example.com/static/products/6905?lang=ru&page=28
+{"id":96343,"name":"fatima","email":"fatima9@example.com","active":false,"created_at":"2026-08-13T14:53:00Z"}
+De pagina die je zoekt kon niet worden gevonden.
+{"status":"error","message":"Something went wrong while loading the data, try again later.","data":null,"page":2,"total":227}
+<div class="card"><h2 class="title">The user settings were saved successfully.</h2><a href="/items/704">Details</a></div>
+{"status":"error","message":"Thank you for your order, it will be shipped within two business days.","data":null,"page":32,"total":96}
+2026-12-11T10:34:11Z ERROR [server] GET /api/v1/users/786 500 784ms
+Our support team will get back to you as soon as possible. Search results for products in your shopping cart.
+2026-12-13T10:42:11Z DEBUG [server] GET /api/v1/users/584 201 546ms
+https://www.example.com/api/v1/images/1249?lang=tr&page=20
+{"id":17920,"name":"fatima","email":"fatima40@example.com","active":false,"created_at":"2026-08-22T17:51:00Z"}
+{"id":91399,"name":"fatima","email":"fatima14@example.com","active":true,"created_at":"2026-07-18T22:57:00Z"}
+2026-12-07T10:45:11Z DEBUG [server] GET /api/v1/users/583 404 449ms
+<div class="card"><h2 class="title">We could not find the page you are looking for.</h2><a href="/items/39">Details</a></div>
+<div class="card"><h2 class="title">Our support team will get back to you as soon as possible.</h2><a href="/items/853">Details</a></div>
+Dziękujemy za zamówienie, wyślemy je w ciągu dwóch dni roboczych.
+2026-12-20T10:15:11Z DEBUG [server] GET /api/v1/users/505 201 348ms
+{"status":"error","message":"The user settings were saved successfully.","data":null,"page":3,"total":865}
+{"status":"error","message":"Would you like to receive notifications about new comments?","data":null,"page":3,"total":729}
+{"id":14130,"name":"ben","email":"ben0@example.com","active":false,"created_at":"2026-07-13T02:01:00Z"}
+<div class="card"><h2 class="title">The file was uploaded and is now being processed.</h2><a href="/items/587">Details</a></div>
+https://www.example.com/static/orders/64?lang=zh&page=13
+https://www.example.com/static/images/2912?lang=uk&page=18
+{"id":94626,"name":"dana","email":"dana15@example.com","active":true,"created_at":"2026-04-04T07:57:00Z"}
+Bitte geben Sie eine gültige E-Mail-Adresse und ein Passwort ein. Sie haben drei ungelesene Nachrichten von Ihrem Team.
+Votre session a expiré, veuillez vous reconnecter.
+{"id":71908,"name":"fatima","email":"fatima35@example.com","active":true,"created_at":"2026-07-10T20:23:00Z"}
+Ihre Sitzung ist abgelaufen, bitte melden Sie sich erneut an.
+{"id":6108,"name":"dana","email":"dana6@example.com","active":true,"created_at":"2026-05-02T11:33:00Z"}
+您的设置已成功保存。
+<div class="card"><h2 class="title">Our support team will get back to you as soon as possible.</h2><a href="/items/835">Details</a></div>
+{"status":"error","message":"The meeting has been moved to Thursday afternoon.","data":null,"page":39,"total":320}
+{"status":"pending","message":"The request took too long and was cancelled by the server.","data":null,"page":25,"total":701}
+<div class="card"><h2 class="title">The request took too long and was cancelled by the server.</h2><a href="/items/426">Details</a></div>
+{"status":"ok","message":"Would you like to receive notifications about new comments?","data":null,"page":5,"total":701}
+{"status":"pending","message":"This feature is only available with a premium account.","data":null,"page":6,"total":371}
+{"status":"ok","message":"Search results for products in your shopping cart.","data":null,"page":26,"total":52}
+{"id":97501,"name":"georg","email":"georg32@example.com","active":true,"created_at":"2026-05-12T23:08:00Z"}
+{"status":"error","message":"The meeting has been moved to Thursday afternoon.","data":null,"page":36,"total":683}
+<div class="card"><h2 class="title">Search results for products in your shopping cart.</h2><a href="/items/222">Details</a></div>
+加载数据时出现错误，请稍后再试。
+You have three unread messages from your team.
+Diese Funktion ist nur mit einem Premium-Konto verfügbar. Beim Laden der Daten ist ein Fehler aufgetreten, versuchen Sie es später noch einmal.
+Möchten Sie über neue Kommentare benachrichtigt werden? Bitte geben Sie eine gültige E-Mail-Adresse und ein Passwort ein.
+{"id":97213,"name":"chris","email":"chris45@example.com","active":false,"created_at":"2026-09-21T17:03:00Z"}
+{"status":"pending","message":"The user settings were saved successfully.","data":null,"page":17,"total":133}
+{"id":14409,"name":"anna","email":"anna41@example.com","active":false,"created_at":"2026-07-26T04:15:00Z"}
+{"status":"ok","message":"The meeting has been moved to Thursday afternoon.","data":null,"page":37,"total":24}
+Änderungen an diesem Dokument sind für alle mit Zugriff sichtbar.
+<div class="card"><h2 class="title">Search results for products in your shopping cart.</h2><a href="/items/515">Details</a></div>
+Vos paramètres ont été enregistrés avec succès.
+Diese Funktion ist nur mit einem Premium-Konto verfügbar. Die Einstellungen wurden erfolgreich gespeichert.
+{"status":"error","message":"Thank you for your order, it will be shipped within two business days.","data":null,"page":29,"total":13}
+{"status":"error","message":"Thank you for your order, it will be shipped within two business days.","data":null,"page":14,"total":882}
+2026-12-18T10:43:11Z WARN [server] GET /api/v1/users/823 200 494ms
+{"status":"ok","message":"Please enter a valid email address and password.","data":null,"page":12,"total":185}
+<div class="card"><h2 class="title">The meeting has been moved to Thursday afternoon.</h2><a href="/items/276">Details</a></div>
+Vielen Dank für Ihre Bestellung, sie wird in zwei Werktagen versendet. Die Datei wurde hochgeladen und wird jetzt verarbeitet.
+{"status":"error","message":"You have three unread messages from your team.","data":null,"page":14,"total":797}
+{"status":"pending","message":"We could not find the page you are looking for.","data":null,"page":40,"total":48}
+2026-12-09T10:29:11Z DEBUG [server] GET /api/v1/users/359 404 827ms
+{"status":"ok","message":"We could not find the page you are looking for.","data":null,"page":27,"total":740}
+{"id":24247,"name":"dana","email":"dana43@example.com","active":false,"created_at":"2026-07-15T05:58:00Z"}
+<div class="card"><h2 class="title">The user settings were saved successfully.</h2><a href="/items/386">Details</a></div>
+<div class="card"><h2 class="title">Your session has expired, please sign in again to continue.</h2><a href="/items/525">Details</a></div>
+{"id":76430,"name":"georg","email":"georg11@example.com","active":false,"created_at":"2026-04-08T04:08:00Z"}
+https://www.example.com/de/orders/1891?lang=ar&page=17
+<div class="card"><h2 class="title">Your session has expired, please sign in again to continue.</h2><a href="/items/922">Details</a></div>
+<div class="card"><h2 class="title">Please enter a valid email address and password.</h2><a href="/items/745">Details</a></div>
+https://www.example.com/api/v1/orders/3091?lang=es&page=13
+2026-12-10T10:37:11Z WARN [server] GET /api/v1/users/615 500 610ms
+Ihre Sitzung ist abgelaufen, bitte melden Sie sich erneut an. Beim Laden der Daten ist ein Fehler aufgetreten, versuchen Sie es später noch einmal.
+Möchten Sie über neue Kommentare benachrichtigt werden?
+https://www.example.com/en/images/5423?lang=uk&page=24
+{"status":"ok","message":"Thank you for your order, it will be shipped within two business days.","data":null,"page":1,"total":62}
+2026-12-15T10:58:11Z WARN [server] GET /api/v1/users/620 201 98ms
+Your session has expired, please sign in again to continue. Thank you for your order, it will be shipped within two business days.
+<div class="card"><h2 class="title">We could not find the page you are looking for.</h2><a href="/items/103">Details</a></div>
+{"id":3724,"name":"emil","email":"emil16@example.com","active":true,"created_at":"2026-02-16T13:51:00Z"}
+https://www.example.com/api/v1/products/8875?lang=it&page=3
+https://www.example.com/en/orders/5359?lang=pt&page=30
+{"status":"ok","message":"The request took too long and was cancelled by the server.","data":null,"page":1,"total":210}
+2026-12-04T10:28:11Z ERROR [server] GET /api/v1/users/564 500 787ms
+<div class="card"><h2 class="title">We could not find the page you are looking for.</h2><a href="/items/83">Details</a></div>
+<div class="card"><h2 class="title">There are no items that match the selected filters.</h2><a href="/items/66">Details</a></div>
+{"id":41631,"name":"emil","email":"emil37@example.com","active":true,"created_at":"2026-07-15T23:57:00Z"}
+<div class="card"><h2 class="title">There are no items that match the selected filters.</h2><a href="/items/75">Details</a></div>
+<div class="card"><h2 class="title">Thank you for your order, it will be shipped within two business days.</h2><a href="/items/44">Details</a></div>
+Ваш сеанс истёк, войдите снова, чтобы продолжить.
+{"status":"pending","message":"The request took too long and was cancelled by the server.","data":null,"page":22,"total":676}
+설정이 성공적으로 저장되었습니다.
+{"status":"ok","message":"The file was uploaded and is now being processed.","data":null,"page":20,"total":688}
+Nie można znaleźć strony, której szukasz.
+2026-12-22T10:49:11Z INFO [server] GET /api/v1/users/877 201 631ms
+Сторінку, яку ви шукаєте, не знайдено.
+{"id":32137,"name":"hana","email":"hana31@example.com","active":true,"created_at":"2026-01-05T19:26:00Z"}
+<div class="card"><h2 class="title">Please enter a valid email address and password.</h2><a href="/items/975">Details</a></div>
+2026-12-15T10:31:11Z WARN [server] GET /api/v1/users/421 200 516ms
+We could not find the page you are looking for. The user settings were saved successfully.
+2026-12-26T10:56:11Z INFO [server] GET /api/v1/users/483 404 749ms
+The file was uploaded and is now being processed.
+2026-12-18T10:35:11Z ERROR [server] GET /api/v1/users/475 404 667ms
+{"status":"ok","message":"The user settings were saved successfully.","data":null,"page":31,"total":381}
+Пожалуйста, введите действительный адрес электронной почты и пароль.
+Changes to this document are shared with everyone who has access. This feature is only available with a premium account.
+{"id":69031,"name":"dana","email":"dana17@example.com","active":false,"created_at":"2026-12-15T17:40:00Z"}
+Die Einstellungen wurden erfolgreich gespeichert.
+{"status":"pending","message":"The user settings were saved successfully.","data":null,"page":7,"total":206}
+No hemos podido encontrar la página que buscas.
+The request took too long and was cancelled by the server. Your session has expired, please sign in again to continue.
+セッションの有効期限が切れました。もう一度ログインしてください。
+2026-12-22T10:08:11Z DEBUG [server] GET /api/v1/users/466 201 26ms
+https://www.example.com/api/v1/images/6152?lang=ar&page=13
+{"id":18465,"name":"emil","email":"emil13@example.com","active":true,"created_at":"2026-11-08T03:28:00Z"}
+{"status":"pending","message":"We could not find the page you are looking for.","data":null,"page":9,"total":234}
+Your session has expired, please sign in again to continue.
+Ayarlarınız başarıyla kaydedildi.
+تم حفظ الإعدادات بنجاح.
+{"id":39457,"name":"anna","email":"anna10@example.com","active":true,"created_at":"2026-11-12T19:12:00Z"}
+ご注文ありがとうございます。二営業日以内に発送いたします。
+2026-12-04T10:09:11Z WARN [server] GET /api/v1/users/453 404 10ms
+{"id":5179,"name":"dana","email":"dana33@example.com","active":true,"created_at":"2026-01-22T08:16:00Z"}
+La page que vous recherchez est introuvable.
+{"status":"error","message":"The user settings were saved successfully.","data":null,"page":40,"total":39}
+<div class="card"><h2 class="title">Would you like to receive notifications about new comments?</h2><a href="/items/454">Details</a></div>
+https://www.example.com/api/v1/orders/8653?lang=fr&page=4
+{"id":62726,"name":"fatima","email":"fatima34@example.com","active":false,"created_at":"2026-04-16T10:21:00Z"}
+{"status":"pending","message":"The user settings were saved successfully.","data":null,"page":14,"total":215}
+<div class="card"><h2 class="title">Thank you for your order, it will be shipped within two business days.</h2><a href="/items/912">Details</a></div>
+{"id":92385,"name":"georg","email":"georg22@example.com","active":true,"created_at":"2026-04-18T12:40:00Z"}
+Oturumunuzun süresi doldu, devam etmek için tekrar giriş yapın.
+{"status":"ok","message":"You have three unread messages from your team.","data":null,"page":12,"total":861}
+{"id":38840,"name":"fatima","email":"fatima3@example.com","active":false,"created_at":"2026-02-27T02:05:00Z"}
+<div class="card"><h2 class="title">The user settings were saved successfully.</h2><a href="/items/657">Details</a></div>
+Non è stato possibile trovare la pagina che stai cercando.
+https://www.example.com/api/v1/orders/9852?lang=de&page=16
+<div class="card"><h2 class="title">Would you like to receive notifications about new comments?</h2><a href="/items/223">Details</a></div>
+https://www.example.com/en/users/8827?lang=pl&page=14
+2026-12-16T10:51:11Z WARN [server] GET /api/v1/users/378 201 670ms
+<div class="card"><h2 class="title">Would you like to receive notifications about new comments?</h2><a href="/items/416">Details</a></div>
+{"id":25307,"name":"dana","email":"dana46@example.com","active":true,"created_at":"2026-08-14T06:02:00Z"}
+Спасибо за ваш заказ, он будет отправлен в течение двух рабочих дней.
+Se ha producido un error al cargar los datos, inténtalo más tarde.
+{"id":18423,"name":"ben","email":"ben47@example.com","active":true,"created_at":"2026-11-22T12:43:00Z"}
+There are no items that match the selected filters.
+2026-12-22T10:43:11Z WARN [server] GET /api/v1/users/564 201 647ms
+The request took too long and was cancelled by the server. Something went wrong while loading the data, try again later.
+<div class="card"><h2 class="title">Your session has expired, please sign in again to continue.</h2><a href="/items/396">Details</a></div>
+The user settings were saved successfully. There are no items that match the selected filters.
+https://www.example.com/api/v1/images/3493?lang=pl&page=14
+Ваш сеанс закінчився, увійдіть знову, щоб продовжити.
+{"status":"pending","message":"There are no items that match the selected filters.","data":null,"page":34,"total":582}
+{"id":67463,"name":"ben","email":"ben27@example.com","active":false,"created_at":"2026-11-13T06:44:00Z"}
+<div class="card"><h2 class="title">Thank you for your order, it will be shipped within two business days.</h2><a href="/items/338">Details</a></div>
+2026-12-08T10:59:11Z WARN [server] GET /api/v1/users/851 500 392ms
+Bitte geben Sie eine gültige E-Mail-Adresse und ein Passwort ein. Die Einstellungen wurden erfolgreich gespeichert.
+2026-12-05T10:08:11Z DEBUG [server] GET /api/v1/users/467 404 655ms
+{"status":"pending","message":"Please enter a valid email address and password.","data":null,"page":6,"total":371}
+2026-12-19T10:48:11Z WARN [server] GET /api/v1/users/47 200 830ms
+<div class="card"><h2 class="title">You have three unread messages from your team.</h2><a href="/items/459">Details</a></div>
+感谢您的订购，商品将在两个工作日内发货。
+{"id":82284,"name":"chris","email":"chris48@example.com","active":false,"created_at":"2026-09-10T23:19:00Z"}
+Obrigado pelo seu pedido, ele será enviado em dois dias úteis.
+2026-12-27T10:01:11Z INFO [server] GET /api/v1/users/276 500 457ms
+2026-12-13T10:44:11Z INFO [server] GET /api/v1/users/510 500 262ms
+2026-12-13T10:03:11Z WARN [server] GET /api/v1/users/664 500 12ms
+This feature is only available with a premium account. Something went wrong while loading the data, try again later.
+https://www.example.com/static/products/7382?lang=pl&page=7
+2026-12-12T10:17:11Z WARN [server] GET /api/v1/users/195 201 515ms
+De instellingen zijn succesvol opgeslagen.
+2026-12-04T10:13:11Z WARN [server] GET /api/v1/users/543 201 872ms
+https://www.example.com/api/v1/orders/1781?lang=es&page=6
+{"status":"error","message":"Search results for products in your shopping cart.","data":null,"page":9,"total":75}
+2026-12-12T10:40:11Z DEBUG [server] GET /api/v1/users/824 201 220ms
+Changes to this document are shared with everyone who has access. Please enter a valid email address and password.
+https://www.example.com/static/images/3891?lang=it&page=19
+https://www.example.com/en/images/9864?lang=uk&page=19
+Something went wrong while loading the data, try again later.
+{"id":5607,"name":"dana","email":"dana30@example.com","active":true,"created_at":"2026-07-19T21:24:00Z"}
+{"id":77483,"name":"chris","email":"chris38@example.com","active":true,"created_at":"2026-03-27T02:48:00Z"}
+https://www.example.com/static/orders/8968?lang=zh&page=3
+2026-12-13T10:36:11Z WARN [server] GET /api/v1/users/798 404 345ms
+{"status":"error","message":"The user settings were saved successfully.","data":null,"page":40,"total":679}
+https://www.example.com/api/v1/products/9298?lang=it&page=1
+2026-12-16T10:56:11Z DEBUG [server] GET /api/v1/users/593 200 777ms
+This feature is only available with a premium account.
+https://www.example.com/static/products/3612?lang=pl&page=25
+{"id":49419,"name":"anna","email":"anna18@example.com","active":true,"created_at":"2026-09-20T01:33:00Z"}
+<div class="card"><h2 class="title">The user settings were saved successfully.</h2><a href="/items/236">Details</a></div>
+{"status":"pending","message":"Search results for products in your shopping cart.","data":null,"page":17,"total":287}
+{"status":"error","message":"We could not find the page you are looking for.","data":null,"page":20,"total":550}
+https://www.example.com/en/orders/5179?lang=it&page=13
+انتهت صلاحية الجلسة، يرجى تسجيل الدخول مرة أخرى.
+The user settings were saved successfully. The meeting has been moved to Thursday afternoon.
+{"id":84933,"name":"ben","email":"ben42@example.com","active":true,"created_at":"2026-03-10T01:48:00Z"}
+Налаштування успішно збережено.
+{"id":32885,"name":"ben","email":"ben28@example.com","active":false,"created_at":"2026-06-09T17:34:00Z"}
+https://www.example.com/api/v1/users/3181?lang=fr&page=8
+<div class="card"><h2 class="title">The file was uploaded and is now being processed.</h2><a href="/items/204">Details</a></div>
+La configuración se ha guardado correctamente.
+https://www.example.com/static/products/4989?lang=ja&page=5
+Punda dignidade di tudo nguê di mundu e dirêtu d'inem igual e andeji cu a na pô bêndê fa sá stê di liberdade, di justiça e di paz ni mundu;
+Suma qui qui ricunhicidu dignidadi di tudu membru di familias I se diritus djusta na tudu sintidu, I ca pudi passadu pa utru djintis, I ta fassi liberdadi fundamental di djustiça cu paz na mundu intidu.
+Mutu uoso uoso a mu vuala ni ufolo ni kutena kumoxi mu kijingu ni mu ubinganu. Mu kilembu kia kubanga ni mu ubanzelu, Atena uê kubanga ioso kua akua mu muxima ua tululuka mba upange.
+- atu bele moris ho liberdade, ho justisa, ho damen iha mundu, ema sei hatene hodi halo tuir katak hotu hanesan, iha direitu hanesan.
+Unu womanu loku sumbila omuenyo wapata omanu vosi kilu lieve, olio esilã liovihandeleko li nena eyovo, esunga kuenda ombembua voluali
+Novzeu ai cov ai cenyanzeu kylix xie ai zunyan nie qianlif pindenv buyi cenrenf xi, zenfyif nie hopin ai jicuv,
+Centrenf gufyaol zunxyant ndams chuantlif pingtdengl ndams bufyit centywent yainr renr, xif zixcul xifzef zifyaot, ndams hetpingt,
+Yinwei dui renlui soyou cenyuan li guyou zunlian jie qi pinden li ho bwyi li quanli li cenren, laisi sigai ziyou, zenli yu hopin li jicu,
+Jianyu dui renlui soyou cenyuan li guyou zunlian jie qi pinden li ho bwyi li quanli li cenren, laisi sigai ziyou, zenli yu hopin li jicu,
+Avzangf Cymfddov juanvtif cenvyuanv syvnax alf zunxyanv ningx pingvdengf ningx myv gaifbianx juanvlix lev cenvrenx sax, sixjiex zyxyyv, zengxyix ningx hovpingv jixcuf,
+Nia ca wur zzenyuanr bbumlix yif wur zunyanr gix zzifsof gix zir bianf wur jjuanlif wur zzenrenf, sifgaif zifyiyr, zenfyif gix horpinr wur jicux,
+Yinsweir tueif qe chix ti tshenryanr nu nes ti tsunxyanr kufyou thungs chianrlif phinrten thungs puryir ti saix, tshus vleis ti tauxtsenv ti tsifyour, tsenfyif thungs horphinr ti qaf,
+鉴于对人类家庭所有成员的固有尊严及其平等的和不移的权利的承认，乃是世界自由、正义与和平的基础，
+Novdiex nier cov nier cenryanrdiex hufniv xief niexxir zunxyanr niex qianrlir pinrdenv buryir cenrrenf, Sifgaif zifyour, zenfyif niex horpinr nier jixcuv,
+인류의 전체 성원의 고윤 존엄과 평등과 변하지 않는 권리를 승인함이 세계의 자유, 정의하고 화평의 기초이다,
+Maaŋgamil maafucꞌakꞌwa kamaanzaakꞌw haaga alashook bꞌaga kowoma nndowa etigadꞌabaga maafucꞌakꞌwa, maacꞌagaasa kadaaŋgaŋa na-ebanneya nala tso. Makokꞌw magaç labaala káhaaga aladubꞌaga maŋaarekꞌw mashaŋa babokꞌoma kashook bꞌaga bafalagasha tso. Dubꞌaga kamaŋgishats gasaanza alamá kamahulash magamila etapaŋaga haaga bacꞌaga tso.
+Ashi bushoo bi halloona oogittinoon yechii shiijjeto bi tunetoch, daakkoona ashittinoochee baraani tatittine wuroon tatoona boonoshich icheto tunoon arii shuunooch heechiyoo, ame megoona aalloon beemoch, iber- ciinona woyee dabaani nalloon danoonaa aagetee diggittinooch indo Bi tunetochiye.
+Manchi beetti kalaqamunni wolaphinoho. Ayirrinyunninna qoossotennino taaloho. Huwatanno tiiano kalaqamunni ba’raarinoha ikkasinni mittu wolu ledo rodiimmate ayyaaninni hee’ra noosi.
+Na kutalaka ti kuzaba buzitu ya nzutu ya muntu samu na bantu nyonso mpe baluve ya bawu yina kele kaka mutindu mosi, ni yawu ke pesaka kimpwanza, ludedama mpe kizunu na yinza ya muvimba.
+Adaletin ve özgürlüğun ve barışın temeli, tüm İnsanlık ailesinin üyelerinde ve eşit haklarıyla bulunan onurun tanınmasiken,
+Ņemot vērā to, ka visiem cilvēku sabiedrības locekļiem piemītošās pašcieņas un viņu vienlīdzīgo un neatņemamo tiesību atzīšana ir brīvības, taisnīguma un miera pamats pasaulē;
+Considerando que la libertad, la justicia y la paz en el mundo tienen por base el reconocimiento de la dignidad intrínseca y de los derechos iguales e inalienables de todos los miembros de la familia humana ;
+Za day kaŋ adamayzey kulu burcintara nda i alhakey sasabandiyaŋ tabbatandiyaŋo manti kala hari no kaŋ si barmay nga mo ga ti, i boŋ-duura, i cimo nda i lakkal-kana duura dabaa nduɲɲaa ra ;
+Cunsiderando que l reconhecimiento de la stima de todas las partes de la família houmana i de ls sous dreitos eiguales i einalienables son ls liçaces de la lhibardade, de la justícia i de la paç ne l mundo;
+Keyioloi isiatin ang’ enkaji e maa tooloshon aajo inetipat amuu kesuj inkibarakinot naa ninye enkiterunoto oosipat pookin, weseriani tenkop,
+Samua orang dilahirkan merdeka dan pu martabat dan hak-hak yang sama. Dorang dikaruniai akal dan hati nurani dan lebih baik bergaul satu sama lain dalam semangat persaudaraan.
+Manimbang kalo pengakuan atas martabat alamiah deng hak-hak yang sama deng mutlak dar samua anggota famili manusia adalah dasar kemerdekaan, keadilan deng badame di dunia,
+Manimbang basonyo pangakuan ka matabaik alamiah jo hak-hak nan samo jo mutlak dari sado anggota keluarga manusia adolah dasar kamerdekaan, kaadilan jo perdamaian di dunia,
+Manimbang bahwa pangakuan tantang martabat alamiah wan hak-hak nang sama wan mutlak mulai sabarataan angguta kaluarga manusia adalah dasar kamardekaan,kaadilan,wan pardamaaian di dunia.
+Mangarajumi ala panjangkonon uruk ni tohonan na tandos dohot tohap-tohap na sarupa jala ndada dapot dibutbut sian luhut ruas sisolhot jolma marupahon dasor sian haluaon, hatigoran dohot pardamean di portibi,
+Konsideran ki rekonesans dignite fondamantal avek drwa egal ek inalienab pou tou manb ki fer parti fami imin, se fondasion liberte, lazistis ek lape dan lemond,
+Ganin cewa aminincewa da muhimmancin mutuncin da ya rataya ga dukkan mambobin iyali na bil Adama da kuma ƴancinsu da yake daidai kuma ya halatta garesu ya zama shine ginshikin ƴanci, da shari’a da kuma zaman lafiya a cikin duniya,
+Considerant que el reconeixement de la dignitat inherent i dels drets iguals i inalienables de tots els membres de la família humana és el fonament de la llibertat, la justícia i la pau en el món;
+Siin az wi nuo se di biesik diisensi an praid (digniti) we kom fram di iikwal raits dem we evri smadi ina wan fambili av, we nobadi kyaahn tek we fram dem, a di foundieshan fi we dem frii fi du, fi wa fier (jostis) an fi av piis ina di worl,
+Lè ou konsidiwé i enpòtan pou pwotéjé dwa lézòm pa lawva di dwa kon sa lézòm pa kay ni pou, kon dennyé òpsyon, wévòlté kont tiwani èk lopwèsyon,
+Bani’aadynky dhammaantiyo way dhalydaayana yo o hur eh o usku jing ky eh sharafty i huquuqdy. Wayba ly siiyey aqly i kas, wayny waajib ky aha ini kiiby kan kely ingly dhagymy si walaalnimy eh.
+Bin aadanke kullidishoon waxa dhaltaan usoo xuriyee inka simanyee dhinace sharafte iyo xuquuqte Wal ilaaheey susiiyi walkas iyo dareen,waane in ladeyee qofe inaas suladhaqmee qofe kale si walaaltinimo kajiree.
+Buot olmmošgoddái gullevaččaid lunddolaš olmmošárvvu ja sin ovttalágán ja massemeahttun vuoigatvuođaid dovddasteapmi ráhkada vuođu friddjavuhtii, vuoiggalašvuhtii ja ráffái máilmmis,
+peerusthánnáávuotâ olmoošvuoigâdvuođâin já tai ucášem láá jođettâm julmevuođáid, moh láá hirmástuttâm olmooškode uámitobdo, já aalmugij alemus mittomeerrin lii julgáštum taggaar maailm huksim, kost ulmuin lii säni- já oskoldâhrijjâvuotâ iäge sij taarbâš eelliđ paaloost já vänivuođâst,
+Ooumažkååʹdd puki vuäzzlai šõddâmäiggsa äärv da sij õõutlaaǥǥan da luõvteʹmes vuõiggâdvuõđeez tobdstummuš rääjj vuâđ jiijjâs väʹlddvuõʹtte, vuõiggmeâldlažvuõʹtte da raauhu maaiʹlmest,
+Isma binadamu huzalowaye ni xori tarafa sharafu na Xuquuqu ni sawa kila muntru na mujiitru wabeele cilmu Na wacyi, na nikuwonoowa muntru ku dhaqmata na Na miingine kana wantru wazaleeno.
+Wanadamu wote wamezaliwa huru na sawa katika utu na haki. Wao ni wamejaliwa akili na dhamiri na wanapaswa kutendana undugu.
+Bani aadamka Dhamaantes meeboo sadhaladaa uso xur agye kana siminye dhina xaquuqda Meeboo illaahi siisiya garashe iyo Faham waana lanka lan agaraa Lanka kale ladhaqama si walaalnimo ag
+Binadam kuligiis wahaa dhaladiyaaw usu oo xur ay , waxa kala simanyahaa dide kala. Ebehaay ayaa siiye (ilahay) elme iyo wahbarasha wana in ay iskala noolaadiin si walaalnima ay
+bani aadan kulisii gaam dhaliniyuu usoo horek hana simni hagay ete sharafeyl iyo xuquuq gaam (allah)disey aqoon iyo wacyi waana in midime degaa midihaana ildhaqme si walaal nama ak.
+Ihmiskunnan kaikkien jäsenten synnynnäisen arvon ja heidän yhtäläisten ja luovuttamattomien oikeuksiensa tunnustaminen luo perustan vapaudelle, oikeudenmukaisuudelle ja rauhalle maailmassa,
+Tortu lé-z-am vno o mond libr èko égal è diñitè èko drau. É so kapabl d’rajo èko d’konsyans è é dwo auwrè lé-z-inn dwa lé-z-aut èvod lè vizat d’sé soutni.
+I te whānautanga mai o te tangata, kāhore ōna here, e ōrite ana tōna mana me ōna tika ki te katoa. Ka whakatōkia ki roto i te tangata he wairua, he hinengaro hoki, ā, me mahi tahi ia ki ngā tāngata o te ao i runga i te āhua o te tuakana me te teina.
+Imi asteɛṛef s lḥerma i ttalasen akk yiɛeggalen n twacult talsawt d yizerfan-nsen yegdan, d nutni i d llsas n tlelli, taɣdemt akked tifrat deg umaḍal,
+Seehada le karaamat kee garway inki gide takke edde yaaqitoonu duude waana yaaxigeenim baadal curriyataay, qadlii kee wagari rakiiboh tanim kinnim cedak,
+Дызусҭзаалак, ауаатәыҩсатә ҭаацәара иалахәу иҳаҭыри, иара иузиҟәымҭхо имоу изинқәеи, ахақәиҭреи, аиашареи, адунеижәларбжьаратәи аҭынчреи шьаҭас ишрымоу хшыҩзышьҭра азуа,
+Ta bileung‐bileung ranub lam puan han tok deulapan di dalam raga ta timang‐timang Peunyataan Umum nyan na tujoh bilangan paleng utama;
+Aints angkan pengker pujustatkama tujintak: Wisha iturkatjak. Apu ainau wina yaintsuk pachichamtaisha, wina pase awajtinamtaikia wiki maaniktinuitjai, tawai. Tu tinau asamtai apu ainau: Atsa, maanitsuk pujustaram, antsu angkan pujustaram tusar yaingkiartinuitai. Nekas tu awai tusar nekaji.
+Juu nunkanam aintsti ankant nuya mai metekrak warasar penker pujustin awai nuka iniuiti mash aisttiniununa yasha atantin jeatsuái.
+Be abɔ nɛ a le odehe si himi nɛ Mawu bɔ adesahi tsuo nɛ a hi si ngɛ je mi, nɛ e ha nɔ tsuaa nɔ he blɔhi sɔsɔɛ, nɛ nɔ ko be he blɔ nɛ e kpɔɔ ngɛ a dɛ ɔ, e ji he jɔmi kɛ dami same yemi kɛ tue mi jɔmi a sipoku ngɛ je mi.
+Дунэепстэу Къэрал Зэгохьэныгъэм (ДКъЗ) и Зэфэсым егъэӏу;
+AANGESIEN erkenning vir die inherente waardigheid en die gelyke en onvervreembare reg van alle lede van die menslike ras die basis vir vryheid, geregtigheid en vrede in die wereld is;
+Juu ainawai ima dekas jikattsa chichamjukmauk: Agkan pujut, tikichish waitkascham pujut, agkan takaku tikichish atankishmin pujut; agkan uyumakas pujusa takat, tikichi jinti niimjutsuk. Yaunchkek aents ashi nugkanum juna dekawag shiig ayamjumak pujus takajakchajui. Juna shiig dekainachu tuke ukmauwa nunin asamtai. Ashi aents anentaimainak, aentsuk tuke waitkatais aawa anentaimaidau. Nuninak makimakichik aents ditak chichamjumka ayamjumamainnak dekainachu.
+ܡܢ ܣܒܒ ܡܘܕܝܬܐ ܒܐܝܩܪܐ ܫܪܫܢܝܐ ܠܟܠܗ ܗܕܡܐ ܕܟܠܦܬ ܕܒܪܢܫܘܬܐ ܘܒܙܕܩܐ ܠܐ ܡܬܝܗܒ݂ܢܐ ܐܝܢܐ ܐܣܟܝܡܐ ܕܚܐܪܘܬܐ ܘܟܝܢܘܬܐ ܘܫܠܡܐ ܓܘ ܬܝܒ݂ܠ.
+Sɔsó egbexɔxɔ do amɛnyinyi to alɔkpa ɖekpo kpwimɛ kodo enusɔsɔ ci wò yi dogù wawa do eseji ko fàfà le ègbɛ̀mɛ̀,
+Esiane sɛ nidi ne biakoyɛ ne hokwan a adesamma abusua no wɔ no ne ahofadi, atɛntrenee ne asomdwoe a ewɔ wiase no nhyɛase,
+Ɛsiane sɛ adasamma ahunu sɛ, yɛsusu onipa, bu no, di no ni a, ɛbɛma ahofadie, atɛntenenee ne asomdwoeɛ ase atim wɔ wiase yi mu nti,
+Ɔnam dɛ adasa hɔn enyimnyam yɛ pɛr na ndzinoa a obi nngye mmfi hɔn nsamu a wɔwɔ no ngyetomu nye wiadze yi mu fahodzi, pɛrpɛrdzi, ntsɛntsenenee na asomdwee ne fapem;
+Mbasi njohja e dinjitetit të lindur të të drejtave të barabarta dhe të patjetërsueshme të të gjithë anëtarëve të familjes njerëzore është themeli i lirisë, drejtësisë dhe paqes në botë;
+Ончо улус ак‐јарыкка јайым ла теҥ‐тай тап‐эриктӱ туулат. Олор санааукаалу ла чек кӱӱн‐тапту болуп бӱткен ле бой‐бойын карындаш кирези кӧрӧр лӧ јӱрер учурлу.
+Tzovan jato jumahaito hinaayamanonmun vacunoxcanquihnucanpu. Tzovan jato zinaayamanonmun vacunoxcanquihnucanpu. Jonitzan derechocavizyahtoxrivimun vacunoxcanquihqui. Quiyoovinin shinanquin hiromaquin jaucuzahavorahquiqui shinantimunhcanquihqui. Vacurazixquicavizhi quiyoovinixjatimunhcanquihnucanpu.
+Yapa' yeñoteñ ñerra'm yemneñ o'ch yeyc̈hena e'ñe cohuen añe patsro, ama yemneñe o'ch eñalleta ñeñtcha' yepatare'tene' ñeñt ̃ yoct̃en ya; ñam̃ia ñeñt ̃cha' ya'm̃cha'noc̈htana'tenaya ama yemneñe o'ch orrta.
+የሰው፡ልጅ፡ሁሉ፡ሲወለድ፡ነጻና፡በክብርና፡በመብትም፡እኩልነት፡ያለው፡ነው።፡የተፈጥሮ፡ማስተዋልና፡ሕሊና፡ስላለው፡አንዱ፡ሌላውን፡በወንድማማችነት፡መንፈስ፡መመልከት፡ይገባዋል።
+Shamaanen nishinglin tu koyuay a chunyam a pingtengay putyiay kngli nu maenin a shingin nu luma nu tamlaw, kichu nu chuyu, chengyi a hoping nu kalaenu nu kakarayan,
+Aya'da aratbut ko̱nigti huadakda o̱'nepo huadakda ka'dik o̱'ne. Kena'po oro' huadakda ka'dik o̱'e̱y huairia kanigke'. Kena'po aya'da oro'taj dakhuapa bayokdik ka'ne'. Kenpa'ti oro'taj nama'da e'magka' kahue'dik ka ne. Daka'da e'nigpee̱tada dakhuea' eka'nayo kuda̱'dik o̱'ne. Oro' huairi o'nopoe̱y.
+لمّا كان الاعتراف بالكرامة المتأصلة في جميع أعضاء الأسرة البشرية وبحقوقهم المتساوية الثابتة هو أساس الحرية والعدل والسلام في العالم.
+Paa niishiyani: puetunu pajaniyajanaa cartesano quiniu paniyani maninia pa quinuria. Paa maninia jiitiasano quiniu paniyani. Paa juhuajaniya quiniu paniyani. Maja pa miaquetoonu paniniu. Pocua naa quiri paa jaara rerequeteyaquiri tamasaca, paa jaara mariyata maninia miitioya puetunujuanaa.
+("Preámbulo" pi ta wigka)
+Visto que la llibertá, la xusticia y la paz en mundu sofítense na reconocencia de la dignidá intrínseca y de los drechos iguales y inayenables de tolos miembros que formen la familia humana;
+Tomamo waomo ekame wee anamay inani tomemo kewengi beye tomamo neemompa noynga impa aye anobay impa wadani inanite wakeki beye angampa.
+En pezâ que couvenï de là dïneto lïjadà bei ta la proussouna de là famïlhà ome é de lhu dret parer moé dezeutruver solà là lïbiarto, là jutïssà moé là poé pà là tarà,
+Uyoque jnese uje yugucoji jne je yitomarango iji jnumi. Ta yajñucórasu guio iji numi.
+UNANCHASA, aka pachana jaqejh munañanïsina, cheqpacha amuyasisa, cheqa thakir sarjhatasa, jilan sullkanjama arnaqasa, jan nuwasisa utjañaru wayt'asiñ yati;
+Бәшәр аиләсинин бүтүн үзвләринә хас олан ләјагәт һиссинин вә онларын бәрабәр вә ајрылмаз һүгугларынын танынмасынын азадлыг, әдаләт вә үмуми сүлһүн әсасы олдуғуну нәзәрә алараг,
+Bəşər ailəsinin bütün üzvlərinə xas olan ləyaqət hissinin və onların bərabər və ayrılmaz hüquqlarının tanınmasının azadlıq, ədalət və ümumi sülhün əsası olduğunu nəzərə alaraq,
+K’a d’a kan ko dine hɔrɔnɲa ni tilennenɲa ni lafiya sintin ye hadamaden bɛɛ danbe dɔnni n’u josiraw danmakɛɲneni ye,
+Manimbang riantukan pangangken ring subhakarma lan hak-hak sane pateh tur pastika saking paguyuban kulawarga manusa sami inggih punika dasar kemerdekaan, keadilan lan perdamaian ring jagat.
+Lo’ te ka kúmshe nga wûme, yúe a njit ne gú púen te ngúet púen nyütu pua pa mféé kêr’ap ngúenengúe sebe, pe na yire mbe map(ureyúe’ne) kú ghét ngam pua sappé ne fúeshe te njú na, lo’ te ka fét kwen pua tâne pa mféé kêt mún nyütu kpa’ nkiére gû ngétne nga pâre yúe a mfiébe
+Nde mɛ̀ ba doke mà tɔmbu kpuron bɛɛrɛ ka ben asaria nɛrabu sɔɔra tii mɔru ka gem wɛɛbu ka sere si na ta tasa anduniaɔ,
+Kɛ ɔ fin kɛ sran kwlakwa i sran bulɛ ɔ fin blɔlɔ'n ti, kɛ i sran-mmla ɔ nin sran kwlakwla liɛ'n sɛ'n ti, kɛ isɔ nin ye ɔ nin fɔundi, nanwlɛ atin, aklunjɔɛ ba mɛn nun'n ti
+Huli ta an pagkamidbid kan dignidad intrinseca asin an parantay asin inalienableng mga derechos kan gabos na miembros kan familia humana iyo an fundacion nin katalinkasan , justicia asin katoninongan sa bilog na kinaban,
+Прымаючы пад увагу, што прызнанне годнасці, якая ўласціва ўсім членам чалавечай сямʼі, і роўных і неадʼемных правоў іх зʼяўляецца асновай свабоды, справядлівасці і ўсеагульнага міру; і
+Apo kwaba ukwishiba ubucindami bwa muntu nomulinganya pamo ne nsambu shishifwile kufumyapo ku muntunse nge shinte lya buntungwa, umulinganya pamo nomutende pano isonde,
+যেহেতু মানব পরিবারের সকল সদস্যের সমান ও অবিচ্ছেদ্য অধিকারসমূহ এবং সহজাত মর্যাদার স্বীকৃতি‌ই হচ্ছে বিশ্বে শান্তি, স্বাধীনতা এবং ন্যায়বিচারের ভিত্তি;
+Denet nagwon adi kugga ko tojojo na ’dekesi ti ŋutu liŋ nagwon bain titiki ŋutu. Kona kwe ŋutu ti mede/’baŋ logwon gwo’diet na tolien, to’diri ko taliŋ i kak ’bukuluŋ.
+सबहिं के ओकर उचित सम्मान आओर मानव परिवार के सभे आदिमी के बराबरी के हक ही विश्व समुदाय के अजादी, न्याय आओर शांति के बुनियाद हवे।
+Vbene a na mie wee ayere ero wee etin ne o kheke emwan hia fere oro re eyato oghe arhiegbe, emwanta kevbe ofunmwengbe vbe agbon.
+From se Jenerol Asembli i luksave respek mo ikwol raet blong man mo woman olsem stamba blong fridom, jastis mo pis long wol,
+ꪹꪜꪸꪙ ꪭꪴ ꪵꪊꪉ ꪫꪱ:
+Haik zos duef ndax deb nenb houd juab tinx id cuat lenx cuat dol druax jangs muax nit zunb yinx tab nil buab zhit zangd zhit dongf nit ndas dos nit chenx renf, yaos ndax deb dax zis, hof ged tab hox pinx nit ghangb das deut;
+Ɨ́hyaamtɨ́ pañétú caatúváné páné iñújɨ́ɨ́ne múnáadítyúu tsaate tsatsíhvú idyóbéévéne muhdú mɨ́amúnaa meijcyáiyóné pityácójcatsíñe.
+རྒྱལ་ཁབ་ཁག་གི་དབར་མཛའ་མཐུན་གྱི་འབྲེལ་བ་ཡར་རྒྱས་གོང་འཕེལ་གཏོང་རྒྱུར་འབད་བརྩོན་ཆེ་བསྐྱེད་དགོས་པ་དེ་ནི་ཧ་ཅང་གལ་གནད་ཆེ་བ་ཞིག་ཡིན།
+БУДУЋИ да су признавање уроћеног достојанства и једнаких и неотућивих права свих чланова људске обитељи темељ слободе, правде и мира у свијету,
+BUDUĆI da su priznavanje urođenog dostojanstva i jednakih i neotuđivih prava svih članova ljudske obitelji temelj slobode, pravde i mira u svijetu,
+–O vezañ ma’z eo war anaout an dellezegezh enstag ouzh holl izili an denelezh hag o gwirioù par ha diwerzhus eo diazezet ar frankiz, ar reizhded hag ar peoc’h,
+Eyóñ bia noñ na fili, sosoo ai mvoe bia so bia olugu biave ekokom mod.
+An-fahitaŋa amba, fikuɓaliaŋa amba ɓinadamu djabi nitirahinyi ndreka usheu ndreka haki meraŋa nandzari ro musingi nin-nafasi, nin-haki ndreka usalama duniani ;
+Pura ritimbang nasengnge dipattongengngi ri asengnge allebbireng napanjajie puang seuwae na hak-hak pada nappunnai manengnge salasureng padatta rupa tau ianaro simulangenna riasengnge merdeka e . Ade'e na atennangengnge tuo ri linoe.
+Като взе предвид, че признаването на достойнството, присъщо на всички членове на човешкия род, на техните равни и неотменими права представлява основа на свободата, справедливостта и мира в света,
+Tatere só wáa walando wu'du tí ŋó 'dii nó ta gïrï bi ká nve ma garofi, tí ká faväng. A ŋii sere só, ndi nako, murutü kpí wiri ká ŋa ndí, gbí fandí, áyí nó a yi tagü faväŋ táa yele só, ta murutǘ nünüki ta.
+Subúsewati ubauwagu, dan lan ligirún gürigia lun ladúgüni le ligundan, ibihalai le yubai lun lidan deregüdaguaü, ligia lan lagüchabai gudúmei hadan sun idúheñu.
+Konojel ri winaqi' kan kalaxib'en pe ri kolotajïk, ri junan kiq'ij, ri junan kejqalen, junan kich'ojib'al pa kik'aslen, xa achi'el k'a ri kik'ojlen, ri kinojib'al kichajin xa tik'amun k'a chi nimaläj konojel xtikajo' ki'.
+Räj mun'tyi' naeja’ vaj cäts vajo'meja'dye, tupuj dyi'jyeja junchuc ra' chijoj coja' jemoñe' jäm jitica'cui tsun judyeya' yoctyi'tum in.
+Considerant que el reconeixement de la dignitat inherent i dels drets iguals i inalienables de tots els membres de la família humana és el fonament de la llibertat, la justícia i la pau en el món,
+Urama kerakeñu chachi dejutu naaju naa-i kera' taatu inuu juñu bain tsaatalaa dekera, tsenm'in ti deechu juutala bain naaju chachilla bain tsaren deechu deta, ne mainnaa deechu chipake ne ñuya tsaa deechu tajtaa ti' mujchi, entsa tu kuraa nuka bain, muba bulla jiJtyu ti kendenñuba kenu, naa kavitu juu bain mika ura' deechu kavitu, tsenminnaa tiba bulla jutyu mika sunden chunu judeeshu juntsa entsatalaa llatinañuu juve tya' mitya.
+CAMAXUNBI CA 'UNANIA: Camabi uni ca bëtsibë sënën 'icë quixun camaxunbi 'unancë 'aish ca camabi uni, uni itsin racueocema 'janan cëmei ami mananquin 'atimocëna 'aish chúamarua bucuti 'icën.
+Ainbu inun juni yudakuinki, yuinakamadan. Jabiaskadi xinain, pepanametidubuki, detenamemadan. Jaska xinanma, sinatakin, yuda betsa chakabu va, nuitapamisbuki. Ikunkin, yuikin, xinain, xinan pepamisbuki, dateamadan.
+Ya'ipi piyapi'sa' noya ya'huëina'. Ama incari tëranta' topinan quëran ana'inchinasohuë'. Ina quëran ya'ipi parti noya nini'tëhua' ya'huërëhua huachi.
+Iy tpotsini ichigoroni kis tamam zadkini, vatam tpotsiniva. Vatam ichigoroni magini tarova; ashiriya chinakaniya. Ashirocha, zovalliatsich tamaparia-ashiros sanpata chinagtsa atiniya.
+𑄡𑄨𑄠𑄚𑄧𑄖𑄳𑄠𑄬 𑄎𑄘𑄧𑄢𑄴 𑄟𑄧𑄖𑄴𑄙𑄳𑄠𑄧 𑄊𑄚𑄖𑄳𑄠𑄬 𑄏𑄇𑄴𑄉𑄧𑄢𑄨 𑄘𑄮𑄣𑄬𑄘𑄣𑄬𑄭 𑄥𑄧𑄟𑄢𑄬 𑄗𑄚𑄢𑄴 𑄎𑄪𑄉𑄮𑄣𑄴 𑄈𑄟𑄇𑄭𑄭 𑄉𑄧𑄢𑄚;
+Aenvih roxnyinh vunz lajmbwn bonilaiz couh miz naj caeuq mboujbienq dih genzll, dwg seiqgyaiq cwyouz,cingqnyi caeuq hozbingz dih gihcui,
+Ang tanang katawhan gipakatawo nga may kagawasan ug managsama sa kabililhon. Sila gigasahan sa salabutan ug tanlag og mag-ilhanay isip managsoon sa usa'g-usa diha sa diwa sa ospiritu.
+že uznání přirozené důstojnosti a rovných a nezcizitelných práv členů lidské rodiny je základem svobody, spravedlnosti a míru ve světě,
+Asi como i recognision pot i inherente (natural)na dignidad yan pot i pareho yan inahenable (tisina maamot) na derechon todo i membron i humano na familia guiya i fundacion i liberta, justicia yan pas gi todo i tano.
+La juu dsa lu siä –Dsa kö ñi ba dsa, nía kö ni' ba na lu' dsa e dsa tï é li jnia' roö'.
+Pokiten kich mei sinei pwe popunapen pung me kinamwe non fonufan a popuseni ukukun ach miriti nonnofengenin an aramas meinisin rait,
+Ꭼꮒᏻꮙ ꮧꮣꮒꮈꮸ ꮎꮝꭹ ꭰꮰꮿꮝꮧꮝꭹ ꭰꮲꮙꮩꮧ ꭰꮄ ꮎꮝꭹꮓ ꭲꭶꮨ ꭰꮄ ꭴꮩꭿᏻꭿꮿ ꭴꮒꮂ ꭲᏻꮎꮫꮧ ꮎꮝꭹꮓ ꮒꭶꮣ ꭰꮒꮃ ꮎꮝꭹ ꭰꮒᏼꮻ ꮟꮣꮑꮈ ꭰꮎꮑꮈ ꮎꮎꭲ ꮧꭶꭻꮝꮣꭲ ꮩꭿ ꭰꮥꮧꭲ, ꮪᏻꭺꮫ ꭴꮝꮣᏺꭿꮝꮧ ꭰꮄ ꮕꮹꮩꭿꮿꮫ ꮎꮏ ꮎꮝꭹ ꭱꮆꭿ,
+ᎬᏂᏳᏉ ᏗᏓᏂᎸᏨ ᎾᏍᎩ ᎠᏠᏯᏍᏗᏍᎩ ᎠᏢᏉᏙᏗ ᎠᎴ ᎾᏍᎩᏃ ᎢᎦᏘ ᎠᎴ ᎤᏙᎯᏳᎯᏯ ᎤᏂᎲ ᎢᏳᎾᏛᏗ ᎾᏍᎩᏃ ᏂᎦᏓ ᎠᏂᎳ ᎾᏍᎩ ᎠᏂᏴᏫ ᏏᏓᏁᎸ ᎠᎾᏁᎸ ᎾᎾᎢ ᏗᎦᎫᏍᏓᎢ ᏙᎯ ᎠᏕᏗᎢ, ᏚᏳᎪᏛ ᎤᏍᏓᏲᎯᏍᏗ ᎠᎴ ᏅᏩᏙᎯᏯᏛ ᎾᎿ ᎾᏍᎩ ᎡᎶᎯ,
+халӑхсен уйрӑм пурӑнма ирӗк пуррине шута илсен те, пур патшалӑх та этем прависене пӑхӑнманнине курса тата Этем прависен Пӗтӗм тӗнчери Хартийӗ хальӗхе пурте усӑ курмалла пулса тӑманнине шута илсе,
+Hattakat yaakni' áyya'shakat mó̱makat ittíllawwi bíyyi'ka. Naalhpisa'at hattak mó̱makat immi'. A̱lhínchikma̱ hattak mó̱makat ishtayoppa'ni.
+Ha kulemesa uningikiso wa yeswe ize inatela hali mbunga yeswe ya cisemuka nyi ize inatela eswe cimwikha nyi kusa ize inatela ha kutama, ya kusamba nyi kutama kanawa mu cifuci.
+Hakukonsiderala ngwo kunyinguika ya vumbi ya kusa ha usoko eswe nyi kusakula jhó jhimuwikha
+Парчын кижини тенъ тоолабазабыс, пош, шын, абыр чадыйыбыс пар полбас теп, кӧрӱп;
+Herwekî nasîna weqara pêgirê hemû endamên malbata mirovî û mafên wan ên wekhev û (jênager) bingehe azadî, dad û aşitiya cihanê pêk tîne,
+鉴于对人类家庭所有成员的固有尊严及其平等的和不移的权利的承认,乃是世界自由、正义与和平的基础,
+鉴于对人类家庭的成员些的固有尊严和他们的平等的和不移的权利的承认，乃是世界自由、正义与和平的基础，
+鉴于对是凡人类家庭成员都有的尊严及其平等的和不移的权利的承认，乃是世界自由、正义与和平的基础，
+鉴于对人类家庭所有成员的固有尊严告他们的平等的告不移的权利的承认，是世界自由、正义告和平的基础，
+对人类家庭所有成员的固有尊严及其一边儿大的和不移的权利的承认，似世界自由、正义与和平的基础的过处，
+鑑於對人類家庭所有成員的固有尊嚴及其平等的和不移的權利的承認，乃是世界自由、正義與和平的基礎，
+Mi vialte hmaizah upat awk le mi vialte he ai tlukmi thilti khawhnak kan ngei cio ti hngalh khawhnak cu mi vialte i zalonnak, a phungning tein thil tinak le daihnak timi hna i a hrampi a si caah siseh,
+Tempa amoncaratavacaajeita maaroni. Timatsi acoajeitaqueri, te oncameetsatej i intsaneemparo. Acoajeitaque antimajeite cameetsa. Te oncameetsateji imperanajeitee itsipapee, te oncameetsateji iramatavijeitee, te oncameetsateji irishintsinajeitee, te oncameetsateji irimanajeitee.
+Pošto je priznavanje urođenog dostojanstva i jednakih i neotuđivih prava svih članova ljudske porodice temelj slobode, pravde i mira u svijetu;
+Ten ila inue, paka i'tuto nenanci, jera tote panshi jono, yari jeralela miranun joe, piyanle tsa'chilachi mantaka, monanti aratalu wini i'to, tsa'chi bolonlaka, yu'kapiyarechike tenfeno i'tonunka.
+Cunsidarendu ch’ellu ci voli à ricunnoscia a dignità propria di tutti i membri di a famiglia umana è i so diritti pari ed inalienabili par ch’elli sianu fundati a libertà, a ghjustizia è a paci ind’u mondu,
+Ariqueate aquejetavacaajiaca maasano. Anintajiaque anchoocajiaque cameetsa. Tee oncameetsateji iromperanajiacaji itsipapae, tee oncameetsatej iramataviij iacaj i, tee oncameetsatej i iraacaantsiitacaj i, tee oncameetsatej i irashimirintaj iacaj i. Aatogueti itsatiro maasano caquinte ocatica tioncanquitsica, aato achoocajigui cameetsa.
+Ayotaiyini aaca, maaroni atziripayeeni icaratzi tzimatsiri quipatsiqui, te oncameethate iñaashitacaavaitaityaari iromperanataityaari iro covaperotachari iraacameethayeeteri, ocovatya isaicayetai cameetha eero itzimaventavacagaa. Oncantya iñaantyaarori iroca aacameethatavacaantsi, ontzimatyeetya iñaapincathatavacagaiya, tema te othañaaantsita tsicarica opaiyetari icoviri irantayete pashine atziri.
+İnsan ailesiniñ cemi azalarına has olğan menlik duyğusı em de olarnıñ musaviy ve ayırılmaz aqlarınıñ tanılması adalet ve umumiy barışıqlıqnıñ temeli olğanını nazarğa alaraq; ve
+An rekonnesans ki dignite imen e bann drwa egal e enseparab pou tou manm lafanmiyr imen I fondasyon pou laliberte, lazistis e lape dan lemonn,
+Ejmo' chu e kio tsa makaloo̱ ne sia majmo'juisɨ̱kio mukuu sia maours e kio kalaküs ï sia juyi' tinei' kio jusó kia' kure ï tasia li ko' sasiá' kio lejɨ tsa rü jnia tsa tio̱ jila suo.
+ᐃᑕ ᐁ ᐃᔑ ᓂᓯᑕᐎᓂᒋᑲᑌᐠ ᒥᓯᐌ ᑲ ᑕᔑᐟ ᐎᒋᔕᓂᑐᐎᓂᐠ ᑭᐡᑌᓂᑕᑯᓯᐎᓂᐠ ᐁᑭ ᐃᔑ ᓂᑕᐎᑭᐟ ᓀᐢᑕ ᐊᓂᐃ ᒥᓂᑯᐎᓯᐎᓇ ᐯᔭᑾᓄᐠ ᐁ ᐃᔑ ᒥᓂᑯᐎᓯᐟ ᓀᐢᑕ ᐁᑲ ᒋᑭ ᐊᓂᐢᑫᐸᓂᓂᐠ ᐎᓇ ᐱᑯ ᑲ ᑭ ᐃᔑ ᒥᓂᑯᐎᓯᐟ ᐁᑯᑕ ᐌᒋ ᓂᐸᐎᒪᑲᐠ ᑎᐯᓂᒥᑎᓱᐎᐣ ᓀᐢᑕ ᑾᔭᐢᑭᑕᑎᓯᐎᐣ ᓀᐢᑕ ᑲᔭᒣᓂᑕᒧᐎᐣ ᐅᑕ ᐊᐢᑭᐠ᙮
+Leitung mihing innkuan khempeuh in pianpih thupitna leh liangko kikim a thuneihnate aneih uh ciaptehsakna in mi khempeuh ii suahtakna, diktatna leh leitung ah kilemna ii abulpi ahihmah bang in,
+Gan mai cydnabod urddas cynhenid a hawliau cydradd a phriod holl aelodau’r teulu dynol yw sylfaen rhyddid, cyfiawnder a heddwch yn y byd,
+Din ni chɛ ka fukumsi ni muɣsigu saɣim zɔsimdi ka sokam ti zɔr' n bahiri o sol' la, di tuya ka ti niŋ kookali niŋ ti suhu ni, ka zal' shɛŋa ŋankam be litaafi ŋɔ ni daalifaani tabili sokam. Zal' shɛŋa din be litaafi ŋɔ ni lan nyɛla din tɔŋdi aminsi ni zɔsimdi ka bukaata kam maana.
+Da anerkendelse af den mennesket iboende værdighed og af de lige og ufortabelige rettigheder for alle medlemmer af den menneskelige familie er grundlaget for frihed, retfærdighed og fred i verden,
+Ka simma nna buricinitɛrɛ ka n bɔrɔ ŋwɛnɛ iyaali bei nna daama duuri ka bɔrɔ fɔ su hini ka hoŋu n sɛ ya bara bɔŋɔ duuri nna laakari kaniyom ãduniya kuna,
+Da die Anerkennung der angeborenen Würde und der gleichen und unveräußerlichen Rechte aller Mitglieder der Gemeinschaft der Menschen die Grundlage von Freiheit, Gerechtigkeit und Frieden in der Welt bildet,
+A yeli nang bebe la, ka neɛ zaa bang ka nengsaala emmo ane o yelsoore seng la taa a nengsaala boorɔ poɔ; a nengsaala mengɛsoobo ane o yelmengɛ noba zie la binne eng-maarong ane yelmenne noba zie a tengazu.
+Nä caa athëëk tö e baai thök e thai yic gäm ku yithkën thoŋ tö e nyiinkën, kek aalau enhom ku thoŋ, ku dör e pinynhom.
+ހަމަ ކޮންމެ މީހަކަށްމެ ދިރިހުރުމުގެ ޙައްޤާއި، މިނިވަންކަމުގެ ޙައްޤާއި، ތިމާގެހަށިގަނޑާއި ނަފްސުގެ ރައްކާތެރިކަމުގެ ޙައްޤު ލިބިގެންވެއެވެ.
+Yíneni aat mati faŋaaf fati anau di sidruwaas soola, san umaje sirere di saasu ban poop sisofut di uceen soo silakom fujuumaf fati di malegenam, di kairaay di dúniaay búrom ;
+K’à mìna à mà kó dúnya’ mànton’ bɛɛ ká kan ni bònya ye, àni kó bɛɛ ká kan sàriya’ la làkika’ la, kó ò le be bɛɛ ya hɔrɔnya’ sàbati, kà bɛɛ kánya ɲásuma’ dúnya’ sìgi’ la.
+དེ་ཡང་ རྒྱལ་ཁབ་ཚུ་གི་བར་ན་མཐུན་འབྲེལ་ཡར་དྲག་དང་གོང་འཕེལ་གཏང་དགོཔ་དེ་ཡང་ག་ནི་ལས་ཁག་ཆེ།
+Επειδή η αναγνώριση της αξιοπρέπειας, που είναι σύμφυτη σε όλα τα μέλη της ανθρώπινης οικογένειας, καθώς και των ίσων και αναπαλλοτρίωτων δικαιωμάτων τους αποτελεί το θεμέλιο της ελευθερίας, της δικαιοσύνης και της ειρήνης στον κόσμο.
+Ἐπειδὴ ἡ ἀναγνώριση τῆς ἀξιοπρέπειας, ποὺ εἶναι σύμφυτη σὲ ὅλα τὰ μέλη τῆς ἀνθρώπινης οἰκογένειας, καθὼς καὶ τῶν ἴσων καὶ ἀναπαλλοτρίωτων δικαιωμάτων τους ἀποτελεῖ τὸ θεμέλιο τῆς ἐλευθερίας, τῆς δικαιοσύνης καὶ τῆς εἰρήνης στὸν κόσμο.
+Bani fabadenɲa tɔmasere le ye, hɔrɔya ni telen ani jususuma di dunuɲa dɔ,
+Considerèd che u riconoscimènt dla dignità cla riguèrda tot i mémbri dla famèia umèna e di su dirét, cumpagn e irrinunciabli, e costitués e' fundamènt dla libertà, dla giustizia e dla pèsa te mand;
+Whereas recognition of the inherent dignity and of the equal and inalienable rights of all members of the human family is the foundation of freedom, justice and peace in the world,
+Pro tio, ke agnosko de la esenca digno kaj de la egalaj kaj nefordoneblaj rajtoj de ĉiuj membroj de la homara familio estas la fundamento de libero, justo kaj paco en la mondo,
+Ojjaña esejja ojjaña oyaja yojjaya cuayani quiapame oyajayojjaya quiapame ojjaña eseya quiapame quia tai jjashauabataiquiani ecueya epejji jayo jjaya ojjaña jajji ojjañajaassi eseyajayojja.
+Pidades silmas, et inimkonna kõigi liikmete väärikuse, nende võrdsuse ning võõrandamatute õiguste tunnustamine on vabaduse, õigluse ja üldise rahu alus; ja
+Kontuan izanik munduko askatasuna, justizia eta bakea giza familiako kide guztien berezko duintasunean eta eskubide berdin eta ukaezinetan oinarritzen direla;
+Бэйил бокэтчур омэн хилкич нян урумкэр балдаритно, теми ноҥардук эгдьэн ҥи‐да ачча. Бэйил бөкэтчур мэн долан акагчимур биннэтын.
+Эрэвэр ичэтчэнэ, упкатту илэлду са̄рӣча̄н бисин, нуңарңитын тэгэ̄̄р ты нмукитын, тэдетын, аяра̄лдынтын;
+Esi woɖe dzesi kɔtɛe be, amegbetɔwo katã ƒe gomekpɔkpɔ sɔsɔe, anye gɔmeɖokpe na amegbetɔƒomea ƒe ablɔɖemenɔnɔ, nuteƒewɔwɔ kple ŋutiƒaƒa le xexeame ta la.
+Tað verður at viðurkenna, at menniskjuni er virðing íborin, og at allir limir mannaættarinnar eiga somu ómissiligu rættindi, og hetta er støðið undir frælsi, rættvísi og friði í heiminum.
+Ni yavu ni galala, lewa dodonu kei na sautu ena vuravura na noda vakadinata ni dodonu mera dokai mera raici tale ga vakatautauvata na lewe kece ga ni vuvale kawatamata,
+Kun ihmiskunnan kaikkien jäsenten luonnollisen arvon ja heidän yhtäläisten ja luovuttamattomien oikeuksiensa tunnustaminen on vapauden, oikeudenmukaisuuden ja rauhan perustana maailmassa,
+Ko oon tunnustettu ette kaikila ihmissuvun jäseniilä oon syntymässä saatu sama arvo ja yhenlaiset oikkeuet, joista ei saata luoppuut, ja ko tämä oon vaphauen, oikkeuenmyötäisyyen ja rauhan pohja mailmassa,
+Mi hmuah hmuah in daan um mumal lo, nen niam duh nak lungput, hmuh suam zomh taih nak pawl kha ti-ngaih nak dang a um thei lo ii ruangah meithar thawn tan nak, dodal nak um lo in minung pakhat ciar ii thil ti theinak kha hum him atul ruangah siseh,
+Ee nyi ɖɔ hɛnnu ɖokpo mɛ ɔ, mɛ ɖokpoɖokpo ka do susu tɔn, bɔ acɛ ɖokpo ɔ wɛ mɛbi ɖo bo e ma sixu kan fɛn kpon é ɖi mɛɖesusi jijɛ, hwɛjijɔzinzan, kpodo fifa ni tiin nu wɛkɛ ɔ bi e ɔ,
+Considérant que la reconnaissance de la dignité inhérente à tous les membres de la famille humaine et de leurs droits égaux et inaliénables constitue le fondement de la liberté, de la justice et de la paix dans le monde,
+Yn betinken nommen dat it erkennen fan de ynherinte weardichheid en fan de gelikense en ûnferfrjemdbere rjochten fan alle leden fan de minskemienskip grûnslach is foar de frijheid, rjochtfeardigens en frede yn 'e wrâld;
+TAWEEDE NDELO HETTAARE, NUNDHAL E BHUTTU ADUNAAN KO ANNDUDE WONDE NDIMU HERTINAAGU NEDDHANKE EN FOW E HANDANDHI BHE DHIN, KO PLIDYI Dhi BONTATAA, DHI BHE FOTATA E MUN;
+𞤚𞤵𞥅𞤺𞤢𞥄𞤣𞤫 𞤱𞤮𞤲𞤣𞤫 𞤸𞤫𞤬𞤼𞤭𞤲𞤺𞤮𞤤 𞤸𞤮𞤪𞤥𞤢 𞤳𞤢𞤤𞤢 𞤲𞤫𞤯𞥆𞤮 𞤫 𞤲'𞤣𞤫𞤪 𞤩𞤫𞤧𞤲𞤺𞤮 𞤲𞤫𞤯𞥆𞤢𞤲𞤳𞤫 𞤫 𞤶𞤮𞤶𞥆𞤢𞤲𞤯𞤫 𞤬𞤮𞤼𞤵𞤯𞤫 𞤱𞤮𞤲𞤭 𞤲’𞤣𞤢𞤯𞥆𞤵𞤣𞤭 𞤲'𞤣𞤭𞤥𞤢𞥄𞤺𞤵 𞤫 𞤨𞤮𞤼𞤢𞤤 𞤫 𞤶𞤢𞤥𞤵 𞤫 𞤲’𞤣𞤫𞤪 𞤢𞤣𞤵𞤲𞤢𞥄𞤪𞤵 𞤲’𞤣𞤵𞤲⹁
+Tignût cont che il ricognossi la dignitât di ducj i membris de gjernazie umane, i lôr derits, compagns e inalienabii, e je la fonde de libertât, de justizie e de pâs tal mont;
+E tuugnaadeko wonde keftingal horma kala neɗɗo e nder ɓesngu aadee e hakkeeji potɗi woni dnaɗɗuudi ndimaague potal e jam e nder aduna,
+Ɓi-aadama fuu dimo danyete/jibinte o fotan be koomoye e neɗɗaaku be hakkeeji. ɓe ndokkaaɓe hakkiilo ngaandi nden bo ɓe kuutindiray hakkunde maɓɓe nder yiɗyiɗɗirki mbandiraagu.
+“Dá̱ldɨ̱́ŋáꞌŋ toŋkuriꞌŋ tógó̱loŋaꞌŋ jɨɨn dᵾldɨꞌŋ kwěꞌŋ ta̱gɨtꞌí̱ŋ ere, na nisilaꞌŋ arrá, yé-ii délliŋ dorá ɨt-ii áláŋ gîs baaj na murul na dóŋáꞌŋ janí–le péégél da ̱́ldɨꞌŋ dɨó, Ɨdɨ̂ɨ́ŋ nás kwa-sí dᵾldɨꞌŋ kwěꞌŋ nisilaꞌŋ ba̱gɨꞌŋ lóó yɨ̌e namá ilâíŋ ʉʉ́ŋ-ii, ná yé-ii ná ereŋa suŋŋá ɨŋɨ, namá yé-ii nás kwa-sí suŋŋâs jɨ́gé.
+Akɛni aŋɔɔ nɔ akɛ afɔ gbɔmɛi adesai fɛɛ akɛ mɛi ni yeɔ egbɔ kɛ heyeli ko ni anyɛŋ ashɔ̃ yɛ amɛdɛŋ, ni nomɛi ji heyeli, jalɛsane kɛ toiŋjɔlɛ shishifãi yɛ je lɛ mli hewɔ lɛ,
+ESABA ALARAK, ani insan aylesi azaların kişilik saygılıı, onnarın birtakım hem ayırılmaz hakların tannıması serbestliin, dooruluun hem ömür-dünnää usluluun temelidir; hem
+鉴于对人类家庭所有成员个固有志向及其平等个跟不移个权利个承认，乃是世界头上自由、正义跟和平个基础，
+Ulfinni fi wal-qixxummaan ilmoo namaa kan uummattoota hundaa akka ifatti kabajamu gochuun bu'ura bilisummaa, haqaa fi nageenya addunyaa waan ta'eef;
+Kepin nɛ kemaŋkura, dimedi be eyilikpa nɛ mobe kumu so be asheŋ e la mobe kashinteŋ nɛ eyur-wushi be egbel-tulwase.
+A kɛ kaalonna da tɔɔi gaa nukan ɲei yɛnɛ yiihu diə lɛgbɔɔɓa laa, təlinmo laa da lilaa di nwundɔɔi.
+Do bhrìgh 's gu bheil e air aideachadh gu bheil dualchas nàdarra agus còirichean neo-sgaraichte uile bhuill a' chinne-daonna na stèidh airson saorsa, ceartas agus sìth an t-saoghail,
+Хэмту найсал гипалин, мэнэ гэбудиэри, правосалдиари эмуту балдичи. Нёанчи муруӈку, дэрэлку, диа диавари а-нэу-мэт бодомари тагилайчи.
+De Bhrí gurb é aithint dínte dúchais agus chearta comhionanna do-shannta an uile dhuine den chine daonna is foras don tsaorise, don cheartas agus don tsíocháin sa domhan,
+A liberdade, a xustiza e a paz no mundo teñen por base o recoñecemento da dignidade intrínseca e dos dereitos iguais e inalienables de tódolos membros da familia humana;
+Fakin dy nee cur enney er ooashley beayn dy chooilley oltey jeh kynney sheelnaue as er nyn gairyssyn corrym nagh vod y ve goit ersooyl undin seyrsnys, cairys as shee ayns y theihll,
+Opaete vaeko oa ¡ya mbae jare oñomboete. Opaete vaeko guinoi arakua jare piapotaa ,jaeramoko oyoguirekota mete i rëtará rami.
+Wil d’Fréiheit, d’Gerachtichkeit ùn de Frìdde ùff de Walt sich ùff d’Ànerkannùng vùn de Wìrde stìtze, wie ìn àlle Litt vùn de Menschefàmìli zükùmmt, sowie ùff ìhri gliche ùn ùnverüsserliche Rachte,
+JÜLÜJÜINJATÜ A'IN taashi, kasalajana, kamaneejirawaa, sa'u tüü mmakat kayuupalasü sünainje kajütüin atuma tüü akua'ipa wanawakat napüla napüshua naa wayuukanairua.
+Mayma yvypóra ou ko yvy ári iñapytlʼyre ha eteĩcha dignidad ha derecho jeguerekópe; ha ikatu rupi oikuaa añetéva ha añeteʼyva, iporãva ha ivaíva, tekotevẽ pehenguéicha oiko oñondivekuéra.
+કેમ કે માનવકુટુંબના દરેક સભ્યની પરંપરા-પ્રાપ્ત પ્રતિષ્ઠાને અને સમાન અને અસંકામ્ય અધિકારોને માન્યતા આપવી એ જગતની સ્વતંત્રતા, ન્યાય અને શાંતિનો પાયા છે,
+Enaha thë puhi taeo kuaai, wã rëamai thë, peheti he usukuwë thë, wã toprao thë kãi, hei thë pë nohi taemopou piyëkou, ĩhĩ thë pë nohi ĩhĩpimopouha totihitawë thamotima thë hami he usukuwë thë pë nohi taeayou totihitaopë,
+Opakatu ava yoro’a nda’ei tembigwaigwa oyoyatupri, sekotupri, vaëra, imboeteisara, oikatu ipi’a yemoñeta, imbaekua, ndiyai yurekorairai ñepëi pëi ambua rese.
+鉴于对人类家庭所有成员个自然尊严及其平等个同唔移个权利个承认，系世界自由、正义同和平个墙脚，
+Lè nou konsidere ke, paske yo rekonèt ke diyite ki nan nannan tout moun ak dwa egal ego yo ki pa sa van, se baz epi inaliénables constitue le fondement de la libète, de la jistis epi deak lapè nan le mond entye,
+Lè nou sonje ke desizyon rekonèt valè chak moun genyen nan li menm-menm kòm moun, desizyon rekonèt tout moun gen menm dwa egalego, dwa pèsonn pa ka wete nan men yo, desizyon sa a se veritab baz libète, veritab baz lajistis ak lapè sou tè a.
+Tabbatar da adalci da ganin qima da samar da daidaito tsakanin al’umma shi ne tushen samar da ‘yanci da gaskiya da kuma zaman lafiya a duniya.
+Ganin cewa ƴanci da adalci da zaman lafiya ba za su girku a duniya ba, sai in an amince da cewa: dukkan ƴan‐adam suna da mutunci, kuma suna da hakkoki na kowa daidai da na kowa, waɗanda ba za a iya ƙwace musu ba,
+Ganin cewa ’yanci da adalci da zaman lafiya ba za su girku a duniya ba, sai in an amince da cewa: dukkan ’yan-adam suna da mutunci, kuma suna da hakkoki na kowa daidai da na kowa, waɗanda ba za a iya ƙwace musu ba,
+Hānau kū’oko’a ‘ia nā kānaka apau loa, a ua kau like ka hanohano a me nā pono kīvila ma luna o kākou pākahi. Ua ku’u mai ka no’ono’o pono a me ka ‘ike pono ma luna o kākou, no laila, e aloha kākou kekahi i kekahi.
+Cenf rent laib zaid naix taix laix maix zenb nieef, maix pinf denx, maix quaif lit, laib nend ghax dios laib fangb dab nongd zit yef, zent yit haib hof pinf bangf jib eux.
+כל בני אדם נולדו בני חורין ושווים בערכם ובזכויותיהם. כולם חוננו בתבונה ובמצפון, לפיכך חובה עליהם לנהוג איש ברעהו ברוח של אחוה.
+Ang tanan nga tao ginbun-ag nga hilway kag may pag-alalangay sa dungog kag katarungan. Sila ginhatagan sang pagpamat-od kag konsensya kag nagakadapat nga magbinuligay sa kahulugan sang pag-inuturay.
+चूंकि मानव परिवार के सभी सदस्यों के जन्मजात गौरव और समान तथा अविच्छिन्न अधिकार की स्वीकृति ही विश्व-शान्ति, न्याय और स्वतन्त्रता की बुनियाद है,
+Thlang boeihkah thlangphun rimomna thlangtom vanpitna hamhmoel boeih pompuina tah thlangboeih kah zalpo nah, duengtlangna, roepremna roek kah a kungpui la a om dong ah khaw ti saeh:
+Ad leb ghad bob did doub nend, leb leb seat mex zend yanl gaot nianb lib, zenx renb baob nend nis ad leb ghad bob did doub nend zib youl, zhenb yib gaot hol nbinl nangd jid cut.
+Ke e nyi be jesinana agbetɔ xɔmɛviwo kpata le woabe nujɔnunyinyi ku le woabe goɖoejisiwo alo amɛbusewo be gbesɔɛmɛ maɖeviɖe le emɛ ye nyi ku Fafa alo tujanyi le xixea mɛ a;
+Byulssaq aqnaol yoqhhovq yoqhaol e colssaq jav wuq bo e colpyuq, meeqduq, aqsol liq qiq kov bi dei e xil mol laoq,davqtav byulcol jol sal bi duv e daoqpeiq nga.
+Bichaar kar ke, ki, ego apan ke iddjat aur ekahie aur ego basis hak ba, sab sansaar ke basis, aadjádi, niaai aur shaant hai, djaun doeniya mê hai.
+Budući da su priznavanje urođenog dostojanstva i jednakih i neotuđivih prava svih članova ljudske obitelji temelj slobode, pravde i mira u svijetu,
+Dokelž twori płipóznaće wšěm čłonam čłowjeskeje swójby płisłušaceje dostojnosće a jich jenakich a njeparujomnych prawow zakład swobody, sprawnosće a měra w swěće,
+Kuentsal nap wah-chínal tee ti chabal jayechek-i antip wah-chínal, bá tamá maxak a pulik maxak in exlal, jununul aní ni chap aní jaxtam ko-yal kip le-naxín aní ki k-ana ti ba.
+鉴于对人类家庭所有成员的固有尊严及其平等的和不得完的权利的承认，乃是世界自由、正义与和平的基脚，
+Tekintettel arra, hogy az emberiség családja minden egyes tagja méltóságának, valamint egyenlő és elidegeníthetetlen jogainak elismerése alkotja a szabadság, az igazság és a béke alapját a világon,
+Uludh abal wawaa' u chu'chuumte k'al an tsubaxtalaab uludh abal yab cho'oobte ani yab u t'ajnal ti k'ij an chu'uxtalaab abal wawaa', wa'chineek an odhnaxtalaab abal wawaa' ani uludh abal ja'ich xi alwa' abal wawaa' uludh abal techee' ti chabaal an kw'ajiiltsik yab xanti ka jik'ey ani kin ch'ejna' ani yajat ki le'na' an k'ak'naxtalanb.
+Biena uiño: Nana comɨnɨ jɨaɨe comɨnɨ anamo iñellena, ie fɨnua dɨese nagamɨe feiñollena, nana comɨnɨ uri illena, bie rafuena llotɨcaɨ. Comena nagamɨe jeicɨa jira, bie rafuena llotɨcaɨ. Nana comɨnɨmo bie rafue daje isoi duide.
+Patal an inik ani an uxum u wa'tsinal walkadh abal jununúl kin bats'uw an alwa'taláb ani ka pidhan in éy jant'ini' in tomnál; in kwa'al in tsalpádh ani in k'ayá' abal kin k'anidha' in juntal.
+Քանզի մարդկային ընտանիքի բոլոր անդամներին ներհատուկ արժանապատվությունը և հավասար ու անօտարելի իրավունքները աշխարհի ազատության, արդարության ու խաղաղության հիմքն են․
+Kpukpuru owo emana ye ukemukem ye asana asana unen ye ndamana uboho-ufin.
+Ebe ọ bụ na nghọta ugwu ekere uwa na ikike nha anya a pụghị ịnapụ mmadụ nke dirị onye ọ bụla bi n'ụwa bụ ntụala nke inwere onwe, ikpe nkwụmọtọ na udo n'elụ ụwa.
+Konsiderante ke agnosko dil inheranta digneso e dil egala e netransferebla yuri di omna membri di la familio homal es la fundamento di libereso, yusteso e paco en la mondo,
+Baba nya, higbɛgɔ ma, igwu kacɛ lɛb General Assembly, kɔdah ni kl’abɔ kɔcɛ nya kl’ɛcɛ pee ohigb’ɔcɛ duu nɛ kɔ je ɔda ni wikwɛi kɔdah ni yip’abɔ ɔcɛ duu ip’ɛcɛ nya ma, ti gɛgɛ ni jiko oby’ɔ yukɔlɔ lɛi kajɛ ɛikajɛ. Higbɔ ma ɔwuŋkpɛ kɔcɛ duu lɛi kajɛ duu gɔ bi by’ɛla kɔdah kabɔ gɔcɛ nɛ ip’ɔtu gunu, ɛla nya hɔi kɔ yei ip’ɔtu ɔcɛ dɛ nɛbɔ ki yɔ mɛml’ogbɔtu ip’ɛcɛ nɛ ma.
+ꃰꊿꑱꈐꊿꂷꃅꐥꋭꐯꒈꃅꐥꌠꌋꆀꌅꅍꏚꍆꌠꆹ，ꋧꃅꄿꐨ，ꑗꉬꌋꆀꄮꐽꃅꐥꌠꅉꃀꉬ。
+Kim’ owoumo se, keni bara ki na, pa zimi, ose keni bara kemi. Kim’se ye iroro, mani ikiou nana, enini kim’se dudu tari teme nana weri iyenri.
+ᐃᒪᐃᒻᒪᑦ ᓲᖃᐃᒻᒪ, ᑭᓇᒃᑯᑐᐃᓐᓇᓕᒫᑦ ᐃᒃᓯᓐᓇᑯᑕᖃᖅᓯᒪᒃᐸᑦ ᐃᑲᔪᖅᑐᐃᐱᖃᖅᑎᑕᐅᓇᓂ, ᐱᕕᑐᐊᑦᑎᐊᕆᓕᕐᓗᒍ, ᐊᑭᒪᓇᓱᐊᕐᓗᓂ ᐊᑭᕋᕐᑐᕐᓂᕐᒥᒍᑦ ᐊᒻᒪᓗ ᐅᖁᒪᐃᓪᓕᐅᖅᓂᖁᑦ, ᑕᒪᓐᓇ ᐃᓅᔪᓄᑦ ᐱᔪᓐᓇᐅᖅᑎᖕᒋᑦ ᓴᐳᒻᒥᔭᒃᑕᐅᔪᒃᓴᐅᕗᑦ ᒪᓕᒐᖕᒐᒍᑦ ᐱᖁᔭᓕᐊᖕᒍᓯᒪᔪᖁᑦ,
+Amin nga tao nga sibibiag ket naiyanak a siwawayawaya ken addaan iti agpapada nga dayaw ken kalintegan. Naikkanda ti panagikalintegan ken konsensya a nasken ti panagtitinnulong iti meysa ken meysa iti espiritu nga nainkak-absatan.
+Considerante que le recognoscentia del dignitate inherente a tote le membros del familia human e de lor derectos equal e inalienabile constitue le fundamento del libertate, del justitia e del pace in le mundo,
+Menimbang bahwa pengakuan atas martabat alamiah dan hak-hak yang sama dan mutlak dari semua anggota keluarga manusia adalah dasar kemerdekaan, keadilan dan perdamaian di dunia,
+Það ber að viðurkenna, að hver maður sé jafnborinn til virðingar og réttinda, er eigi verði af honum tekin, og er þetta undirstaða frelsis, réttlætis og friðar i heiminum.
+Considerato che il riconoscimento della dignità inerente a tutti i membri della famiglia umana e dei loro diritti, uguali ed inalienabili, costituisce il fondamento della libertà, della giustizia e della pace nel mondo;
+MANIMBANG manowo ngakoni marang martabat alamiah sarta hak-hak kang padha lan pinasthi ing saben warganing kulawarga umat manungsa, mujudake landhesaning kamardikan, kaadilan sarta bedhamening donya.
+꧋ꦩꦤꦶꦩ꧀ꦧꦁꦩꦤꦮꦔꦏꦺꦴꦤ꧀ꦤꦶꦩꦫꦁꦩꦂꦠꦧꦠ꧀ꦲꦭꦩ꧀ꦩꦶꦪꦃꦱꦂꦠꦲꦏ꧀ꦲꦏ꧀ꦏꦁꦥꦝꦭꦤ꧀ꦥꦶꦤꦱ꧀ꦛꦶꦲꦶꦁꦱꦧꦼꦤ꧀ꦮꦂꦒꦤꦶꦁꦏꦸꦭꦮꦂꦒꦲꦸꦩꦠ꧀ꦩꦤꦸꦁꦱ꧈​ꦩꦸꦗꦸꦢ꧀ꦠꦏꦺꦭꦤ꧀ꦝꦼꦱ꧀ꦱꦤ꧀ꦤꦶꦁꦏꦩꦂꦢꦶꦏꦤ꧀ ​ꦏꦲꦢꦶꦭꦤ꧀ꦱꦂꦠꦧꦼꦝꦩꦺꦤ꧀ꦤꦶꦁꦢꦺꦴꦚ꧉​
+Aents yajauch chichaman waintsuk ankán pénker pujustin aíniawai. Yajá nunkanam . aentsu chichame etsérkamu mashi paárlt ajástin aíniawai. Shuar chíkich aentsjaish nuamtak métekkrak iísma atin aíniawai.
+人類社会のすべての構成員の固有の尊厳と平等で譲ることのできない権利とを承認することは、世界における自由、正義及び平和の基礎であるので、
+人類社会のすべての構成員の固有の尊厳と平等で譲れへん権利とを承認することは、世界における自由、正義及び平和の基礎やさかい、
+人類社会の全部の構成員の固有の尊厳と平等で譲れない権利とを承認することは、世界における自由、正義と平和の基礎だから、
+Инсаният шаңарағының ҳәмме ағзаларына тән қәдир-қымбат ҳәм олардың тең, ажыралмас ҳуқықларын тән алыў еркинлик, әдалатлық ҳәм улыўма тынышлық тийкары екенлигин итибарға алып;
+Ataqqinassusermik inuup nammineq pigisaanik aammalu anooqatigiinnut ilaasortaasut tamarmik naligiimmik annaasassaanngitsumillu pisinnaatitaaffeqarnissaannik akuersissuteqarneq nunarsuarmi kiffaanngissuseqarnermut, naapertuilluarnermut eqqissinissamullu tunngavium mata ,
+ಎಲ್ಲಾ ಮಾನವರೂ ಸ್ವತಂತ್ರರಾಗಿಯೇ ಜನಿಸಿದ್ದಾರೆ. ಹಾಗೂ ಘನತೆ ಮತ್ತು ಹಕ್ಕುಗಳಲ್ಲಿ ಸಮಾನರಾಗಿದ್ದಾರೆ. ವಿವೇಕ ಮತ್ತು ಅಂತಃಕರಣಗಳನ್ನು ಪಡೆದವರಾದ್ದರಿಂದ ಅವರು ಪರಸ್ಪರ ಸಹೋದರ ಭಾವದಿಂದ ವರ್ತಿಸಬೇಕು.
+ვინაიდან, აუცილებელია ხელის შეწყობა ერთა შორის მეგობრულ ურთიერთობათა განვითარებისათვის,
+Адам баласы үйелменінің барлық мүшелеріне тән қадір‐қасиетін, құқықтарының теңдігі мен тартып алынбайтындығын тану, бостандық пен әділдіктің және жалпыға бірдей бейбітшіліктің негізі болып табылатынына назар аудара отырып,
+Цӏыху псори щхьэхуиту, я щӏыхьымрэ я хуэфащэхэмрэкӏэ зэхуэдэу къалъхур. Акъылрэ зэхэщӏыкӏ гъуазэрэ яӏэщи, зыр зым зэкъуэш зэхащІэ яку дэлъу зэхущытын хуейхэщ.
+Yee ɖitisaa se pʊmʊna ɛyaa se pɛwɛɛ kɩmaŋ wala ɛsɩndaa nɛ pɩkɛna wazaɣ pʊyʊ kɔyɔ, ɖitisaa ɖɔɖɔ se peeɖe ɛjaɖɛ yɔɔ tɩ-yɔɔ wɛʊ, toovonum nɛ lahɛzɩyɛ palɩɣna;
+Lisiku lya 10 Disemba 1948, Lukumbi Lukulu lwa Umoja wa Vilambo lunihaula na kuhumya lilove lya vilambo lya wasa wa vanu. Lilove alino lihumile baada ya chilambo chohechohe kupanyana ding’ondo ding’ulu dimbili. Lukumbi anelwo lulembedile kila chilambo chihumye lilove alino livahwikile vanu vake kwa kulangudya, kusomesa, kusomela, kuhaula n’disule na n’disehemu dinji kuvele na ilimu.
+Á ɖɔ́ɔ́gbɔ́ɔ sɩsɩ ɩrʊ́-dɛ́ɛ kezéḿbiídi tɩjaarɛ́ɛ nɛ́ dɛ́ɛ tɩlɩ́ɩ tɩdamáána ɩráa na bɛdɛ́ɛ yíkowá ɖéyi-ɖéyi ńdɩ tɩdɛ́ndɛm nɛ́ kɛ́ɛ́na ɩrʊ́-dɛ́ɛ ɩdɩ yuú, na toovonúm, na fɛɛzɩrɛ ɖʊɖɔ dɛ́ɛ yuú,
+Nu ta considrâ qui, riconhecimento di dignidadi qui ta fazê parti di tudo membro di família humano e di sês drêto qui ê igual e qui nu ca podê squecê, nem ficâ separado di el, ê fundamento di liberdadi, di justiça e di paz di riba di ês mundo;
+Chijunil li poyanam juntaq'eet wankil xloq'al naq nake'yo'la, ut kama' ak reheb' naq wan xna'leb'eb ut nake'reek'a rib', tento naq te'xk'am rib' sa' usilal chirib'ilrib'eb'.
+Kumba ka jingithuh ïa ka kyrdan long tynrai bad ïa ki marryngkat bad bashongkhien jong baroh ki dkhot longïing u dei ka tlong jong ka jinglaitluid, ka jingbishar hok, bad ka jingsuk shisnieh pyrthei,
+Хүн төрөлхтөний гэр бүлийн бүх гишүүнд угаас заяасан нэр төр болон тэдний тэгш, салшгүй эрхийг хүлээн зөвшөөрөх нь эрх чөлөө, шударга ёс, бүх нийтийн энх тайвны үндэс мөнийг иш үндэс болгон,
+ដោយយល់ឃើញថា ជាការចាំបាច់ ដែលសិទ្ធិមនុស្សត្រូវតែបានការពារដោយនីតិរដ្ឋ ដើម្បីជៀសវាងកុំឱ្យមនុស្សបង្ខំចិត្ដជាចុងក្រោយបង្អស់ បះបោរប្រឆាំងទល់នឹងអំណាចផ្ដាច់ការ និងការគាបសង្កត់។
+Ikoraniro rusange lilibutsa ko:
+Адамзат үй‐бүлөсүнүн бардык мүчөлөрүнөтаандык болгон жогорку беделди жана алардын бирдей жана ажырагыс укуктарын таануу эркиндиктин, адилеттү үлүктүн жана жалпы тынчтыктын негизи болуп санала тургандыгын эске алуу менен; жана
+Санға алып, постың синін пілінгенін саназарынын, хайзы прай кізілерде чоннар тӧлінде пар, оларның тиң паза пыластырбас тӧрее (право) пос чуртастың, пос оңдай чуртастың, сын паза прай тиксі амыр чуртас тӧстігі (основа) полча; паза
+ᨾᨶᩩᩔ᩼ᨴ᩠ᨦᩢᩉᩖᩣ᩠ᨿᨠᩮ᩠ᨯᩨᨾᩣᨾᩦᨻ᩠ᨦᩈᩁᩓᩢᨹ᩠ᨿ᩵ᨦᨻ᩠ᨿᨦᨠ᩠ᨶᩢ ᨶᩱᨠᩥᨲ᩠ᨲᩥᩈ᩠ᨠᩢ ᩓᩢᩈᩥᨴ᩠ᨵᩥ ᨲ᩵ᩣ᩠ᨦᨣᩳ᩶ᨣᩢᨾᩦᨾᨶᩮᩣᨵᨾ᩠ᨾ᩼ᩓᩢ ᨣ᩠ᩅᩁᨷᨭᩥᨷ᩠ᨲᩢᨲᩳ᩵ᨠ᩠ᨶᩢᨯᩢ᩠ᩅ᩠ᨿᨣ᩠ᩅᩣ᩠ᨾᨹ᩠ᨿ᩵ᨦᨻ᩠ᨿᨦᨠ᩠ᨶᩢ
+Mu kutala kuma o ujitu wa kijingu wa tokala ku phunga yose ya mwiji wa’athu ni yoso ya itokelu ya sokelela ki itena ku ilanduka idibanga dimatekenu dya ufolo, dya difundisu ni dya kutululuka mu ngongo.
+Adəgaima tada adamganabebe nəmngalwonzə kambaata adə-a nəmnduaso kalkalnzə-a hakkiwanzə Alanjo-adə shima ferno nəmkambe-a jirebe-a nəlefabe-aro dunya ngason asutəna,
+Nakutalaka ti kutambula ngenda ya binama nyonso ya dikanda na ya baluve ya bawu a kudedakana mpe yina balenda kuyimina bawu ve ke lufulu ya kimpwanza, ya budedede mpe ya ngemba na kati ya yinza muvimba.
+Mu kibila ti luzabu lu nswa lu woso mutu, mkwa dikanda di bumutu, luidi mbandu kimpwanza, mbandu budedi ayi mbandu ndembama va ntoto;
+медбы тӧдны, что колӧ керны быдӧс, медбы мортлӧн пра- воэз дозирайтсисӧ законӧн и эз адззисьӧ моггез мортыслӧ лэбтісьны паныт умӧля видзӧмлӧ да дзескӧтӧмлӧ; и
+Abandu bosi omo kihugho, omobubuthiranwa, balingirirene omo kitsumbi hayima nobuthoki obuthebwangathokekana eribalhusibwako. Oyo ghomusingi owobuholho nobulingirirania omo kihugho kyosi. Abandu bamabya bathe bangakolesya 'erijema' ngekyamlhwa ekighunzerereyo, eriyitsuna obuthabali kutse obusinga obutsurumire kutse obuthawithe lukogho kandi ibukasulhusuthaya neribulya abandu obuholho bwabo; nikwa kitholere obuholho ne kitsumbi ibyathabalhwa ebihano.
+모든 인류 구성원의 천부의 존엄성과 동등하고 양도할 수 없는 권리를 인정하는 것이 세계의 자유, 정의 및 평화의 기초이며,
+Byo kyayukanyikwa mba buneme ne kwesakena pamo kwa bonse bantu mubisemi byabo, kokuleta kukasuluka, bololoke ne mutende pano pa ntanda;
+Te o wa pa, a laalando a num pla le yugoo faw o pulalen ni a haki ndaa vellaa velle, o wana tɛɛnbu le o, ndu cio tumdo ni le malnɔndo, a senduwo, a kol Muloo sɔlaa o ciendo ni.
+Soso we if wi sabi ɛn gri se if ɔlman gɛt insɛf yon rɛspɛkt, i ikwal ɛn gɛt di sem rayt lɛk ɛni ɔda pɔsin ɔloba di wɔl, dɛn di wanol wɔ1 sɛf go gɛt fridɔm, jɔstis ɛn pis; as tiŋ dɛn we wikɛd pasmak dɔn apin bikɔs pipul dɛm nɔ wan fɔ gri se ɔlman ikwal.
+Huomivoh ottajen, ku kaikile ristikanzoin pereheh kuulujile ominazen arvontunnon da niilöin taza-arvozien da jagamattomien oigevuksien tunnustamine on vällyön, oigevuksen da yhtehizen rauhan perusteh; da
+Nakutalaka ti kutambula ngenda ya binama nyonso ya dikanda na ya baluve ya bawu ya kudedakana mpe yina balenda kuyimina bawu ve ke lufulu ya kimpwanza, ya budedede mpe ya ngemba na kati ya yinza muvimba,
+Kunsiderakitpa chima lipertachan la justisiakaz y la pazkaz muntuz mɨjan sun rekunusimientukaz an tiknitadkaz inteinsekakaz an nit ɨn kawuarus inalienaplekaz wantuzpa miemprokaz kualkaz humanakaz
+Konsiderando ke la libertad, la djustisia i la paz en el mundo tienen por baza el rekonosimiento de la dinyidad propia esensial i de los derechos iguales i no violavles de todos los miembros de la famiya umana,
+ດ້ວຍເຫດວ່າ: ມີຄວາມສຳຄັນທີ່ຕ້ອງລະບຽບສິດປ້ອງກັນສິດທັງຫຼາຍຂອງມະນຸດເພື່ອບໍ່ໃຫ້ບຸກຄົນຖືກບັງຄັບໃຈໃຫ້ຕໍ່ສູ້ຄວາມບຽດບຽນຂ້ຽວແຂ້ນແລະຄວາມກົດຂີ່ຂົ່ມເຫງຈົນເຫຼືອວິໃສ.
+Omnium humanae gentis partium perspecto et cognito consensum fidemque propriae dignitatis atque iurium, quae omni tempore aequa et paria esse debent nec alienari possunt, totius terrae libertatis iustitiae pacis esse initium;
+Cum dignitatis infixae omnibus humanae familiae partibus et eorum jurum aequalium, quae abalienari non possunt, agnitio constituat et in orbe terrarum libertatis et justitiae et pacis fundamentum,
+Ievērojot, ka visiem cilvēku sabiedrības locekļiem piemītošās pašcieņas un viņu vienlīdzīgu un neatņemamu tiesību atzīšana ir brīvības, taisnīguma un vispārēja miera pamats, un
+Ba masimɔkɔ, yiki mɛnɛ/iŋ thiiya ba mandiŋ ka bɔnsɔŋ ba ka biya-mɛtiŋ, wuna madɛnkɛtima kuyankaŋ, thiiya iŋ mathɛbɛŋ ka faydo fooma, Ba maniyɔ maka biya-mɛti mathɔnkɔy ka bi tɔɔni namɛŋ, ba sisa thɔrɛ iŋ manakasi ka tha thukuma tha ka biya-mɛtiŋ be lukɛ ka faydo ba biŋ sisa mathɛbɛŋ in magbonkoli malɔhɔy, ka thana paliyande, wuŋ sise hɛlɛŋ thapɛŋ tha boyɛ ka biya-mɛtiŋ hutete
+Conscideròu che o riconoscimento da pròpia dignitæ e di driti pægi e inalienabili de tutti i menbri da famiggia umann-a o l’é o fondamento da libertæ, da giustiçia e da paxe into mondo,
+Na botalaka ’te kondima limemya ya bato nyonso ya molongo pe makoki ma bango oyo ezali ndenge moko pe bakoki kopimela moto te ezali tina ya bonsomi, bosembo pe kimpa kati ya molongo. Na botalaka ’te komona pamba pe koboya kotosa esengeli ya moto ebatelama na bokonzi ya bosembo po te, na sima yango, moto akoma na botombiki esongo na minyokoli te,
+Na botáláká ’te kondima limɛmya ya bato nyɔ́nsɔ ya molɔ́ngɔ́ mpé makokí ma bangó óyo ezalí ndéngé mɔ̌kɔ́ mpé bakokí kopímela moto tɛ́ ezalí ntína ya bonsɔ́mí, bosémbo mpé kímyá káti ya molɔ́ngɔ́. Na botáláká ’te komɔ́na mpámba mpé kobóya kotósa esengeli ya moto ebátelama na bokonzi ya bosémbo mpɔ̂ ’te, na sima yangó, moto ákóma na botɔmbɔki esóngó na minyɔ́kɔli tɛ́,
+Atsižvelgdama į tai, kad visiems žmonių giminės nariams būdingo orumo ir lygių bei neatimamų teisių pripažinimas yra laisvės, teisingumo ir taikos pasaulyje pagrindas;
+Deache le reconescimënt dla dignité de düć i mëmbri dla comunité dla jënt y di medemi dërć inalienabli, é la fondamënta dla liberté, dla iustizia y dla pêsc tl monn;
+Considerant que de reconéisser la dignitat inerenta a totes los membres de la familha umana e lors dreches egals e inalienables constituís lo fondament de la libertat, de la justícia e de la patz dins lo mond,
+Mo kí dzəə̀n kì kiíyín ji viwìr ve vìr msòŋ ví dzə̀ á fómo Nyùy wùn à ji ghay ŋgàŋ seé kfəə wìr msòŋ sí dzə̀ kinsə̀ŋ ke vitaaví, suuyrú wùn à nyaáŋ é kitu ke nsay,
+Teehuu sʋnɔ n ther ɛɛ nɩɩ bʋnɔ wa n do deeaʔ sɩ wʋ n makha samɩnɩ na nà hʋ tɩnɛpar rà. Thangba ti yɛr à pɛ yɛr jɩɩr nà fɩlwɛ sɩ a teena waan fʋkha omkhaa.
+lsiuni aati dang iko ahodc hade ihaniere erre boo ve isi orrijori dang to nelotulo. Owoni isi iko negigilita bwo ve iko ataja. Ongida isi ihanie awatek hosi ihwo elarak.
+Kinto ye zibahala kuli mutu kaufela mwa lifasi ki yena makalelo a tukuluho ni koozo mwa lifasi,
+Well d'Unerkennong vun der Dignitéit, déi all Mêmber vun der Mënschefamill gebuer as, a vu sénge gläichen an onersetzleche Rechter de Fëllement vun der Fräiheet, der Gerechtegkeet an dem Fridden an der Welt as,
+Pa kumona ne, kwitaba se bantu bonsu ba pa buloba badi ne buneme ne makokeshi amwe ne a kashidi ke nshindamenu wa budikadidi, bwakane ne bupole pa buloba bujima;
+Chakutamo hakwitavila wulemu wa Lusesa lwa Mutu wosena mu chiyoyelo chenyi, Nakupwa nakuliyoyela chakuhona kupwa nawoma, kaha atela kupwa nachiyoyelo chakuwunda mu Kaye.
+Ekitiibwa ky'omuntu eky'obutonde; okwenkanankana, wamu n'obuyinza obutayinza kugyibwawo ebyabantu bonna, gwe musingi gw'eddembe; obwenkanya n'emirembe mu nsi.
+Kuhitila mu kwiteja nakulemesha muntu, chakubuka kwambula chisaka cha muntu wejima munu mukayi hichikunku kwafuma kulubuka nakudimena, wusompeshi hamu na kuwunda munu mu kayi kejima.
+Mi zawng zawng hi zalêna piang kan ni a, zahawmna leh dikna chanvoah intluk tlâng vek kan ni. Chhia leh tha hriatna fîm neia siam kan nih avangin kan mihring puite chungah inunauna thinlung kan pu tlat tur a ni.
+Saestona pangakowan drajat secara koddrat klaban hak se dha-padha sareng muttlak dhari sadajana anggota kaluwarga manossa enggi panika dasar dhari kamardikaan, keadilan sareng perdamaian e dunnya.
+सभे के ओकर उचित सम्मान तथा मानव परिवार के सब सदस्य के बराबरी के हक ही विश्व समुदाय के स्वतंत्रता, न्याय और शांति के बुनियाद हई।
+Kinke watoke utiej eo ej mottan maron ko rej jonair wot juon im rej men in letok non ro otemjej uaan bamle ko an otemjej im bwe men ekin rej einwot dreka in jabon em non anemkwoj, wanik im ainemon eo ilo lal in,
+जेँ कि मानव परिवारक सकल सदस्यक जन्मजात गरिमा आओर समान एवं अविच्छेद्य अधिकारकेँ स्वीकृति देब स्वतन्त्रता, न्याय आʼ विश्वशान्तिक मूलाधार थिक,
+സ്വയരക്ഷാബോധത്തോടും സ്വാതന്ത്ര്യത്തോടും കൂടി ജീവിക്കുവാന്‍ ഏതൊരാള്‍ക്കും അധികാരമുണ്ട്‌.
+സ്വയരക്ഷാബോധത്തോടും സ്വാതന്ത്ര്യത്തോടും കൂടി ജീവിക്കുവാൻ ഏതൊരാൾക്കും അധികാരമുണ്ട്‌.
+Kyaqiilqe winaq nchi itz'aj tuj kopib'il, juunx kychuwiinqal b'ix kyokleen, kyja'tzan tuj tb'aanal xiinv'il tu'n kyanq'iin tuj b'ank'u'j kyxool.
+ज्या अर्थी मानव कुटुँवातील सर्व व्यक्तींची स्वाभाविक प्रतिष्ठा व त्यांचे समान व अहरणीय अधिकार यांना मान्यता देणे हा जगांत स्वातंत्र्य, न्याय व शांतता यांच्या प्रस्थापनेवा पाया होय,
+Panrꞹji k'ꞹ mara mimiji na joo texe yo nte̱'e̱ in dya ra chu̱nji, numa so'o k'ꞹ ra mamꞹji k'ꞹ ri chjekjoji texezgoji.
+Nantifin naanno rasisin cainnifoquin. Tsoan mato iscahuatiroma cuscan, -Manfin uhuunnacoinquin. Ahuua tsacatama rarama shara ninonfo ishon. Nantififain aton mapo shinantirofoquin. Ato nomuranrin chaca iyamarain sharamainqui icashon. Ascanrifiantan nantifin manifoti yorahuan tanannon icashu.
+Adashic: - Bëdamboec tabadnuna, quesho: Ai, mimbi chiac padec tabadnuna, matses abitedimbo chuinanubi:
+A jifa kiliyei na kɛ numu vuu kpɛlɛɛ ti maa hɛwulei lɔ towa kpaupau le laha va, tɔnya kɛɛ ndilɛli dunyihu.
+L gii tie k t bann g nifosaal yen u yikod n tie nil, t gii bann g lann ńtie nil yal n kua, yen u mɔni yen u mɔtaaɔg laafiɛ fiɛgl.
+Msit mimajulnu’k weskwijinu’ltijik alsumsultijik aqq newte’ tett wkpimte’tmut aqq koqwajo’taqnn wejkul’aqmititl.
+Sasungguahnyo pangakuan taradok martabat dasar dan hak-hak nan samo sarato mutlak dari tiok anggota kaluarga manusia adolah landasan dari kamardekaan, kaadilan dan pardamaian di dunia;
+Upla sut ba kulkanka lakara, airaitka nanira bara pri, sin, aikuki, baku takisa. Bamna sins laka bri baku, lukanka bain pri baku aimuihni lakara, pana pana tabaikan kaiasa.
+Бидејќи признавањето на вроденото достоинство, и на еднаквите и неотуѓиви права на сите членови на човештвото се темелите на слободата, правдата и мирот во светот;
+Billi l-għarfien tad-dinjità proprja tal-membri kollha tal-familja umana u tad-drittijiet tagħhom ugwali li ma jistgħux jitteħdulhom hu s-sies tal-ħelsien, tal-ħaqq u tal-paċi fid-dinja,
+بهاواساڽ ڤڠيعترافن كأوتوهن كموليأن دان حق سامرات سرتا اساسي يڠ تق ترڤيسه باڬي سلوروه اومت مأنسي عداله اساس كبيبسن، كعاديلن دان كداماين دنيا.
+Bahawasanya pengiktirafan keutuhan kemuliaan dan hak samarata serta asasi yang tak terpisah bagi seluruh umat manusia adalah asas kebebasan,keadilan dan kedamaian dunia.
+မွဲဍုၚ်ကဵုမွဲဍုၚ် ညံၚ်သ္ဂောံသၠုၚ်ပတိုန် ပရေၚ်ဖောအ်ဗြေဝ် ကၠောံက္ဍ ဍုက်ကေဝ် ဆာန်ကၟိန် ညးသကအ်ဂှ် ဒှ်တၚ်နွံပၟိက် မွဲဍာံဍာံရ။
+Iliga ŋen ŋǝđamia iđi đǝɽǝñađaiđo ŋëŋǝnǝṯu eleđa pređ lǝđǝlǝŋe đalo na eŋen iŋi ŋǝđǝɽǝwaṯia đǝber đǝtësǝnia eŋen iŋi ŋǝrcađaṯo ṯa leđa lalo alerṯe, ŋaɽo ađuna yiđëbǝrëinialo na ŋen ŋǝđurwaṯu na đëuṯaralo elǝbate.
+B wilgame tɩ ninsaal bʊʊd fãa tara a burkĩndlim la a yel-segdɩ tõod sẽn pa yɩɩd a to, tɩ b pa tõen n dɩk tõod-bãmb n koos bɩ n tek a badawã, n yaa dũni wã bãan gãaga, ned fãa sẽn so a vɩɩm tɩ yembd kaala, la wẽg-taab kaalem dũni wã pʊgẽ yẽgrã.
+Ko te katoa o nga tangata i te whanaungatanga mai e watea ana i nga here katoa; e tauriterite ana hoki nga mana me nga tika. E whakawhiwhia ana hoki ki a ratou te ngakau whai whakaaro me te hinengaro mohio ki te tika me te he, a e tika ana kia meinga te mahi a tetahi ki tetahi me ma roto atu i te wairua o te noho tahi, ano he teina he tuakana i ringa i te whakaaro kotahi.
+Tum akijpxa xa ve’e jayu kye’ex, ve’em ax jö’n tyukidaakjüva tijaty mëkin; ve’empa axjö’n jä jyööjtykin di yaknaxy, jats oy myujatyöö’tëjk di mëët nayjavajüt.
+Nilhooqej wikyi', talhe tà nekye' tàlho laqoh tà t'uhaawetwj kyek 'waawulhkya' tà 'nowolahaaya' wet kyek àp imakhit'ak 'iihla’ kyek 'imakt'ak Hààpe’ kyek 'niti-ikyuunhia kyek iwooyeh, wet tà Hààpe' Hiño' tà yahan honhaatej wet àp latiikyunhayaj 'iihi, Hàp tààjtsoh tà t'uhaawetey kyek yom is ìakyuunyaj tà ’iihi' wikyii’iyhaj.
+Considerando que la libertate, la ciustitia e la pace in el mondo tienent per basse la reconoscentia de la dignitate intrinseca e de les dretos eguales et inalienabeles de totos les membros de la familia humana,
+Taka ma ñayi nguiakoi ñayivi ñatu na ja'a tnu'u ja kusa'a ndeva'ña-i, su'uva kajito va'aña-i, yuka ku ja jiniñu'u ja kukototna-i.
+ထိုကြောင့်
+Ngaxkotse, tsiee nga ndakuindo ngandindie xuta xitjindo ngasandie,tjinkjua nga ngandindie xuta ngondsejen xikotse xchandikon.
+鉴于对人类社会的成员拢固有的尊严及其平等的合无移的权利的承认，乃是世界自由、正义合和平的底置，
+Bilaʼashdaʼii tʼáá ałtsoh yiníkʼehgo bidizhchįh dóó aheełtʼeego ílį́į́go bee baahóchįʼ. Eíí háníʼ dóó hánítshakees hwiihdaasyaʼ eíí binahjį́ʼ ahidiníłnáhgo álíleekʼehgo kʼé bee ahił niidlį́.
+Kusinganyeka ngwetu kutanekeyesa vulemu vwa kama ku voxe vapandama ku vuxoko vwa vanu co vwoxe vulemu vwavo mumo co keti vya kwaasa kujeneka vinapu vya nibangelo lya kulimanena, lya vwako ca na ciyulo mu lifuti.
+Abantu bonke bazalwa bekhululekile njalo belingana kumalungelo abo. Balesipho sikanembeza, ngakho bamele baphathane ngomoya otshengisa ubuhlobo lobunye.
+Uuna mpoka pwa taambwa ko esimano lyomuntu pavalo nuuthikepamwe osho wo uuthemba wopaumwene waantu ayehe yomezimo lyuuntu ogwo omukanka gwemanguluko, uuyuki nombili muuyuni.
+Vunwegen wat dat Anerkennen vun de Wüürd, mit de all Minschen baren sünd, un de Rechten, de all Maten vun de Gemeenschupp vun de Minschen hebbt un de gliek un nich to verköpen sünd, de Grundlaag vun Frieheit un Freden in de Welt is, un wat dat recht und billig togeiht,
+मानव परिवारका सबै सदस्यहरूको अन्तर्निहित मान तथा सम्मान र अवछिन्न अधिकारहरूको मान्यता नै स्वतन्त्रता, न्याय, र शान्तिको आधार भएकोले,
+Yolki, pampa ni tlatepanitalotl, ni tlasenkauajkayotl iuan ni kuali nemilistli ipan ni tlalpan, yaya ni moneki moixmatis uan monemilis, ijkinoj nochi kuali tiitstosej ika touampoyouaj.
+Бәнде” ӈанасанә” ӈәтукәнды” нендя”туо” ӈонә хонсы хелиде” ӈиле мәнәй (правай). Сытыӈ хонды” ӈиле ӈонда ӈонә сяру, дүзытәндыӈ ихүтүӈ нягәә” сүөарусә”.
+Ha kua ha ha i ai e kitiaaga ke he fakalilifu mo e fakatatai mo e nakai fakakehe he tau tonuhia he tau tutaki oti he magafaoa he tau tagata ko e matapatu he fakatokanoa, haohao mitaki mo e mafola he lalolagi.
+Сик нивгун куғытӻарта, пʼинамад яймта адяй правоғир̌ пʼӊафқ-ӊафқғир̌ салӻата ӿат пантадғун.
+Kechiaseralima rangben nung nung nisung ka tim temeten aser kasa alitsüsa metentepa yutsübaji meimchir kibong ochi, nüji aser yimjung tamendakdak kimung lir,
+Igooyoo pɛɛ hʋn taa. Bɔ pɛɛ jabaga bɔrɔ. Hɔ ya gʋʋn’n bɔɔ hɛ pɛɛ, hɔ hɛ gusɛgɛ’n.
+Overwegende, dat erkenning van de inherente waardigheid en van de gelijke en onvervreemdbare rechten van alle leden van de mensengemeenschap grondslag is voor de vrijheid, gerechtigheid en vrede in de wereld;
+Då det å godkjenne det naturlege menneskeverdet med like og umissande rettar for alle menneske på jorda er grunnlaget for fridom, rettferd og fred i verda,
+Da anerkjennelsen av menneskeverd og like og umistelige rettigheter for alle medlemmer av menneskeslekten er grunnlaget for frihet, rettferdighet og fred i verden,
+Antagaisati matsiguenga ibogaiguë matsiguengasonorl. Aisati icantaigaca. Teni iromerataiguengani. Antagaisati iquengaigui aisati igóiguiro ora caninaro aisati igóiguiro ora te onganinate. Iroro caninataque omagaro matsiguenga iraniacaninataigueri ira basiniati matsiguenga aisati ingantaiguerí ora caninaro.
+Le ge re dutše re tseba gore seriti seo motho a belegilwego ka sona le tekatekanelo gammogo le ditokelo tšeo di sa tšeelwego kgang tša batho ka moka ke motheo wa tokologo ya toka le khutšo lefseng ka bophara.
+Popeza kuzindikira kuti kudzilemekeza ndi kufanana kwa anthu pa chibadwidwe ndiwo maziko aufulu, chilungamo ndi mtendere pa dziko lapansi,
+Popeza kuti citsimikizo ca khalidwe loyenera la munthu mu banja lonse ndico tsinde la ufulu, ungwiro ndi mtendere pa dziko liri lonse la pansi,
+Banhu bose bubyalagwa biyagalulile, n’ikujo haki zilenganelile.
+Ekitiinisa ky'omuntu ekyobuhangwa nikiingana nobushoborozi obutakabaasa kwihwaho eka yabantu boona heza niyo ntandikirro y'oburinganiza omu nsi yoona.
+Wɔ mekɛ ala mɔɔ Maanle Maanle mɔɔ wɔ Eku ye anu la gyinlabelɛ nee pɛpɛzɛlɛ nee anwoadenlenyianlɛ a fa atianwolilɛ, pɛpɛlilɛ nee anzondwolɛ ba ewiade anu la,
+Чипа̄ли гурунне̄ балӡичи гэвумэ, омотто мэ̄нэ мөрөнӡи, мэ̄нэ доронӡи. Но̄чи идэлу, иркалу, мэ̄нэ мэ̄нӡи на̄дактаӈачи бјӣчи.
+Konchidèrin ke la rèkonyechanthe dè la dinyitâ ke bayè drê a ti lè minbro dè la famiye umêna è dè ti lou drê parê è inkontèchtâbyo, l’è le fondèmin dè la libèrtâ, dè la djuchtiche è dè la pé din le mondo,
+Yu kè la rèkònyichinhi dè la dinyitò dè tu luz òmò — tu minbrò dè la méma familyi aouè lu mémò drèye kè nyon pou leû fouiyè — rèprèzintè lò pilyér dè la libartò, dè la justis è dè la pè du mondo,
+Yu que la recougnesseinça de la dignitâ qu’è dussa à tote lè dzein de noûtra terra, de mîmo que lâo drâi, d’aprî la lâi, parâire por trétî, que pouant pas ître doutâ, l’è la colonda de la libertâ, de la djustice et de la pé dein lo mondo.
+In tenien countó ke le rèspè dè la degnetâ dè l’ómó apartïn à to lo moundo chou la tèrra, avoué lè mémo drouê, è ke pouon pâ êthre sèdâ, fé la fondachion dè la libèrtâ, dè la jiosteuce è dè la pé dou moundo.
+ᒥᐅᐌ ᐃᑕᔥ ᒣᑾ ᑲᐃᔑᑭᑫᒋᑲᑌᒃ ᑲᑭᓇᐌᓀᓐ ᐅᑕᔭᓐ ᑌᐸᑫᑕᑯᓯᐎᓐ ᑲᑕᓶᐗᓇᑭᓯᓇᓂᐗᒃ ᑲᔦ ᑕᐱᑕ ᐃᔑᑲᓇᐗᐸᑎᐎᓐ ᒥᑕᔥ ᐅᒪ ᑲᐅᒋᑕᒪᑲᒃ ᑎᐯᓂᒥᑎᓱᐎᓐ, ᑾᔭᑾᑎᓯᐎᓐ ᒥᓇ ᐱᓴᓂᓯᐎᓐ ᐅᒪ ᐊᑭᒃ.
+En kosipet nepo kongit nebo keny ak imandap kipkosopei, ko togol kogergei ak chomiet en nguony. En kanyalet ak sosisyet chebo kipkosopei kogoibor otepto neberber ne kogoyait oteptop kipkosopei ko en iyon komuoe kasetap logoywek kaap ngoony kole nyolu kogerchi imanda nemuen kei en kayanet isomuei omu chon togol kogigemwa kele imanda nepo chitogol.
+Beyel-ngi zhunyan-a-tin bineken pingdeng buyi chuanli-ye-tin chengren, shizhe zhiyu, zhengyi bineken heping-ngi chichu-tin bishin,
+Адӕймӕгтӕ се 'ппӕт дӕр райгуырынц сӕрибарӕй ӕмӕ ӕмхуызонӕй сӕ барты. Уыдон ӕххӕст сты зонд ӕмӕ намысӕй, ӕмӕ кӕрӕдзийӕн хъуамӕ уой ӕфсымӕрты хуызӕн.
+Nu ro nde̱jte̱ ka ro jiegi nu föste i nu jiegi xa'to da nu xijmojo̱i pe̱tsi i füdi ka ro mu̱i ka metsi nu yu kuchti ra gentho i jingi ne da uni gotho yu mutsi kja'ni;
+Uling ing pamangilala king likas a karangalan at king pante at ding e alingad a karapatan ding sablang lahi ding tau iyang pundasyun na ning kalayaan, hustisiya at kapayapan king yatu.
+ਜਦ ਕਿ ਮਨੁੱਖੀ ਪਰਿਵਾਰ ਦੇ ਸਾਰੇ ਮੈਂਬਰਾਂ ਦੀ ਧੁਰ ਅੰਦਰਲੀ ਅੰਤਰੀਵ ਸ਼ਾਨ ਅਤੇ ਬਰਾਬਰੀ ਤੇ ਨਾ ਟਾਲੇ ਜਾ ਸਕਣ ਵਾਲੇ ਅਧਿਕਾਰ ਸੰਸਾਰ ਵਿਚ ਆਜ਼ਾਦੀ, ਇਨਸਾਫ ਅਤੇ ਅਮਨ ਦੀ ਨੀਂਹ ਹਨ ।
+Considerando cu reconocemento di e dignidad inherente y di e derechonan igual y inalienabel di tur miembro di famia humano ta base di libertad, husticia y paz na mundo;
+Alewaisei ea klaolengei ra chemolt 'l omengull ma klaodengei ra ulterkokl el llemalt 'l ngarngii ra rogui el chedal a klou 'l talungalk rar chad a uchelel a ilmokl ma llemalt ma budech ra belulachad,
+uyte maa nasapwe's'pa ewkwecehk üsni' pyakhna'wek kafize'he', sa' k'a'weyc'a ya'nwe'wewa'pa teec'sana'wcehk wehyuhpa ikuse'wa'mete hi'pun'i naa kiwete uta wët wëtte, eena' eena'te ya'fi'zewa'te iwehce',
+څرنګه چې دبشري کورنۍ دټولو غړو ذاتي حېثيت پيثزندنه او دهغوي پر رنګ او انتقال نه منونکي حقوق په نړۍ کښې د ازادۍ ، عدالت او سولې اساس تشکيلوي،
+Tos lès-omes vinèt å monde lîbes èt égåls po çou qu'èst d' leû dignité èt d' leûs dreûts. Leû re̊zon èt leû consyince elzî fe̊t on d'vwér di s'kidûre inte di zèle come dès frès
+Dem recognise say human beings get dignity wey dey with us and rights wey go make all of us friendly with each other, so tay, we all come be like one family. Na dis be di foundation of our freedom and peace wey de for di whole world.
+از آنجا که شناسائی حیثیت ذاتی کلیهٔ اعضای خانواده بشری و حقوق یکسان و انتقال ناپذیر آنان اساس آزادی و عدالت و صلح را در جهان تشکیل میدهد،
+Taem umi kam fo luk savve lo digniti en ikwol raits blo evri memba blo hiuman famili. Dis wan hemi givim fandasen fo friidom, jastis en pis insaed lo dis fala wol.
+Kaantjala tina (United Nations) nyinanyi yanangu yuwankarraku, pana yurungka parrari nyinapayi tjutaku. Palunya kaantjala ngurrara tjutangku kulini wati, kungka, maru tjuta, tjulkura tjuta, kutjupa tjutatarra liipula nyinanyi, wiya kutjupa tjutangku mingarrtjurringkula kutjupa tjuta pikangku pungkunytjaku. Yuwankarra kalypa kutu nyinanytjaku. Wiya kutjupa tjuta, kutjupa tjutaku mayutjurrinytjaku, yuwankarra liipula nyinanyi.
+Teraka afaka sy mitovy zo sy fahamendrehana ny olombelona rehetra. Samy manan-tsaina sy fieritreretana ka tokony hifampitondra am- pirahalahiana.
+چونکہ ہر انسان دی ذاتی عزت وقار تے ناقابل انتقال اکو جئے حقوق دا تسلیم کیتا جانا دنیا وچ آزادی، انصاف تے امن دی جیاد اے ۔ ۔
+ZWAŻYWSZY, że uznanie przyrodzonej godności oraz równych i niezbywalnych praw wszystkich członków wspólnoty ludzkiej jest podstawą wolności, sprawiedliwości i pokoju świata,
+Tohn sampa karos ipwiwei nan saledek oh duwepenehte nan arail wasa oh arail pwung. Arail marain oh pehm ih utakerail kahrehda korusie konehng sawaspene nin duwen pirien ehu.
+Considerando que o reconhecimento da dignidade inerente a todos os membros da família humana e de seus direitos iguais e inalienáveis é o fundamento da liberdade, da justiça e da paz no mundo,
+Considerando que o reconhecimento da dignidade inerente a todos os membros da família humana e dos seus direitos iguais e inalienáveis constitui o fundamento da liberdade, da justiça e da paz no mundo;
+Asembleia Jeral nota kuma, rikuñisimentu di dignidadi ku tudu pekaduris ten, ku se diritus igual ku ka pudi mudadu, i sedu alisersu di liberdadi, justisa ku pas na mundu;
+Weli muina ga ne tamagixti ne tuktiani wan ne nehmachnemit tik ne tahtal gipia pal tezilnah ne tay gichiwtuk tay gatka tesu genga tay maya tupal muchi ne pal tu iknuwan.
+Tóuti lis uman naisson libre. Soun egau pèrla digneta e li dre. An tóuti uno resoun e uno counsciènci. Se dèvon tenifreirenau lis un 'mé lis autre.
+Konojel ri winaq are taq ke'alaxik pa junaman ya'tal chkech kakechab'ej ronojel ri utzil; utz kakib'ano, kakichomaj, kakib'ij jasa je' ri k'o pa kanima, rumal che ri junam kib'antajik. Rajawaxik xuqe' kakimulij kib' che utzukuxuk ri loq'ob'al pa we uwachulew.
+Yuyashpa ima shina quishpiri, taripa, sumac causay pachapi, mashcanga ricsipi cusilla causayta, ayacunapi mana pi miticuchum, runacunapac ucullapi tián.
+Kawsaypi yuyashpa, kishpiriy, paktakay, allpapachapi kasikllakawsay tiksi kakpimi tukuy runakuna sumak kawsayta charichun nishpa riksin; shinallatak sumaykayta(dignidad), paktapakta hayñita ayllumanta mana pi kichuchunmi riksin.
+Tukuy paqarikuj runaqa payllamanta mana pijpa kamachinpi kanapaj paqarikun nakuynin, uyarinakuynin, purajpapis kikiilan kanan tiyan, yuyayman jina sut’i kananta, ujpis ujkunawan, aSIin kawsaypi kakunankupaj.
+QAWARISUNYA: Libre kawsakuywan kay pachapi tukuy imapi hawka kawsakuyqa sumaq sapichasqam kachkan kaykunapi: Lliw runakunaqa mamanchikpa wachakuwasqanchikmantapunim mana pipapas usuchisqan allin qawasqa hinaspa igual derechoyoq kananchik.
+Llapa runan kay pachapi paqarin qispisqa, "libre" flisqa, allin kausaypi, chaninchasqa kausaypi kananpaq, yuyayniyoq, yachayniyoq runa kasqanman jina. Llapa runamasinwantaqmi wauqentin jina munanakunan.
+Lapan runa kay pachach'u yurin libri kawananpaq, lapanchinuy iwal respetasha kananpaqmi, mana pipis jarupänanpaq, lapanpis iwal yarpach'akuy yach'aqmi, alita mana alita tantiyar kawananpaq. Chaynuy runa masinwan juknin jukninwan kuyanakur kapäkuchun
+Yumbay ollqokuna, warmikuna pullalla kashun leyninchiqkunawan. Manam ni pipapis kriyadunchu kanchiqllapa. Suqninchiq, suqninchiq atinchiqllapa yuyayta "imam alli, imam mana allichu" nishpa. Chayshina kaptin, shumaqta tiyashunllapa suq ayllushinalla.
+Lapan runakunapis yurikuyan librimi y wakinkaqkunanaw rispitashqa, mana jarukushqa kayänanpaq. Saynawmi runakunaqa yuriyan shumaq yarpayyuq, alitapis mana alitapis reqiykar y seqay kuyapäkuyyuq. Saymi runakuna ali kawakuyänan jukninwan jukninwanpis.
+Munashqantsita ruranantsipaq, runakuna ali jusgashqa kananpaq, y ali kawanantsipaqpis kay patsacho, tantyashwan imanoq lapantsikunapis bälishqantsita. Tsaynoqpa tantyashwan imanoq lapan runa mayintsikuna derëchun nishqankunata tsararaykashqanta. Manami pipis kay derëchun nishqankunata kachanmantsu.
+Lapan runas kay pachachru nasimun juk rantisha runanuy mana pitas sirbinanpaqmi, alipa rikasha kananpaqmi, washasha kananpaqmi. Lapan runakunas nasipaakamun yarpayniyoqmi naatan tantiyayniyoqmi ima lutanta rurapaakurursi tantiyakunanpaq. Lapan runakunas kawapaakunaman juk wawqenuylam.
+Musyantsikmi keynow kashqan ta: Imana kaq nunaku napis nunam kayan. Llapantsik tseynowlla kashqaqa tseynowllam derëchuñtsikkuna kapamantsik. I tseynow kaptinmi kushi, shumaq, allilla kawashun derëchuntsikkunawan (kikintsikpa kaqwan).
+Tukuy kay pachaman paqarimujkuna libres nasekuntu tukuypunitaj kikin obligacionesniycjllataj, jinakamalla honorniyojtaj atiyniyojtaj, chantaqa razonwantaj concienciawantaj dotasqa kasqankurayku, kawsaqe masipura jina, tukuy uj munakuyllapi kawsakunanku tian.
+Musyantsikmi kaynaw kanqanta: Imanaw kaq runakunapis runam kayan. Llapantsik iwal kashqaqa iwalrni dirichuntsikkuna kapamantsik. Y tsaynaw kaptinmi trankilu, libri, kawashun dirichuntsikkunawan.
+Llapanchis runakunaq runa kayninchis derechonchiskuna kan. Llapanchispapas kaq derechoyoqllan kanchis. Manan pipas qechuwaswanchu nitaq chinkachinmanchu.
+I te mea oki e, ko te maramaanga e te arikianga i te tu turanga ngateitei tiratiratu tumu tikai, e te tikaanga aiteite e te mutukore o te tangata katoatoa o teianei ao, ko te tango ia o te oraanga tamanamanata kore ia, te oraanga tiratiratu e te ‘au, i roto i teianei ao,
+Dikhindor so o prinzaripen e manuśenqe somandrune demnimnasqoro thaj e barabar aj bixasaraver hakaja savorre zenenqere and-i manuśikani famělia si i bàza e mestimnasqi, e ćaće krisaqi aj e aćhõmnasqi and-i lùmia,
+Soske o mothovipe e bijande dignitetesko thaj jekhipasko si bithemale čačipa e sa dženengere ke manušengiri familija si fundamenti e tromalipasko, čačipaskoro thaj e sansareskoro ko sumnal.
+Ti-atsea câ pricânushtearea-a nâmuziljei nativâ shi-ndrepturli egali shi nealienabili-a tutâlor membrilji-a taifâljei a omlui easti fimelju-a li-bertatiljei, a-ndriptatiuljei shi-a irinjiljei din lumi,
+Considerand cha l'arcugnuschentscha da la dignità immanenta in tuot ils members da la famiglia umana e da lur drets eguals ed inalienabels constituischa la fundamainta da la libertà, da la guistia e da la pasch in quist muond.
+considerand cha l’arcugnuschentscha da la dignited da tuot ils members da la famiglia umauna e da lur drets eguels ed inalienabels fuorma il fundamaint da la liberted, da la güstia e da la pêsch sül muond;
+Considerond che la reconuschientscha da la dignitad da tut ils members da la famiglia umana e da lur dretgs eguals ed inalienabels furma il fundament da la libertad, da la giustia e da la pasch en il mund;
+Considerond tgi la rancunaschientscha dalla dignitad da tot igls members dalla famiglia umana e da lour dretgs eguals ed inalienabels furma igl fundamaint dalla libertad, dalla gisteia e dalla pasch aint igl mond;
+Considerond che la renconuschientscha dalla dignitad da tut ils commembers dalla famiglia humana e da lur dretgs eguals ed inalineabels fuorma il fundament dalla libertad, dalla giustia e dalla pasch el mund;
+Cunsiderànt ca la racunaschientscha da la dignitad da tut igls members da la famiglia humana a da lur dretgs eguals a nunmidevels furma igl fundamaint da la libertad, da la gisteia a da la pasch segl mund;
+Considerond cha la recugnuschentscha da la dignità da tuot ils commembers da la famiglia umana e da lur drets eguals ed inalienabels fuorma il fundamaint da la libertà, da la güstia e da la pasch i’l muond;
+Considerînd că recunoașterea demnității inerente tuturor membrilor familiei umane și a drepturilor lor egale și inalienabile constituie fundamentul libertății, dreptății și păcii în lume,
+Considerând că recunoașterea demnității inerente tuturor membrilor familiei umane și a drepturilor lor egale și inalienabile constituie fundamentul libertății, dreptății și păcii în lume,
+Ibonye ko kwemera ko abantu bose bategerezwa guhabwa agateka n'ukubahirizwa kimwe, ari ryo shingiro ryukwishira n'ukwizana, ubutungane n'amahoro kw'isi.
+Принимая во внимание, что признание достоинства, присущего всем членам человеческой семьи, и равных и неотъемлемых прав их является основой свободы, справедливости и всеобщего мира; и
+Na hïngängö bîanî atene nëngö terê tî zo na lïngbïngö terê tî ângangü tî lo laâ sï ayeke na gündâ tî zarä , tî nzönî ngbanga na tî sîrîrî na ndö tî dûnîa,
+Киһи аймах бэйэ суолтатын өйдөбулэ, тэҥ уонна быстыспат бырааба аан дойдуга көҥүл уонна кырдьык биир төрүтэ буоларын болҕомтоҕо ылан туран,
+सर्वोऽपि जनः जीवन-स्वातन्त्र्य-सुरक्षाधिकारं संधत्ते।
+𑌸𑌰𑍍𑌵𑍋𑌽𑌪𑌿 𑌜𑌨𑌃 𑌜𑍀𑌵𑌨-𑌸𑍍𑌵𑌾𑌤𑌨𑍍𑌤𑍍𑌰𑍍𑌯-𑌸𑍁𑌰𑌕𑍍𑌷𑌾𑌧𑌿𑌕𑌾𑌰𑌂 𑌸𑌂𑌧𑌤𑍍𑌤𑍇।
+Forsameikle as kenning for the inherent dignity and for the richts, equal and nane-alienable, o aw members o the human faimily is the foond o freedom, justice and peace in the warld,
+Kase'epi de'oye, ko̱ne kui'ne jeoñe payë jaje, sia'we'ña ñase'erepare sa'nawë payë sia'yë'kë maka tutu, kui'ne sioma'ñerepare sia'pai tsëkapë pai'ye.
+Ka árum yïëëyii kinni wøri bëëdi dhanhø á dhanhø pere tek, ki kinni gïn-a cwøl á dhanhø pär bëne, o di dwaddø kinni bëëd ji bënn ki kömi piny ki mër, ge gøgg-a dyër, e bong ngan geny,
+ၵူၼ်းၵူႊၵေႃႉ မီးသုၼ်ႇလႆႈ တႃႇၶီးၸိုၼ်ႈ၊ တႃႇလွတ်ႈလႅဝ်းထၢင်ႇႁၢင်ႊ လႄႈ တႃႇႁူမ်ႇလူမ်ႈၸူဝ်ႊပၢၼ်မၼ်း။
+ICONSHAMAN SHINANS̈HON SHINANA IQUI, jatíbi noa mescó jonin baquebo, jascara iquetian huetsabaonribi noa joi nincás̈honti iqui. Jaticas̈hbira jacon jahuéqui ati shinanya itiqui. Jatís̈honbi moa nato jahuéqui onancanquetianra, jacon jahuéqui aresti tsonbi noa pecáoriamatima iqui; tsonbi noa yancabires jahueatima iqui; jatian jaconma masá teneti nato neten yamatiqui, ja onancanquetiampari.
+ලෝකයේ පවත්නා නිදහස, යුක්තිය සහ සාමය යන්නෙහි පදනම මිනිස් පවුලේ සියලු දෙනාගේ ම සහජ ගරුත්වය හා අන්සතු කළනොහැකි වූ සම අයිතිවාසිකම් පිළිගැනීම වන හෙයින් ද,
+اقوام متحدہ دی جنرل اسمبلی نے ڋہ دسمبر1948 کوں انسانی حقوق داعالمی منشور منظور کرتے ایند اعام اعلان کیتا ۔ اگلے صفیاں تے اینہ منشور دی پوری عبارت پیش کیتی ویندی اے ۔
+Vo vedomí že uznanie prirodzenej dôstojnosti a rovnych a neodcudzite ľných práv členov ľudskej rodiny je základom slobody, spravodlivosti a mieru na svete,
+Kish oyenihxi heme üyelerinde dogal haysiyet ma adil ma degishmez haklarne tanishi, dunyade hürriyet, adalet ma barishnihxi temeli der,
+ker pomeni priznanje prirojenega človeškega dostojanstva vseh članov človeške družbe in njihovih enakih in neodtujljivih pravic temelj svobode, pravičnosti in miru na svetu;
+Buot olbmot leat riegádan friddjan ja olmmošárvvu ja olmmošvuoigatvuođaid dáfus. Sii leat jierbmalaš olbmot geain lea oamedovdu ja sii gálggaše leat dego vieljačagat.
+Ona o le taliaina aloaia o le tofi mamalu faapea aia tatau tutusa e le mafai ona liliueseina a tagata soifua uma o le lalolagi o le faavae lea o le saolotoga, amiotonu ma le filemu o le lalolagi,
+Sezvo kucherechedza hunhu nekodzero yakayenzana yomunhu wese pasi pose iriyo mviromviro yomutongero uri pachokwadi norunyararo panyika.
+O ga na a faayi nan ti saran xabiilanun doronde do I taqu tinamto ya na du-kiteye, teleŋontaaxun do jamun gondoman ŋa duna noxo.
+Case'bi deo'ye, co̱ñe gu̱i'ne jeoñe ba̱yë, ja̱je̱ sia'hue'ña ñase'erebare sa'nahuë bayë sia'yëo̱uë maca jëaye ba'ye gu̱i'ne sioma'ñe baiji sia'bai̱ tsëcabëa̱ bai'ye.
+Iyadoo aqoonsiga sharafta uu ku dhashay iyo xuquuqda maguurtada ah ee ay u siman-yihiin dadweynaha adduunku uu yahay saldhigga xorriyada, caddaaladda iyo nabadda dunida.
+Ka hona he, ho amohela seriti seo motho a tswalwang le sona ha mmoho le ditokelo tse lekanang tseo motho a ke keng a di amohuwa tsa batho bohle, ke mohlodi wa tokoloho, toka le kgotso lefatsheng.
+Considerando que la libertad, la justicia y la paz en el mundo tienen por base el reconocimiento de la dignidad intrínseca y de los derechos iguales e inalienables de todos los miembros de la familia humana;
+Totu sos èsseres umanos naschint lìberos e eguales in dinnidade e in deretos. Issos tenent sa resone e sa cussèntzia e depent operare s'unu cun s'àteru cun ispìritu de fraternidade.
+Пошто је признавање урођеног достојанства и једнаких и неотуђивих права свих чланова људске породице темељ слободе, правде и мира у свету;
+Pošto je priznavanje urođenog dostojanstva i jednakih i neotuđivih prava svih članova ljudske porodice temelj slobode, pravde i mira u svetu;
+Nande nyaacuquia ramo mose, mbae mo aba mbecoteã arõneãnte i jachõ nandere, nande resenda rese.
+Wiin we naa ñoowaa na adna, den fop mbodu no ke war na oxnu refna na den a jega o ngalaat umpi yiif um, le mbarin o meƭtootaa baa mbaag o ñoow den fop no fog.
+kwatiswa ngekubakhona ngekwemvelo kwesitfunti sebuntfu, nekulingana lokufananako, nangekuba nemalungelo langenakwemukwa noma langenakutsatfwa kulelo nalelo lilunga lelingumndeni webuntfu, konkhe loku‐ke kungumgogodla noma kusisekelo senkhululeko, sekwenta lokulungile nesekuba nekuthula emhlabeni wonkhe jikelele,
+GUNGUNO yimanyikile giki ikujo lya ng’wa munhu na sekge ya banhu muwelelo hu shili jandije ja wiyabi, sekge na mhola ya welelo,
+Dumasar ku ayana timbangan yen pangakuan kana ayana martabat alamiah katut hak-hak anu sarua ti sakumna anggota kulawarga manusa nu dasarna kamerdikaan, kaadilan jeung perdamaian di dunya.
+Adamadie birin barixinɛ e lan yɛtɛralui kui, yɛtɛ kolonyi nun yɛtɛ suxu kima. Fondoe nun faxamui na e bɛ boresuxu kima bariboreya fanyi kui.
+Ha uwafiki amba mukuɓalio wa sheo wahuswiana na watru piya wapanga udjama wa shi ɓinadamu, na wa zihaki zao zilio sawa wala kazitriliha rahani, urendreha ɗe musingi wa unafasi,na wa haki, na wa amani hari mwa lidunia ;
+Enär erkännandet av det inneboende värdet hos alla medlemmar av människosläktet och av deras lika och oförytterliga rättigheter är grundvalen för frihet, rättvisa och fred i världen,
+Kwa kuwa kukiri heshima ya asili na haki sawa kwa binadamu wote ndio msingi wa uhuru, haki na amani duniani,
+I te fa'ari'i i te fa'ati'amā o te ihomana tumu o te mau mero tā'āto'a o te nuna'a ta'ata e i to ratou ato'a ti'amanara'a 'aifaito e te tūtu'u-mana-'ore 'ei papa no te orara'ati'amā, no te orara'a-'aifaro e no te hau i roto i teie nei ao, e ti'a ai,
+வாழ்வதற்கும், சுதந்திரத்திற்கும் பாதுகாப்பிற்கும் சகலரும் உரிமையுடையோராவர்.
+Кешелек гаиләсенең бөтен әгъзаларына хас булган тигез һәм аерылгысыз хокукларны һәм кеше дәрәҗәсен тануның гаделлек һәм гомуни тынычлыкның нигезе икәнең истә тотып,
+Ti ɖo kɛnyɛ kɛ tú ɖɛɛ te kɛ sɔkɛsɔkɛ yi bo kɛ kutenku naati tipiiti timɔũ, ɖɛ tú omɔũ yi ɖo nkɛ ɖi otɔu muwɛ̃rimu ŋo kpɛrɛ yĩnkɛ,
+Ngẽxguma nabuxgu i duü̃xü̃gü rü guxü̃ma nawüxigu, rü tataxuma ya texé ya togüarü yexera ixĩsẽ. Rü guxü̃ma naxããẽgü rü ngẽmaca̱x rü name nixĩ na nügümaã namecümaxü̃ ĩ guxü̃ma ĩ duü̃xü̃gü.
+మానవకుటంబమునందలి వ్యక్తులందరికిని గల ఆజన్మసిద్ధమైన ప్రతిపత్తిని, అనన్యాక్రాంతములగు సమానస్వత్వములను అంగీకరించుట ప్రపంచమున స్వాతంత్ర్య, న్యాయ, శాంతుల స్థాపనకు పునాది యగును.
+Ɔwa ta salata kʌsɔthnɛ ʌyiki a komʌnɛ aŋ fəm akəpet, ɔwa yi ʌmari məthənʌnɛ a komʌnɛ ŋa‐e, ŋa yi ʌŋgbeth ŋa rʌwankom, mʌlompi, yi mʌthɔfəl ka nɔru.
+Hanesan hatene tuir dignidade ho direitu ema hotu hanesan membru familia humanidade nia, ne'e hanesan hun ba liberdade, justisa ho damen iha mundu,
+Бо дарназардошти ин, ки этирофи қадру қимат ба ҳамаи аҳли башар хос буда, ҳуқуқи баробар ва дахлнопазири онҳо асоси озодӣ, адолат ва сулҳи умум аст;
+Sapagkat ang pagkilala sa katutubong karangalan at sa pantay at di-maikakait na mga karapatan ng lahat ng nabibilang sa angkan ng tao ay siyang saligan ng kalayaan, katarungan at kapayapaan sa daigdig.
+ᜀᜅ ᜎᜑᜆ᜔ ᜅ ᜆᜂᜌ᜔ ᜁᜐᜒᜈᜒᜎᜅ ᜈ ᜋᜎᜌ ᜀᜆ᜔ ᜉᜈ᜔ᜆᜌ᜔ ᜉᜈ᜔ᜆᜌ᜔ ᜐ ᜃᜇᜅᜎᜈ᜔ ᜀᜆ᜔ ᜋ᜔ᜄ ᜃᜇᜓᜉᜆᜈ᜔᜶ ᜐᜒᜎᜌ᜔ ᜉᜒᜈᜄ᜔ᜃᜎᜓᜊᜈ᜔ ᜅ ᜃᜆ᜔ᜏᜒᜇᜈ᜔ ᜀᜆ᜔ ᜊᜓᜇ᜔ᜑᜒ ᜀᜆ᜔ ᜇᜉᜆ᜔ ᜋᜄ᜔ᜉᜎᜄᜌᜈ᜔ ᜀᜅ ᜁᜐᜆ᜔ ᜁᜐ ᜐ ᜇᜒᜏ ᜅ ᜉᜄ᜔ᜃᜃᜉᜆᜒᜇᜈ᜔᜶
+โดยที่การยอมรับนับถือเกียรติศักดิ์ประจำตัว และสิทธิเท่าเทียมกันและโอนมิได้ของบรรดา สมาชิก ทั้ง หลายแห่งครอบครัว มนุษย์เป็นหลักมูลเหตุแห่งอิสรภาพ ความยุติธรรม และสันติภาพในโลก
+โดยที่การยอมรับศักดิ์ศรีแต่กำเนิด และสิทธิที่เท่าเทียมกันและที่ไม่อาจเพิกถอนได้ของสมาชิกทั้งมวลแห่งครอบครัวมนุษยชาติ เป็นพื้นฐานแห่งอิสรภาพ ความยุติธรรม และสันติภาพในโลก
+ኦብ ዓለም ንናይ ኩሎም ሰባት ተፈጥሮኦዊ ክብሪትን ንማዕሪን ዘይገሃሱን ሰብኦዊ መሰላትን ምቕባል መሰሪት ነፃነት፣ ፍትሕን ሰላምን ስለ ዝኾነ፣
+Er i fe er, icivir man mkpeiyol u ior mba ken tsombor u umace ka imaagh ki mlu u kpan ga man mer u ijir sha mimi man bem u tar cii,
+Lov nier cov qiv nier yifxit cenryanr nier longv qinrnief xief nier zuntyanr nier pinrdenv nier buryir nier qianrlif cenrssenf, mef bartir zifyour, zenfyif nier horpinr nier jitcuv,
+Bə insoni avlodon həmməy xasbıə ləyoğətə fikfamon iyən çəvon bərobərbıə, yəndıku conıbə həxon zıne - ozodəti, ədoləti iyən sulhbeyəti əsosinə şərtbe bə nəzə seədə;
+Beju pamapa cristianu cuana d'ei ai papú yapuji, mesa cuara peje jenetia ecuinanani jenetia beju saida bataji tupu pai cama.
+Cha'ayi qaỹaỹateeta de'eda huesochiguii nataxac, qataq da huo'o ca qai'ot ỹaỹamaqchiguii, qataq da nlagaxayic mayi huetalec ana 'alhua, chigoqchigui, qataq da 'eetec da qaica da huo'o ca napacalec ca lỹa, huo'otaq da qaỹacona ca lalamaxat i 'oonolec 'enauac na shiỹaxauasat.
+Bantu boonse balazyalwa kabaangulukide alimwi kabeelene alimwi akwaanguluka kucita zyobayanda. Balazyalwa amaanu akuyeeya, aakusala alimwi beelede kulanga bambi mbuli banabokwabo.
+Wax na’xi ja sijpanu’b’ali, ja lekilali sok ja lamaneli ja b’a lu’um k’inali tini wax tax-a ja yajni wax na’ji ja junotikxta-i ki’b’analtik ja b’a lu’um k’inali.
+Ko e me’a ‘i he mahino ko e ngeia fakaenatula pea mo e tatau mo ta’eue’ia ‘a e ngaahi totonu ‘a e kotoa ‘o e kau memipa ‘o e famili ‘o ha’a tangata ko e fakava’e ia ‘o e tau’ataina, fakamaau totonu mo e melino ‘i he mamani,
+Wakg lakch'ixkuwin talakgawan nak ka'unin niti ka'akgch'apawalinit nachuna wakg takg'alhi ixtamaxanatkan chu tu kaminini, je'e wanp'utun xlakata wakg talakpuwanan, talalakgk'atsan liwakg, talakask'ini xlakata wakg natalamakgtaya.
+Long luksave olsem olgeta manmeri mas igat respek, na olgeta manmeri long dispela graun igat wankain raits long bihainim laik bilong ol, long gat lo na oda na gat gutpela sindaun.
+Namutu ‘chañono tisopkoriono tiuchkono ene tkutkokono to natsï ‘ok ‘revono ene tkírono ene, tkosono oypuka takoyemo to tjicha ene naemotgienena, najikpuigiapo nakchugikoko ma etona ene ma ‘pona.
+Go ntse jalo gore kamogelo ya tlhago ya seriti le tekatekano le ditshwanelo tse di sa amologanngweng tsa ditokololo tsotlhe tsa losika lwa motho ke motheo wa kgololosego, bosiamisi le kagiso mo lefatseng.
+Hi ku xixima le svaku a ku hlonipha ka lisima ni tinfanelo leti ti lumbaka a lixaka la ximunhu y ndlela yò sungula leyi yi fanelaka ku landziwa a ku kota ku a vanhu va hanya è nkhululekeni, hi kurhula ni ku fana à misaveni;
+Tanihileswi ku tekeriwaka enhlokweni xindzhuti xa ntumbuluko na tifanelo leti nga susekiki eka munhu un’wana na un’wana leswi ku nga swona tshaku kumbe masungulo ya ntshuxeko, vululami na ku rhula emisaveni,
+Mitiparini eski jánguarhikua, jurhimbekua ka no jupiperakua parhakpeni jimbo jupikuarhisïndi jeioperakua jurhimbitku jangueri ka no ambe atarantskueri iamindu majku anapuecheri,
+Баш ассемблея әхлиумумы парахатчылыгың, адалатлылыгың ве азатлыгың эсасы болуп дурян адамзат машгаласының агзаларының хеммесине махсус болан мертебесини, дең дереҗели ве айрылмаян хукукларыны гөз өңүнде тутуп,
+Adamzat kowmunyň agzalaryna deň derejede degişli mertebäniň we olaryň deň we aýrylmaz hukuklarynyň ykrar edilmeginiň azatlygyň, adalatyň hem‐de ählumumy dynçlygyň esasy bolup durýandygyny göz öňünde tutup; we
+İnsanlık ailesinin bütün üyelerinde bulunan haysiyetin ve bunların eşit ve devir kabul etmez haklarının tanınması hususunun, hürriyetin, adaletin ve dünya barışının temeli olmasına,
+Кижи төрелгетен аймааның бүгү кежигүннериниң кижи мөзүзүн, оларның дең болгаш казып болбас эргелерин хүлээп көөрү хосталганың, чөптүг чоруктуң база бүгү-ниити тайбыңның үндезини болурун кичээнгейге албышаан; база
+Si’ch alel que kolemajel, lekilal y machlejel ta spejel balumile stsak spuersá va’ak’in si’ch a’k’el ta mu’k k’ux-elan yanetik stalel skuxijik ju jun kuxlejel ta spejel balumile.
+Te jkich´tik ta muk´ te jkuxlejaltik ta jujun tul yu´un jich ya jkoltebatika, sok yu´un pajalotik jpisiltika yu´un jich lek ya jk´anbatika ta spamlel k´inal. Ja´ into jajch´em tulan sk´oplal ta jun, te a yich´elotikix ta wenta te bit´il ayotik jujun tul, sok te pajaluk ya yak´botik tu´untestik te beluk ay jku´untike, sok ja ya jk´antik te yakuk yak´botik jtukeltik te bit´il ya jk´antik xkuxinotike.
+Imi asmussen n lḥwerma i ttalasen akkw yâggalen n twachult talsawt d yizerfan n sen yemsawan, d nitni i d llsas n tlelli, taghdemt akkw d- tifrat deg wmadal (di ddunit).
+ⵉⵎⴷⴰⵏⴻⵏ, ⴰⴽⴽⴻⵏ ⵎⴰ ⵍⵍⴰⵏ ⵜⵜⵍⴰⵍⴻⵏ ⴷ ⵉⵍⴻⵍⵍⵉⵢⴻⵏ ⵎⵙⴰⵡⴰⵏ ⴷⵉ ⵍⵃⵡⴻⵕⵎⴰ ⴷ ⵢⵉⵣⴻⵔⴼⴰⵏ-ⵖⵓⵔ ⵙⴻⵏ ⵜⴰⵎⵙⴰⴽⵡⵉⵜ ⴷ ⵍⴰⵇⵓⴻⵍ ⵓ ⵢⴻⵙⵙⴻⴼⴽ ⴰⴷ-ⵜⵉⵍⵉ ⵜⴻⴳⵎⴰⵜⵜ ⴳⴰⵔ ⴰⵙⴻⵏ.
+Yansan a’di ita monṯel sho’ka ’cesh mo gom wathimpa en’thi mo mmota gi tom piti jin cila a’di mo dhali mmomii to ka p̱ara p̱o/ mo. E bwamani kuŋ gu’b piti mo e moŋḵa’b jin ’konu ki ’kus mo dhali gom moŋ’ko ki ’dantar mo dhali ’ko ki moŋḵu’th is mo e bwamani ’kwani gi mony’cesh mo.
+ئىنسانلار ئائىلىسىنىڭ بارلىق ئەزالىرنىڭ ئۆزىگە خاس ئىززەت-ھۆرمىتىنى شۇنىڭدەك ئۇلارنىڭ باراۋەر ۋە تەۋرەنمەس ھوقۇقىنى ئەتراپ قىلىشنىڭ دۇنياۋى ئەركىنلىك، ھەققانىيەت ۋە تىنچلىقنىڭ ئاساسى ئىكەنلىكى،
+insanlar ailisining barliq ezalirining özige xas izzet-hörmitini shuningdek ularning barwer we tewrenmes hoquqini etrap qilishning dunyawi erkinlik, heqqaniyet we tinchliqning asasi ikenliki.
+Беручи до уваги, що визнання гідності, яка властива всім членам людської сім'ї, і рівних та невід'ємних їх прав є основою свободі, справедливості та загального миру; і
+Okukolela ukulihiso ekalo lityamela kovimata mata vyepata lyomanu kwenda omoko yasoka kwavosi. Kwenda yesunga yilinga ombembwa yimwe yapana yesunga kwenda yombembwa v’olwali.
+Satiin, cachaauru raite ne rauhi. Nii jaun, nainihei chaque ereein nihacane jaannu, jiniiquiin, raotojoeein, ita cailichanaa coauquelanaala, rauhij iriin nenaa j erichaache ne. Nitohanai coitucuhin neniha cachaauruna jaunte, ita cailichairiin nihane, ichaoore cachaauru. Nii jaunna, neruujiha saain, itolere cachauru ne jerichaanu; itolere raotojoeein ichaohin aúiihaneein, niicha esenetai esenetaain, niicha coacui que ereerejeein, naojoaain niha cachaauru ne jerichaanu.
+چونکہ ہر انسان کی ذاتی عزت اور حرمت اور انسانوں کے مساوی اور ناقابلِ انتقال حقوق کو تسلیم کرنا دنیا میں آزادی، انصاف اور امن کی بنیاد ہے،
+چونکہ ہر انسان کی ذاتی عزت اور حرمت اور انسانوں کے مساوی اور ناقابلِ انتقال حقوق کو تسلیم کرنا دنیا میں آزادی، انصاف، اور امن کی بنیاد ہے،
+Инсон оиласи барча аъзоларига ҳос бўлган қадр‐қиммат ҳамда уларнинг тенг ва ажралмас ҳуқуқларини тан олиш эркинлик, адолат ва ялпи тинчликнинг асоси бўлишини эътиборга олиб,
+Inson oilasi barcha aʼzolariga hos boʻlgan qadr‐qimmat hamda ularning teng va ajralmas huquqlarini tan olish erkinlik, adolat va yalpi tinchlikning asosi boʻlishini eʼtiborga olib,
+ꕪꘋ ꖷ ꗞꔧ ꕀꔤ ꔻꔤ ꔤ ꗃꗡ ꖸꕊ ꗪꗡ ꔻꔤꘂ ꕮ, ꘃꖷ ꕉ ꗋꘋ ꕉꕜꕮ ꔔꘋ, ꔧ ꘃꖷ ꗞꗢ ꗬꗡ ꗏ ꕪꘋꔕ ꖷ ꕉ ꕞ ꗓꔒ ꗪ ꗞꗢ ꕚ ꗋꖺꕒꕌ ꖷ ꗞ ꔇꔀ ꖴꘋ ꕉ ꗃꕎ ꕉ ꕸꖃ (ꗞ ꔇꔀ ꖴꘋ ꕉ ꕮ ꕒꔤꕩ ꕉ ꕞ), ꕉ ꕎ ꔳꕩ ꖃꘋ ꖨꕮꕊ ꖏ ꖴꕮ ꕪ ꕞ ꖏꕎ, ꔧ ꕃ ꔳ ꕚꘋꔕꔀ, ꔧ ꖴꗷ ꕢꕮ ꕞ ꖏꕎ ꖦꖕꕰꕊ ꕮ,
+Considarà che el reconosimento de ła dinjità inerente a tuti i menbri de ła fameja umana e de i só deriti, conpanji e inałienàbiłi, el costituise el fondamento de ła łibartà, de ła justisia e de ła paze inte’l mondo;
+Vhunga u ḓivhea ha u dzhiela nṱha lwa mvele ya tshirunzi tsha muthu na ndingano na pfanelo dza vhathu vhoṱhe zwi murango wa mbofholowo, vhulamukanyi na mulalo ḽifhasini,
+Sa izwo u ḓivhea ha u dzhiela nṱha lwa mvele ya tshirunzi tsha muthu na ndingano na pfanelo dza vhathu vhoṱhe zwi murango wa mbofholowo, vhulamukanyi na mulalo ḽifhasini,
+Ottes homaitusehe, miše mez’kundan kaikiden ühtnikoiden arvokahuden i ühthižiden oiktuziden tundustamine oma valdan, oiktuden, mirun alandusen; i
+Với nhận thức rằng:
+役承認人品本𣎏、各權平等吧空體㳻𢴐𧵑每成員𥪝家庭人類羅基礎朱自由、公平吧和平𨕭世界、
+Okhala wira osaamiha n’edignidade ya kunla pinatamu n’editeito sawe soolikana ni sakhwawe eri variyari wa eliberdade, wa esaria ni murettele mulumwenkuni;
+Tungod han pagkilal-a nga an tiunay nga dignidad ug katpong ngan diri-maiwasan nga mga katungod hadton mga kaapihan kanan tawo pamilya amo an pinatatamakan han katalwasan, hustisya kalinawan han kalibutan;
+Tos lès-omes vinèt-st-å monde lîbes, èt so-l'minme pîd po çou qu'ènn'èst d'leu dignité èt d'leus dreûts. I n'sont nin foû rêzon èt-z-ont-i leû consyince po zèls, çou qu'èlzès deût miner a s'kidûre onk' po l'ôte tot come dès frés.
+Doomi aadama yépp danuy juddu, yam ci tawfeex ci sag ak sañ-sañ. Nekk na it ku xam dëgg te ànd na ak xelam, te war naa jëflante ak nawleen, te teg ko ci wàllu mbokk.
+鉴于人类社会个成员侪有个固有尊严脱仔平等个脱仔勿移个权利承认，是世界自由、正义脱仔和平个基础，
+Yiriba na bà sikindo dare bà mɛɛri, da seena yirimma mii bà ta da i nɛki bà tɔɔba.
+Njengoko iimfanelo zesidima soluntu semvelo kunye neemfanelo zoluntu‐jikelele olungenakunikelwa olusisisekelo senkululeko, ubulungisa noxolo emhlabeni.
+De na sɛ we nabiina ŋwea de logo baŋa chega chwoŋa wadɛ maama kugu zege logo maama wopwolo, de chega de yezura baŋa ne.
+VUTYUVACHU RAMU JIRYA: rirvatidye vichasara nijyanvay jmurvasavay, samivye jarye, jiryatiy runuchara nutityumiy samiy riñecho, vurvama datya itjau jiryatiy vurvupedamusiy vuvyta rirvatidye jnuy tjau nijynvay samiy vuñecho;
+Aga ni maufulu gakasapagwa nago mundu jwalijose gigalembekwe ni chiwanja cha United Nations mumkamulano wakolanjikwa Universal Declaration of Human Rights.
+Bochan ni ngan nang ni gubine gidii mabee mabay mattʼawen, meere nge taareb mattʼaw dad ngemang likʼikane puf rogon, nga gazon taab motochiyel nge gapas u faileng,
+היות װי דער סאַמער גרונט פֿון פֿרײַהײט, יושר, און שלום אױף דער גאָרער װעלט באַשטײט פֿון אָנערקענען דעם תּוכיקן כּבֿוד און די גלײַכע און ניט־איבערטראָגלעכע רעכט פֿון אַלע מיטגלידער פֿון דער מענטשישער משפּחה,
+Көдэҥ тэн - ньидитэ бандьэ параԝааньэрэҥ тудэ чуҥдэн ньилдьилэк эннулҥинь-мэдьуолнуни. Көдэҥ энмун чундэ мэ льэй, таатльэр лукундьии ньинэмдьийилпэ дитэ эннуйуол-мораԝньэҥи.
+Bí ó ti jẹ́ pé ṣíṣe àkíyèsí iyì tó jẹ́ àbímọ́ fún ẹ̀dá àti ìdọ́gba ẹ̀tọ́ ṭí kò ṣeé mú kúrò tí ẹ̀dá kọ̀ọ̀kan ní, ni òkúta ìpìlẹ̀ fún òmìnira, ìdájọ́ òdodo àti àlàáfíà lágbàáyé,
+Сив яʼ латдан илена ненэця эт амгари тэнзʼ ӈэвта ӈод тнянанту соямариханта нгоб пирсавна илеванзь таславы, ет хибяри ненэць права вули малангэ ӈоб пирс.
+Tuláakal wíinik ku síijil jáalkʼab yetel keet u tsiikul yetel Najmal Sijnalil, beytun xan naʼataʼan sijnalil yetel noʼojaʼanil u tuukuloʼ, kʼaʼabet u bisikuba bey láaktzilil yetel tuláakal u baatzileʼ.
+鉴于对人类家庭所有嘅成员固有尊严同埋佢哋嘅平等嘅兼不移嘅权利嘅承认，係世界自由、正义同埋和平嘅基础，
+Mammui sehuepshëuja, bëchuta lëtta shunñeja calibajti dulaniti lijutishcutase, cürús imbëtëya ibaau. Achuta emejmesh pujti tandyuju ana buibu.
+Xa ndob kan lu ngak, xa yent ndob xa yuy kinó riet kuan ngui, ba ndob diti kino kuan nlas xa gak tib par mien guets;
+1- Ha mwakinisho ukaya ho ukubali ye sheo shaho wo ubinadamu piya pvamwedja ne ze haki za wadjibu zaho usawa, zahao, uwo ndo mshindzi waho uhuria, no mlidzanyiso haki, ne amani yahe duniya kamili.
+ⵍⵍⵉⵖ ⵜⴳⴰ ⵜⵓⴽⵣⴰ ⵏ ⵓⵍⵍⴰⵍⵓ ⵏ ⴽⴰⵢⴳⴰⵜ ⵢⴰⵏ ⵖ ⵜⴰⵡⵊⴰ ⵜⴰⵏⴰⴼⴳⴰⵏⵜ ⴷ ⵓⵎⴳⵉⴷⴷⵉ ⵏ ⵉⵣⵔⴼⴰⵏ ⵏⵏⵙⵏ ⵜⵉⵔⵙⴰⵍ ⵏ ⵜⴷⵔⴼⵉⵜ ⴷ ⵜⵣⵔⴼⵜ ⴷ ⵓⴼⵔⴰ ⵖ ⵓⵎⴰⴹⴰⵍ.
+Kawiriaja kayapuina ichaukui ta nuka pucha panicha kupanimajicha cha nuka nishima ikicha kiniana panicha tamanuka kanata ikimajicha.
+Zi'cy na:a dignidaa deree'ch nah x:te:e' ra'ta' bu:unny gax:lyuh nih na:a que'ihty zi:e'd libertaa, justi'isy, cëhnn pa's na:a pahr ga'crih rreconoseer,
+Ngokunjalo ukwamukelwa ngokuzuzwa kwesithunzi samalungelo alinganayo najwayelekile awowonke amalunga omndeni wesintu kuyisisekelo senkululeko, sobulungiswa noxolo emhlabeni,

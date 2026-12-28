@@ -1,3 +1,5 @@
+use std::str::FromStr;
+
 use sawe::tokio;
 
 
@@ -25,48 +27,24 @@ async fn main() -> anyhow::Result<()> {
 
     let engine = verbaflow::VerbaFlow::new(
         model_path,
-        verbaflow::Provider::Gemma31bIt
+        verbaflow::Provider::Qwen3508b
     ).await?;
 
     println!(
         "All Languages Supported: {:?}",
         engine.list()
     );
- 
-    println!(
-        "Translation: {}",
-        engine.translate("Hello my Friend.", "English", "German").await?
-    );
 
-    println!(
-        "Translation: {}",
-        engine.translate("Hello my Friend.", "English", "Arabic").await?
-    );
+    let input = "Hello my Friend.";
+    let source = verbaflow::Language::from_str("en")?;
+    //let source = verbaflow::Language::from_str("English")?;
 
-    println!(
-        "Translation: {}",
-        engine.translate("Hello my Friend.", "English", "Spanish").await?
-    );
+    //for target in engine.list_raw() {
+    //    println!("{} -> {} -> {}", source.code(), target, engine.translate(input, source.code(), target).await?);
+    //}
 
-    println!(
-        "Translation: {}",
-        engine.translate("Hello my Friend.", "English", "Hindi").await?
-    );
-
-    println!(
-        "Translation: {}",
-        engine.translate("Hello my Friend.", "English", "Polish").await?
-    );
-
-    println!(
-        "Translation: {}",
-        engine.translate("Hello my Friend.", "English", "Russian").await?
-    );
-
-    println!(
-        "Translation: {}",
-        engine.translate("Hello my Friend.", "English", "Turkish").await?
-    );
+    
+    println!("{} -> {} -> {}", source.code(), engine.list_raw().first().unwrap(), engine.translate(input, source.code(), engine.list_raw().first().unwrap()).await?);
 
 
     Ok(())
