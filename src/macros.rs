@@ -2,7 +2,7 @@
 /// [`Template::BLANK`](crate::Template::BLANK). Usable in `const` items.
 ///
 /// ```
-/// use translation_templates::{template, user, Template};
+/// use verbaflow::{template, user, Template};
 ///
 /// const MINE: Template = template! {
 ///     provider: "Mine",

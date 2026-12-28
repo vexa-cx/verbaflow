@@ -59,7 +59,7 @@ pub struct Request<'a> {
 /// Which message set to use.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Variant {
-    /// `messages`, else `raw_prompt`, else `input`.
+    /// `messages`, else `raw_prompt`.
     #[default]
     Default,
     /// `messages_for_chinese_pairs`.
@@ -75,8 +75,6 @@ pub enum Prompt {
     Chat(Vec<ChatMessage>),
     /// Send to a completions endpoint.
     Raw(String),
-    /// Encoder input of a sequence-to-sequence model.
-    Seq2Seq(String),
 }
 
 /// Replaces all placeholders in a single pass, so inserted values are never expanded again.
@@ -129,7 +127,7 @@ fn fill_messages(messages: &[Message], request: Request<'_>) -> Vec<ChatMessage>
         .collect()
 }
 
-fn check(request: Request<'_>) -> Result<(), RenderError> {
+pub(crate) fn check(request: Request<'_>) -> Result<(), RenderError> {
     let values = [
         request.source_language,
         request.target_language,
@@ -149,8 +147,7 @@ impl Template {
         let chat = |m: &[Message]| (!m.is_empty()).then(|| Prompt::Chat(fill_messages(m, request)));
         match variant {
             Variant::Default => chat(self.messages)
-                .or_else(|| self.raw_prompt.map(|p| Prompt::Raw(fill(p, request))))
-                .or_else(|| self.input.map(|p| Prompt::Seq2Seq(fill(p, request)))),
+                .or_else(|| self.raw_prompt.map(|p| Prompt::Raw(fill(p, request)))),
             Variant::ChinesePair => chat(self.messages_for_chinese_pairs),
             Variant::Baseline => chat(self.messages_baseline),
         }
@@ -200,7 +197,6 @@ impl Provider {
         Ok((!messages.is_empty()).then(|| fill_messages(messages, request)))
     }
 }
-
 
 /// Errors from rendering a template.
 #[derive(Debug)]
