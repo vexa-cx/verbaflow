@@ -72,7 +72,7 @@ async fn main() -> anyhow::Result<()> {
         .arg(arg!(--provider <PROVIDER> "Provider Model (default: Qwen3508b)"))
 
         .arg(arg!(--from <LANGUAGE> "Source language (default: auto)"))
-        .arg(arg!(--to <LANGUAGE> "Target language (default: first listed language)"))
+        .arg(arg!(--to <LANGUAGE> "Target language (default: system language)"))
 
         .arg(arg!(--cwd <PATH> "working dir where models and cache get saved (default: current working dir shell starts)"))
 
@@ -125,9 +125,8 @@ async fn main() -> anyhow::Result<()> {
         };
     }
 
-    let locale = sys_locale::get_locale().unwrap_or_else(|| String::from("en-US"));
     let source = args.get_one::<String>("from").map(String::as_str).unwrap_or(if input.is_some() { "auto" } else { "en" });
-    let target = args.get_one::<String>("to").map(String::as_str).or_else(|| Some(&locale)).ok_or_else(|| anyhow::anyhow!("specify a target with --to"))?;
+    let target = args.get_one::<String>("to").map(String::as_str).or_else(|| Some(&sys_locale::get_locale().unwrap_or_else(|| String::from("en-US")))).ok_or_else(|| anyhow::anyhow!("specify a target with --to"))?;
     let streaming = args.get_one::<bool>("stream").map(|b| *b).unwrap_or(false);
 
     match input {
