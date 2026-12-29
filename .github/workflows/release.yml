@@ -230,7 +230,7 @@ jobs:
             cpu|openmp|metal)
               "package/$exe" --help
               "package/$exe" --models > models.tsv
-              grep -q '^EuroLlm9b' models.tsv ;;
+              grep -qw 'EuroLlm9b' models.tsv ;;
           esac
 
       - name: Package
