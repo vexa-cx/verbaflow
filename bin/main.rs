@@ -126,7 +126,9 @@ async fn main() -> anyhow::Result<()> {
     }
 
     let source = args.get_one::<String>("from").map(String::as_str).unwrap_or(if input.is_some() { "auto" } else { "en" });
-    let target = args.get_one::<String>("to").map(String::as_str).or_else(|| Some(&sys_locale::get_locale().unwrap_or_else(|| String::from("en-US")))).ok_or_else(|| anyhow::anyhow!("specify a target with --to"))?;
+
+    let sys_locale_str = sys_locale::get_locale().unwrap_or_else(|| String::from("en-US"));
+    let target = args.get_one::<String>("to").map(String::as_str).or_else(|| Some(sys_locale_str.as_str())).ok_or_else(|| anyhow::anyhow!("specify a target with --to"))?;
     let streaming = args.get_one::<bool>("stream").map(|b| *b).unwrap_or(false);
 
     match input {
