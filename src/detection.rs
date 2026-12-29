@@ -13,9 +13,6 @@ impl VerbaFlow {
         if !text.chars().any(char::is_alphabetic) {
             return Ok(None);
         }
-        if let Some(language) = Language::detect(text) {
-            return Ok(Some(language));
-        }
         let Some(messages) = messages else {
             return Ok(None);
         };
@@ -34,6 +31,10 @@ impl VerbaFlow {
     }
 }
 
+
+
+
+
 fn parse_detection(output: &str) -> Option<Language> {
     // Match the entire answer against the registry. Never insert arbitrary
     // generated text into a translation prompt.
@@ -44,28 +45,10 @@ fn parse_detection(output: &str) -> Option<Language> {
     Language::parse_from(label)
 }
 
-impl Language {
-    /// Detect a language without loading a model. Returns `None` if local
-    /// detection is inconclusive, including for empty or nonlinguistic input.
-    pub fn detect(text: &str) -> Option<Self> {
-        if !text.chars().any(char::is_alphabetic) {
-            return None;
-        }
-        let info = whatlang::detect(text)?;
-        // Short messages can fall below Whatlang's confidence threshold.
-        // Accept a lower-confidence result only with independent agreement.
-        if !info.is_reliable()
-            && info.lang().code() != whichlang::detect_language(text).three_letter_code()
-        {
-            return None;
-        }
-        match info.lang() {
-            whatlang::Lang::Cmn => Some(Language::Chinese),
-            whatlang::Lang::Pes => Some(Language::Persian),
-            lang => Language::parse_from(lang.code()),
-        }
-    }
-}
+
+
+
+
 
 pub(super) fn source_label(provider: Provider, language: Language) -> Result<&'static str, Error> {
     if let Some(label) = language.provider_value_for_prompt(provider.template().languages, false) {

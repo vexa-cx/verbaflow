@@ -19,8 +19,6 @@ pub struct Template {
     pub placeholders: Option<&'static str>,
     /// Default chat messages; empty if the model has none.
     pub messages: &'static [Message],
-    /// Chat messages for pairs that involve Chinese.
-    pub messages_for_chinese_pairs: &'static [Message],
     /// Chat messages without the added system prompt.
     pub messages_baseline: &'static [Message],
     /// Full prompt string for a completions endpoint.
@@ -52,7 +50,6 @@ impl Template {
         format: "",
         placeholders: None,
         messages: &[],
-        messages_for_chinese_pairs: &[],
         messages_baseline: &[],
         raw_prompt: None,
         stop: &[],

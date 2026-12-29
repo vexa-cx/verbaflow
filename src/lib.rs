@@ -1,6 +1,8 @@
 //! Translate locally, stream generated text, and identify the source language.
 
+#[cfg(feature = "cache")]
 mod cache;
+
 mod detection;
 mod downloader;
 mod engine;
@@ -13,7 +15,9 @@ mod render;
 mod streaming;
 mod template;
 
+#[cfg(feature = "cache")]
 pub use cache::*;
+
 pub use engine::Engine;
 pub use futures_util::StreamExt;
 pub use language::*;
@@ -22,18 +26,39 @@ pub use render::*;
 pub use streaming::TranslationStream;
 pub use template::*;
 
+use llama_cpp_2::{LogOptions, send_logs_to_tracing};
 use rig::{AgentRunner, message::Message as RigMessage};
+
 use std::path::Path;
 
+
+
+
+
+
+
+
+
+
+
+
 pub struct VerbaFlow {
+    #[cfg(feature = "cache")]
     cache: Cache,
+
     engine: Engine,
 }
 
 impl VerbaFlow {
     pub async fn new(path: impl AsRef<Path>, provider: Provider) -> Result<Self, Error> {
+
+        // disable llama.cpp logging
+        send_logs_to_tracing(LogOptions::default().with_logs_enabled(false));
+
         Ok(Self {
+            #[cfg(feature = "cache")]
             cache: Cache::new(),
+
             engine: Engine::new(path, provider).await?,
         })
     }
@@ -46,11 +71,13 @@ impl VerbaFlow {
         self.engine.provider.template().languages
     }
 
+    #[cfg(feature = "cache")]
     /// The compressed translation cache shared by both translation methods.
     pub fn cache(&self) -> &Cache {
         &self.cache
     }
 
+    #[cfg(feature = "cache")]
     /// Configure expiration or persistence, or compact the translation cache.
     pub fn cache_mut(&mut self) -> &mut Cache {
         &mut self.cache
@@ -90,7 +117,9 @@ impl VerbaFlow {
             .translation(text, source_language, target_language)
             .await?
         {
+            #[cfg(feature = "cache")]
             Translation::Cached(text) => Ok(futures_util::stream::iter([Ok(text)]).boxed()),
+
             Translation::Generate { key, prompt } => {
                 let events = self.run_prompt(prompt)?.stream();
                 Ok(streaming::text_only(events, &self.cache, key))
@@ -121,15 +150,20 @@ impl VerbaFlow {
             request.source_language = detection::source_label(provider, language)?;
         }
         let key = translation_key(provider, request)?;
-        let mut stored = Vec::new();
-        if self.cache.read_into(&key, &mut stored)? {
-            // Older caches may contain literal reasoning tags. Never replay
-            // them or reuse an answer that contained only a thinking block.
-            let stored = String::from_utf8(stored)?;
-            if let Ok(clean) = output::clean(&stored) {
-                return Ok(Translation::Cached(clean));
+
+        #[cfg(feature = "cache")]
+        {
+            let mut stored = Vec::new();
+            if self.cache.read_into(&key, &mut stored)? {
+                // Older caches may contain literal reasoning tags. Never replay
+                // them or reuse an answer that contained only a thinking block.
+                let stored = String::from_utf8(stored)?;
+                if let Ok(clean) = output::clean(&stored) {
+                    return Ok(Translation::Cached(clean));
+                }
             }
         }
+
         let prompt = provider.render(Variant::Default, request)?;
         Ok(Translation::Generate { key, prompt })
     }
@@ -141,7 +175,9 @@ impl VerbaFlow {
 }
 
 enum Translation {
+    #[cfg(feature = "cache")]
     Cached(String),
+
     Generate { key: Vec<u8>, prompt: Prompt },
 }
 
