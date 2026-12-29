@@ -1,5 +1,6 @@
 use clap::{Command, arg};
 use sawe::tokio;
+use std::path::PathBuf;
 use std::str::FromStr;
 use std::io::{self, Write};
 use verbaflow::{Content, Language, Provider, StreamExt, VerbaFlow};
@@ -39,23 +40,41 @@ async fn main() -> anyhow::Result<()> {
                 .requires("TEXT")
                 .conflicts_with_all(["from", "to", "cache"]),
         )
+
+        .arg(arg!(--stream "Enable Message streaming"))
+        .arg(arg!(--logs "Enable Logs"))
+        .arg(arg!(--cache "Enable Cache"))
+
         .arg(arg!(--provider <PROVIDER> "Provider Model (default: Qwen3508b)"))
+
         .arg(arg!(--from <LANGUAGE> "Source language (default: auto)"))
         .arg(arg!(--to <LANGUAGE> "Target language (default: first listed language)"))
-        .arg(arg!(--cache <FILE> "Save and reuse completed translations in a local file"))
+
+        .arg(arg!(--cwd <PATH> "working dir where models and cache get saved (default: current working dir shell starts)"))
+
         .get_matches();
 
     
-    let str_provider = args
-        .get_one::<String>("provider")
-        .map(String::as_str)
-        .unwrap_or("Qwen3508b");
-    let provider = Provider::from_str(str_provider)?;
+    let cwd = args.get_one::<String>("cwd").map(|a| PathBuf::from(a)).unwrap_or(std::env::current_dir()?.join("temp"));
+    if !cwd.exists() {
+        std::fs::create_dir_all(&cwd)?;
+    }
+
+
+    let logs = args.get_one::<bool>("logs").map(|b| *b).unwrap_or(false);
+    if logs {
+        tracing();
+    }
+
+    
+    let provider = args.get_one::<String>("provider").map(|a| Provider::from_str(a)).unwrap_or(Ok(Provider::Qwen3508b))?;
+
 
     if args.get_flag("supported-models") {
         supported_models()?;
         return Ok(());
     }
+
 
     if args.get_flag("list") {
         for language in Language::from_codes(provider.template().languages) {
@@ -64,13 +83,65 @@ async fn main() -> anyhow::Result<()> {
         return Ok(());
     }
 
+    let model_path = cwd.join("models");
     let input = args.get_one::<String>("TEXT").map(String::as_str);
-    if args.get_flag("detect") {
-        let detected = input.and_then(Language::detect);
-        println!("{}", detected.map_or("und", Language::code));
-        return Ok(());
+
+    let mut engine = VerbaFlow::new(model_path, provider).await?;
+
+    let cache = args.get_one::<bool>("cache").map(|b| *b).unwrap_or(false);
+    if cache {
+        engine.cache_mut().set_persistent(cwd.join("verbaflow.cache"))?;
     }
 
+    let input = args.get_one::<String>("TEXT").map(String::as_str);
+
+    if args.get_flag("detect") {
+        match input {
+            Some(text) => {
+                let language = engine.detect_language(text).await?;
+                match language {
+                    Some(lang) => {
+                        println!("{}", lang.code());
+                        return Ok(());
+                    },
+                    None => anyhow::anyhow!("could not detect language"),
+                }
+            },
+            None => anyhow::anyhow!("add your text to translate."),
+        };
+    }
+
+    let locale = sys_locale::get_locale().unwrap_or_else(|| String::from("en-US"));
+    let source = args.get_one::<String>("from").map(String::as_str).unwrap_or(if input.is_some() { "auto" } else { "en" });
+    let target = args.get_one::<String>("to").map(String::as_str).or_else(|| Some(&locale)).ok_or_else(|| anyhow::anyhow!("specify a target with --to"))?;
+    let streaming = args.get_one::<bool>("stream").map(|b| *b).unwrap_or(false);
+
+    match input {
+        Some(text) => match streaming {
+            true => {
+                let mut stream = engine.translate_stream(text, source, target).await?;
+                while let Some(chunk) = stream.next().await {
+                    println!("{}", chunk?);
+                    io::stdout().flush()?;
+                }
+                println!();
+            },
+            false => {
+                let mut result = engine.translate(text, source, target).await?;
+                println!("{}", result);
+                io::stdout().flush()?;
+            },
+        },
+        None => eprintln!("set you text to translate. (verbaflow --from en --to de \"my text to translate\")"),
+    }
+
+    engine.cache().sync()?;
+    Ok(())
+}
+
+
+
+fn tracing() {
     let filter = tracing_subscriber::EnvFilter::try_from_default_env()
         .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("off"));
     tracing_subscriber::fmt()
@@ -79,34 +150,4 @@ async fn main() -> anyhow::Result<()> {
         .with_timer(tracing_subscriber::fmt::time::uptime())
         .with_env_filter(filter)
         .init();
-
-    let model_path = std::env::current_dir()?.join("temp").join("models");
-    let mut engine = VerbaFlow::new(model_path, provider).await?;
-
-    if let Some(path) = args.get_one::<String>("cache") {
-        engine.cache_mut().set_persistent(path)?;
-    }
-
-    let source = args
-        .get_one::<String>("from")
-        .map(String::as_str)
-        .unwrap_or(if input.is_some() { "auto" } else { "en" });
-
-    let locale = sys_locale::get_locale().unwrap_or_else(|| String::from("en-US"));
-    let target = args
-        .get_one::<String>("to")
-        .map(String::as_str)
-        .or_else(|| Some(&locale))
-        .ok_or_else(|| anyhow::anyhow!("specify a target with --to"))?;
-
-    let mut stream = engine
-        .translate_stream(input.unwrap_or("Hello my Friend."), source, target)
-        .await?;
-    while let Some(chunk) = stream.next().await {
-        print!("{}", chunk?);
-        io::stdout().flush()?;
-    }
-    println!();
-    engine.cache().sync()?;
-    Ok(())
 }

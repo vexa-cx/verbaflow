@@ -1,6 +1,6 @@
 [package]
 name = "verbaflow"
-version = "0.1.4"
+version = "0.1.5"
 edition = "2024"
 description = "Private, on-device machine translation for Rust with local LLMs, GGUF model support, automatic model downloads and GPU acceleration."
 keywords = [
@@ -41,8 +41,6 @@ openmp = ["rig-llama-cpp/openmp"]
 [dependencies]
 async-stream = "0.3"
 futures-util = "0.3"
-whatlang = "0.18"
-whichlang = "0.1.1"
 tracing = "0.1.45"
 tracing-core = "0.1.37"
 thiserror = "2.0.27"

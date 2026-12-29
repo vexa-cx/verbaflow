@@ -62,8 +62,6 @@ pub enum Variant {
     /// `messages`, else `raw_prompt`.
     #[default]
     Default,
-    /// `messages_for_chinese_pairs`.
-    ChinesePair,
     /// `messages_baseline`.
     Baseline,
 }
@@ -148,7 +146,6 @@ impl Template {
         match variant {
             Variant::Default => chat(self.messages)
                 .or_else(|| self.raw_prompt.map(|p| Prompt::Raw(fill(p, request)))),
-            Variant::ChinesePair => chat(self.messages_for_chinese_pairs),
             Variant::Baseline => chat(self.messages_baseline),
         }
     }
