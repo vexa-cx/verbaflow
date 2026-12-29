@@ -263,13 +263,24 @@ jobs:
             brew install libomp
             echo "OMP_ROOT=$(brew --prefix libomp)" >> "$GITHUB_ENV"
           else
-            # Homebrew on Intel installs x86_64 only, so unpack the ARM64 bottle.
-            brew fetch --force --bottle-tag=arm64_sequoia libomp
-            mkdir "$RUNNER_TEMP/omp"
-            tar -xzf "$(brew --cache --bottle-tag=arm64_sequoia libomp)" -C "$RUNNER_TEMP/omp" --strip-components=2
+            # Homebrew on Intel installs x86_64 only, so download the ARM64 bottle itself.
+            curl -fsSL --retry 3 https://formulae.brew.sh/api/formula/libomp.json -o "$RUNNER_TEMP/libomp.json"
+            url=$(jq -er '.bottle.stable.files.arm64_sequoia.url' "$RUNNER_TEMP/libomp.json")
+            sha=$(jq -er '.bottle.stable.files.arm64_sequoia.sha256' "$RUNNER_TEMP/libomp.json")
+            curl -fsSL --retry 3 -H 'Authorization: Bearer QQ==' "$url" -o "$RUNNER_TEMP/libomp.tar.gz"
+            echo "$sha  $RUNNER_TEMP/libomp.tar.gz" | shasum -a 256 -c -
+            mkdir -p "$RUNNER_TEMP/omp"
+            tar -xzf "$RUNNER_TEMP/libomp.tar.gz" -C "$RUNNER_TEMP/omp"
+            lib=$(find "$RUNNER_TEMP/omp" -name libomp.a -print -quit)
+            if [[ -z $lib ]]; then
+              echo "::error::No libomp.a in the bottle. Contents:"
+              tar -tzf "$RUNNER_TEMP/libomp.tar.gz"
+              exit 1
+            fi
+            root=$(dirname "$(dirname "$lib")")
             # Leave only libomp.a, so users need no matching dylib path.
-            rm "$RUNNER_TEMP"/omp/lib/*.dylib
-            echo "OMP_ROOT=$RUNNER_TEMP/omp" >> "$GITHUB_ENV"
+            rm -f "$root"/lib/*.dylib
+            echo "OMP_ROOT=$root" >> "$GITHUB_ENV"
           fi
 
       - name: Build, check and package
