@@ -3,37 +3,61 @@ use sawe::tokio;
 use std::path::PathBuf;
 use std::str::FromStr;
 use std::io::{self, Write};
-use verbaflow::{Content, Language, Provider, StreamExt, VerbaFlow};
+use verbaflow::{Language, Provider, StreamExt, VerbaFlow};
 
-fn supported_models() -> io::Result<()> {
-    let mut out = io::stdout().lock();
+
+
+use cli_table::{format::Justify, Cell, Style, Table, TableStruct};
+
+#[derive(Table)]
+struct Model {
+    #[table(justify = "Justify::Left")]
+    name: &'static str,
+    #[table(justify = "Justify::Left")]
+    model_id: &'static str,
+}
+
+fn supported_models() -> io::Result<TableStruct> {
+    let mut out: Vec<Model> = vec![];
     for &provider in Provider::ALL {
         let template = provider.template();
-        let note = if template
-            .messages
-            .iter()
-            .any(|message| matches!(message.content, Content::Parts(_)))
-        {
-            " (requires an external backend)"
-        } else {
-            ""
-        };
-        writeln!(out, "{}\t{}{note}", provider.name(), template.model)?;
+        out.push(Model { name: template.model, model_id: provider.name() });
     }
-    Ok(())
+    Ok(out.table().title(vec![ "Name".cell().bold(true), "Model ID".cell().bold(true) ]))
 }
+
+#[derive(Table)]
+struct Lang {
+    #[table(justify = "Justify::Left")]
+    name: &'static str,
+    #[table(justify = "Justify::Center")]
+    code: &'static str,
+}
+
+fn supported_langs(provider: Provider) -> io::Result<TableStruct> {
+    let mut out: Vec<Lang> = vec![];
+    for language in Language::from_codes(provider.template().languages) {
+        out.push(Lang { name: language.name(), code: language.code() });
+    }
+    Ok(out.table().title(vec![ "Name".cell().bold(true), "Code".cell().bold(true) ]))
+}
+
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
     
     let args = Command::new("verbaflow")
-        .about("Detect a language or stream a translation with Qwen3.5-0.8B")
+
+        .about("Detect a language, Translate a language or stream a translation with VerbaFlow")
+
         .arg(
             arg!(--"supported-models" "List provider IDs and model names without downloading weights")
                 .visible_alias("models")
                 .exclusive(true),
         )
+
         .arg(arg!(--list "List supported languages without loading the model").exclusive(true))
+
         .arg(arg!([TEXT] "Text to translate (omit to run the demo)"))
         .arg(
             arg!(--detect "Print the detected language code without loading a model")
@@ -60,26 +84,18 @@ async fn main() -> anyhow::Result<()> {
         std::fs::create_dir_all(&cwd)?;
     }
 
-
-    let logs = args.get_one::<bool>("logs").map(|b| *b).unwrap_or(false);
-    if logs {
+    if args.get_one::<bool>("logs").map(|b| *b).unwrap_or(false) {
         tracing();
     }
 
-    
-    let provider = args.get_one::<String>("provider").map(|a| Provider::from_str(a)).unwrap_or(Ok(Provider::Qwen3508b))?;
-
-
     if args.get_flag("supported-models") {
-        supported_models()?;
+        println!("{}", supported_models()?.display().unwrap());
         return Ok(());
     }
 
-
+    let provider = args.get_one::<String>("provider").map(|a| Provider::from_str(a)).unwrap_or(Ok(Provider::Qwen3508b))?;
     if args.get_flag("list") {
-        for language in Language::from_codes(provider.template().languages) {
-            println!("{}\t{}", language.code(), language.name());
-        }
+        println!("{}", supported_langs(provider)?.display().unwrap());
         return Ok(());
     }
 
@@ -92,8 +108,6 @@ async fn main() -> anyhow::Result<()> {
     if cache {
         engine.cache_mut().set_persistent(cwd.join("verbaflow.cache"))?;
     }
-
-    let input = args.get_one::<String>("TEXT").map(String::as_str);
 
     if args.get_flag("detect") {
         match input {
@@ -121,20 +135,17 @@ async fn main() -> anyhow::Result<()> {
             true => {
                 let mut stream = engine.translate_stream(text, source, target).await?;
                 while let Some(chunk) = stream.next().await {
-                    println!("{}", chunk?);
-                    io::stdout().flush()?;
+                    print!("{}", chunk?);
                 }
                 println!();
             },
             false => {
-                let mut result = engine.translate(text, source, target).await?;
-                println!("{}", result);
-                io::stdout().flush()?;
+                println!("{}", engine.translate(text, source, target).await?);
             },
         },
         None => eprintln!("set you text to translate. (verbaflow --from en --to de \"my text to translate\")"),
     }
-
+    io::stdout().flush()?;
     engine.cache().sync()?;
     Ok(())
 }
@@ -142,12 +153,13 @@ async fn main() -> anyhow::Result<()> {
 
 
 fn tracing() {
-    let filter = tracing_subscriber::EnvFilter::try_from_default_env()
-        .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("off"));
     tracing_subscriber::fmt()
         .with_writer(io::stderr)
         .with_target(false)
         .with_timer(tracing_subscriber::fmt::time::uptime())
-        .with_env_filter(filter)
-        .init();
+        .with_env_filter(
+            tracing_subscriber::EnvFilter::try_from_default_env()
+                .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("off"))
+        )
+        .init()
 }
