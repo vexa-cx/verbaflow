@@ -4446,6 +4446,7 @@ dependencies = [
  "elsa",
  "fsst-rs",
  "futures-util",
+ "llama-cpp-2",
  "reqwest",
  "resumo",
  "rig",
