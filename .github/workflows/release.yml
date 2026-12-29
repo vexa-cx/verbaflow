@@ -48,10 +48,12 @@ jobs:
           - { runner: windows-2022, platform: windows-x86_64, backends: cuda }
           - { runner: windows-11-arm, platform: windows-arm64, backends: cpu }
           - { runner: macos-26-intel, platform: macos-x86_64, backends: cpu openmp }
+          # Cross-compiled on Intel: ARM64 Mac runners often cannot be acquired.
+          - { runner: macos-15-intel, platform: macos-arm64, backends: cpu openmp metal }
     env:
       PLATFORM: ${{ matrix.platform }}
       BACKENDS: ${{ matrix.backends }}
-    steps: &build_steps
+    steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -59,7 +61,7 @@ jobs:
       - name: Select native Rust toolchain
         run: |
           arch=x86_64
-          if [[ $PLATFORM == *-arm64 ]]; then arch=aarch64; fi
+          if [[ $RUNNER_ARCH == ARM64 ]]; then arch=aarch64; fi
           case "$RUNNER_OS" in
             Windows) host=$arch-pc-windows-msvc ;;
             macOS) host=$arch-apple-darwin ;;
@@ -86,6 +88,17 @@ jobs:
               echo "CMAKE_${lang}_COMPILER_LAUNCHER=sccache" >> "$GITHUB_ENV"
             done
           fi
+
+      - name: Set up macOS ARM64 cross-compilation
+        if: env.PLATFORM == 'macos-arm64'
+        run: |
+          rustup target add aarch64-apple-darwin --toolchain "$RUSTUP_TOOLCHAIN"
+          cat >> "$GITHUB_ENV" <<'ENV'
+          CROSS_TARGET=aarch64-apple-darwin
+          CMAKE_SYSTEM_NAME=Darwin
+          CMAKE_SYSTEM_PROCESSOR=arm64
+          CMAKE_OSX_ARCHITECTURES=arm64
+          ENV
 
       - name: Linux native dependencies
         if: runner.os == 'Linux'
@@ -176,7 +189,19 @@ jobs:
 
       - name: macOS OpenMP
         if: runner.os == 'macOS' && contains(env.BACKENDS, 'openmp')
-        run: brew install libomp
+        run: |
+          if [[ -z ${CROSS_TARGET:-} ]]; then
+            brew install libomp
+            echo "OMP_ROOT=$(brew --prefix libomp)" >> "$GITHUB_ENV"
+          else
+            # Homebrew on Intel installs x86_64 only, so unpack the ARM64 bottle.
+            brew fetch --force --bottle-tag=arm64_sequoia libomp
+            mkdir "$RUNNER_TEMP/omp"
+            tar -xzf "$(brew --cache --bottle-tag=arm64_sequoia libomp)" -C "$RUNNER_TEMP/omp" --strip-components=2
+            # Leave only libomp.a, so users need no matching dylib path.
+            rm "$RUNNER_TEMP"/omp/lib/*.dylib
+            echo "OMP_ROOT=$RUNNER_TEMP/omp" >> "$GITHUB_ENV"
+          fi
 
       - name: Build, check and package
         run: |
@@ -210,7 +235,7 @@ jobs:
                    "vulkan": "VULKAN", "metal": "METAL"}
           if backend in flags:
               key = "GGML_" + flags[backend]
-              build = Path(os.environ["CARGO_TARGET_DIR"], "release", "build")
+              build = Path(os.environ["RELEASE_DIR"], "build")
               caches = build.glob("llama-cpp-sys-2*/**/CMakeCache.txt")
               enabled = re.compile(rf"^{key}:[^=]+=(ON|TRUE|YES|1)$", re.M | re.I)
               if not any(enabled.search(p.read_text(errors="replace")) for p in caches):
@@ -229,25 +254,33 @@ jobs:
               esac
               if [[ $backend == metal ]]; then export GGML_METAL=ON; fi
               if [[ $RUNNER_OS == macOS && $backend == openmp ]]; then
-                omp=$(brew --prefix libomp)
-                export CMAKE_PREFIX_PATH="$omp" RUSTFLAGS="-L native=$omp/lib -l omp"
+                kind=dylib
+                if [[ -n ${CROSS_TARGET:-} ]]; then kind=static; fi
+                export CMAKE_PREFIX_PATH="$OMP_ROOT" RUSTFLAGS="-L native=$OMP_ROOT/lib -l $kind=omp"
               fi
 
-              build() { cargo build --locked --release --bin verbaflow ${features[@]+"${features[@]}"}; }
+              target=()
+              export RELEASE_DIR="$CARGO_TARGET_DIR/release"
+              if [[ -n ${CROSS_TARGET:-} ]]; then
+                target=(--target "$CROSS_TARGET")
+                export RELEASE_DIR="$CARGO_TARGET_DIR/$CROSS_TARGET/release"
+              fi
+              build() { cargo build --locked --release --bin verbaflow ${target[@]+"${target[@]}"} ${features[@]+"${features[@]}"}; }
               if ! build; then
                 echo "::warning::$PLATFORM/$backend failed. Retrying once without the compiler cache."
                 unset RUSTC_WRAPPER CMAKE_C_COMPILER_LAUNCHER CMAKE_CXX_COMPILER_LAUNCHER \
                   CMAKE_CUDA_COMPILER_LAUNCHER CMAKE_HIP_COMPILER_LAUNCHER
-                cargo clean --release -p llama-cpp-sys-2
+                cargo clean --release -p llama-cpp-sys-2 ${target[@]+"${target[@]}"}
                 build
               fi
 
               exe=verbaflow
               if [[ $RUNNER_OS == Windows ]]; then exe=verbaflow.exe; fi
               rm -rf package && mkdir package
-              cp "$CARGO_TARGET_DIR/release/$exe" README.md SUPPORTED_MODELS.md package/
+              cp "$RELEASE_DIR/$exe" README.md SUPPORTED_MODELS.md package/
               # Hosted runners lack the GPU driver DLLs needed at process startup.
-              case "$backend" in
+              # An Intel runner cannot start a cross-compiled ARM64 binary.
+              case "${CROSS_TARGET:+cross-}$backend" in
                 cpu|openmp|metal)
                   "package/$exe" --help
                   "package/$exe" --models > models.tsv
@@ -267,33 +300,8 @@ jobs:
           retention-days: 14
           overwrite: true
 
-      - id: done
-        run: echo "ok=true" >> "$GITHUB_OUTPUT"
-
-  # One runner for all three backends: fewer chances to hit the macOS ARM64 queue.
-  mac_arm64:
-    name: macos-arm64 / cpu openmp metal
-    runs-on: macos-26
-    timeout-minutes: 330
-    continue-on-error: true
-    outputs:
-      ok: ${{ steps.done.outputs.ok }}
-    env: &mac_env
-      PLATFORM: macos-arm64
-      BACKENDS: cpu openmp metal
-    steps: *build_steps
-
-  mac_arm64_retry:
-    name: macos-arm64 fallback
-    needs: mac_arm64
-    if: "!cancelled() && needs.mac_arm64.outputs.ok != 'true'"
-    runs-on: macos-15
-    timeout-minutes: 330
-    env: *mac_env
-    steps: *build_steps
-
   publish:
-    needs: [build, mac_arm64, mac_arm64_retry]
+    needs: build
     if: "!cancelled() && github.event_name == 'release'"
     permissions:
       contents: write
