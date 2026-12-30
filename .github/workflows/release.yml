@@ -1,4 +1,5 @@
 name: Release CLI
+run-name: "Release CLI ${{ github.event.release.tag_name || inputs.tag || (github.event_name == 'schedule' && '(retry check)') || '(test build)' }}"
 
 on:
   release:
@@ -99,7 +100,9 @@ jobs:
               add("ubuntu-24.04-arm", "linux-arm64", "cpu", "openmp", "vulkan", "cuda")
               add("windows-2022", "windows-x86_64", "cpu", "openmp", "vulkan", "cuda")
               add("windows-11-arm", "windows-arm64", "cpu")
-              add("macos-26-intel", "macos-x86_64", "cpu", "openmp")
+              # One job per backend, so a lost runner does not take both archives with it.
+              add("macos-15-intel", "macos-x86_64", "cpu")
+              add("macos-15-intel", "macos-x86_64", "openmp")
               add("macos-15-intel", "macos-arm64", "cpu", "openmp", "metal")
               for key, value in rows.items():
                   if value:
@@ -356,6 +359,9 @@ jobs:
                 target=(--target "$CROSS_TARGET")
                 export RELEASE_DIR="$CARGO_TARGET_DIR/$CROSS_TARGET/release"
               fi
+              # Intel Macs built reliably with two compile jobs; four may starve the runner.
+              if [[ $PLATFORM == macos-x86_64 ]]; then export CMAKE_BUILD_PARALLEL_LEVEL=2; fi
+
               build() { cargo build --locked --release --bin verbaflow ${target[@]+"${target[@]}"} ${features[@]+"${features[@]}"}; }
               if ! build; then
                 echo "::warning::$PLATFORM/$backend failed. Retrying once without the compiler cache."
@@ -394,6 +400,8 @@ jobs:
 
   build_mac:
     needs: plan
+    # A failed Mac job does not turn the run red. The schedule retries it.
+    continue-on-error: true
     if: needs.plan.outputs.mac != ''
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 330
@@ -453,6 +461,8 @@ jobs:
           if sums:
               Path("SHA256SUMS").write_text(sums)
               gh("release", "upload", tag, "SHA256SUMS", "--clobber")
+          if sums.count("\n") < 19:
+              print(f"::warning::Release {tag} has {sums.count(chr(10))} of 19 archives.")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
               print(f"Uploaded {len(new)} new archives. The release has {sums.count(chr(10))} of 19.", file=out)
 
