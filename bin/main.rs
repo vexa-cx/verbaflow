@@ -1,9 +1,10 @@
-use clap::{Command, arg};
+use clap::{ArgMatches, Command, arg, value_parser};
 use sawe::tokio;
 use std::path::PathBuf;
 use std::str::FromStr;
-use std::io::{self, Write};
-use verbaflow::{Language, Provider, StreamExt, VerbaFlow};
+use std::io::{self, IsTerminal, Write};
+use std::time::Duration;
+use verbaflow::{DownloadOptions, Downloader, Language, ProgressWriter, Provider, StreamExt, VerbaFlow};
 
 
 
@@ -76,6 +77,13 @@ async fn main() -> anyhow::Result<()> {
 
         .arg(arg!(--cwd <PATH> "working dir where models and cache get saved (default: current working dir shell starts)"))
 
+        .arg(arg!(--download "Download the model without loading it").conflicts_with_all(["TEXT", "detect", "stream", "cache"]))
+        .arg(arg!(--connections <COUNT> "Parallel download connections, 0 picks automatically").value_parser(value_parser!(usize)))
+        .arg(arg!(--retries <COUNT> "Extra download attempts without progress (default: 4)").value_parser(value_parser!(u32)))
+        .arg(arg!(--"stall-timeout" <SECONDS> "Longest wait for download data (default: 30)").value_parser(value_parser!(u64).range(1..)))
+        .arg(arg!(--"sync-interval" <MIB> "Sync the download to disk every N MiB").value_parser(value_parser!(u64).range(1..)))
+        .arg(arg!(--quiet "Hide the download progress bar"))
+
         .get_matches();
 
     
@@ -102,7 +110,19 @@ async fn main() -> anyhow::Result<()> {
     let model_path = cwd.join("models");
     let input = args.get_one::<String>("TEXT").map(String::as_str);
 
-    let mut engine = VerbaFlow::new(model_path, provider).await?;
+    let options = download_options(&args);
+
+    if args.get_flag("download") {
+        let download = verbaflow::download_model(model_path, provider, &Downloader::new()?, options)
+            .await
+            .map_err(resume_hint)?;
+        println!("{}", download.path.display());
+        return Ok(());
+    }
+
+    let mut engine = VerbaFlow::with_options(model_path, provider, options)
+        .await
+        .map_err(resume_hint)?;
 
     let cache = args.get_one::<bool>("cache").map(|b| *b).unwrap_or(false);
     if cache {
@@ -153,9 +173,55 @@ async fn main() -> anyhow::Result<()> {
 
 
 
+fn download_options(args: &ArgMatches) -> DownloadOptions {
+
+    let mut options = if args.get_flag("quiet") {
+        DownloadOptions::default()
+    } else if args.get_flag("logs") {
+        DownloadOptions::tracing()
+    } else if io::stderr().is_terminal() {
+        DownloadOptions::status(|status| verbaflow::print_status(&status))
+    } else {
+        DownloadOptions::default()
+    };
+
+    if let Some(&connections) = args.get_one::<usize>("connections") {
+        options.concurrency = connections;
+    }
+
+    if let Some(&retries) = args.get_one::<u32>("retries") {
+        options.retries = retries;
+    }
+
+    if let Some(&seconds) = args.get_one::<u64>("stall-timeout") {
+        options.stall_timeout = Duration::from_secs(seconds);
+    }
+
+    options.sync_interval = args
+        .get_one::<u64>("sync-interval")
+        .map(|mib| mib.saturating_mul(1024 * 1024));
+
+    options
+
+}
+
+fn resume_hint(error: verbaflow::Error) -> anyhow::Error {
+
+    let resumable = matches!(&error, verbaflow::Error::ResumoError(source) if source.is_retryable());
+
+    let error = anyhow::Error::from(error);
+
+    if resumable {
+        error.context("download interrupted, run again to resume")
+    } else {
+        error
+    }
+
+}
+
 fn tracing() {
     tracing_subscriber::fmt()
-        .with_writer(io::stderr)
+        .with_writer(ProgressWriter::new)
         .with_target(false)
         .with_timer(tracing_subscriber::fmt::time::uptime())
         .with_env_filter(

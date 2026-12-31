@@ -24,7 +24,7 @@ Translate across languages, entirely on your own hardware. VerbaFlow brings seam
 
 - 🌍 Multilingual machine translation
 - 🔒 Private, local inference
-- 📦 Automatic model downloads
+- 📦 Automatic model downloads with resume, parallel connections and progress
 - ⚡ Asynchronous translation with streaming output
 - 🔎 Local source language detection
 - 💾 Compressed translation cache with optional file persistence and expiration
@@ -123,6 +123,50 @@ async fn main() -> Result<(), verbaflow::Error> {
     Ok(())
 }
 ```
+
+### Downloads
+
+Models download on first use through [resumo](https://crates.io/crates/resumo). An interrupted download continues where it stopped.
+
+`VerbaFlow::new` and `Engine::new` report progress as `tracing` events. Use `with_options` to change that:
+
+```rust
+use std::time::Duration;
+use verbaflow::{DownloadOptions, Provider, VerbaFlow, print_status};
+
+#[tokio::main]
+async fn main() -> Result<(), verbaflow::Error> {
+    let options = DownloadOptions {
+        concurrency: 4,
+        retries: 6,
+        stall_timeout: Duration::from_secs(45),
+        ..DownloadOptions::status(|status| print_status(&status))
+    };
+
+    let translator = VerbaFlow::with_options("./models", Provider::Lfm25350m, options).await?;
+    println!("{}", translator.translate("Hello!", "English", "German").await?);
+    Ok(())
+}
+```
+
+Download a model without loading it:
+
+```rust
+use verbaflow::{DownloadOptions, Downloader, Provider, download_model};
+
+#[tokio::main]
+async fn main() -> Result<(), verbaflow::Error> {
+    let downloader = Downloader::new()?;
+
+    for provider in [Provider::Lfm25350m, Provider::Qwen3508b] {
+        let model = download_model("./models", provider, &downloader, DownloadOptions::default()).await?;
+        println!("{} ({} bytes)", model.path.display(), model.report.bytes);
+    }
+    Ok(())
+}
+```
+
+`Downloader::with_client` takes your own `reqwest::Client`. `progress_channel` with `DownloadOptions::channel` sends updates to your own UI. `ProgressWriter` keeps `tracing` progress on one terminal line.
 
 ### Cache
 
@@ -228,7 +272,7 @@ fn main() -> Result<(), verbaflow::ParseProviderError> {
 }
 ```
 
-> Only load providers where `download()` returns `Some`. Loading one without a download panics.
+> Only load providers where `download()` returns `Some`. Loading one without a download returns `Error::FailedToDownload`.
 
 ### Render a prompt for your own backend
 
@@ -360,6 +404,15 @@ verbaflow --cwd ~/.verbaflow --cache --to German "Hello!"
 
 # Print the language code (loads the model)
 verbaflow --detect "Bonjour tout le monde !"
+
+# Only download a model
+verbaflow --provider Lfm25350m --download
+
+# Tune the download
+verbaflow --connections 4 --retries 8 --stall-timeout 60 --sync-interval 64 --to German "Hello!"
+
+# Hide the progress bar
+verbaflow --quiet --to German "Hello!"
 
 # Show logs
 RUST_LOG=info verbaflow --logs --to French "Good morning!"
