@@ -18,11 +18,16 @@ mod template;
 #[cfg(feature = "cache")]
 pub use cache::*;
 
+pub use downloader::{ModelDownload, download_model};
 pub use engine::Engine;
 pub use futures_util::StreamExt;
 pub use language::*;
 pub use providers::{ParseProviderError, Provider};
 pub use render::*;
+pub use resumo::{
+    DownloadOptions, DownloadReport, Downloader, Phase, Progress, ProgressUpdate, ProgressWriter,
+    print_status, progress_channel,
+};
 pub use streaming::TranslationStream;
 pub use template::*;
 
@@ -51,6 +56,14 @@ pub struct VerbaFlow {
 
 impl VerbaFlow {
     pub async fn new(path: impl AsRef<Path>, provider: Provider) -> Result<Self, Error> {
+        Self::with_options(path, provider, DownloadOptions::tracing()).await
+    }
+
+    pub async fn with_options(
+        path: impl AsRef<Path>,
+        provider: Provider,
+        options: DownloadOptions,
+    ) -> Result<Self, Error> {
 
         // disable llama.cpp logging
         send_logs_to_tracing(LogOptions::default().with_logs_enabled(false));
@@ -59,7 +72,7 @@ impl VerbaFlow {
             #[cfg(feature = "cache")]
             cache: Cache::new(),
 
-            engine: Engine::new(path, provider).await?,
+            engine: Engine::with_options(path, provider, options).await?,
         })
     }
 

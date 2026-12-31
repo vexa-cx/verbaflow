@@ -1,8 +1,32 @@
+use std::path::Path;
 use std::path::PathBuf;
+
+use resumo::DownloadOptions;
+use resumo::DownloadReport;
+use resumo::Downloader;
 
 use crate::format_hash;
 use crate::Error;
+use crate::Provider;
 use crate::Template;
+
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ModelDownload {
+
+    pub path: PathBuf,
+
+    pub report: DownloadReport,
+
+}
+
+pub async fn download_model(base_dir: impl AsRef<Path>, provider: Provider, downloader: &Downloader, options: DownloadOptions) -> Result<ModelDownload, Error> {
+
+    ModelFiles::new()
+        .ensure_files(base_dir.as_ref(), provider.template(), downloader, options)
+        .await
+
+}
 
 
 pub struct ModelFiles {
@@ -41,20 +65,19 @@ impl ModelFiles {
         }
     }
 
-    pub async fn ensure_files(&self, base_dir: PathBuf, template: &Template) -> Result<PathBuf, Error> {
+    pub async fn ensure_files(&self, base_dir: &Path, template: &Template, downloader: &Downloader, options: DownloadOptions) -> Result<ModelDownload, Error> {
 
-        let infohash = format_hash!("{}-{}-{}", template.provider, template.download.unwrap(), template.source);
+        let url = template.download.ok_or_else(|| Error::FailedToDownload(template.provider.to_string()))?;
 
-        if !base_dir.exists() {
-            std::fs::create_dir_all(&base_dir)?;
-        }
+        let infohash = format_hash!("{}-{}-{}", template.provider, url, template.source);
 
-        let weights = base_dir.join(format!("{}.gguf", infohash));
-        if !weights.exists() {
-            resumo::download(template.download.unwrap(), weights.clone(), resumo::DownloadOptions::tracing()).await?;
-        }
+        std::fs::create_dir_all(base_dir)?;
 
-        Ok(weights)
+        let path = base_dir.join(format!("{}.gguf", infohash));
+
+        let report = downloader.download_with(url, &path, options).await?;
+
+        Ok(ModelDownload { path, report })
 
     }
 

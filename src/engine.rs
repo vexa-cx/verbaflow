@@ -1,5 +1,7 @@
 use std::path::Path;
 
+use crate::DownloadOptions;
+use crate::Downloader;
 use crate::Error;
 use crate::Params;
 use crate::downloader::ModelFiles;
@@ -18,13 +20,18 @@ pub struct Engine {
 
 impl Engine {
     pub async fn new(base_dir: impl AsRef<Path>, provider: Provider) -> Result<Self, Error> {
+        Self::with_options(base_dir, provider, DownloadOptions::tracing()).await
+    }
+
+    pub async fn with_options(base_dir: impl AsRef<Path>, provider: Provider, options: DownloadOptions) -> Result<Self, Error> {
         let files = ModelFiles::new();
 
         let template = provider.template();
 
         let weights = files
-            .ensure_files(base_dir.as_ref().to_path_buf(), template)
-            .await?;
+            .ensure_files(base_dir.as_ref(), template, &Downloader::new()?, options)
+            .await?
+            .path;
 
         let mut params = template.params.unwrap_or(Params {
             temperature: files.temperature,
